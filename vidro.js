@@ -1,35 +1,122 @@
 'use strict';
 
 const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
-const mapa = document.getElementById('mapa');
-const LADO = 1000; // o mapa mede 1000px antes de ampliado
-const MINIMO = 235; // campos do jogo mostrados na imagem
-const CAMPOS = 530;
+const MINIMO = 235; // primeira coordenada do jogo que aparece no mapa
+const CAMPOS = 530; // campos por lado
 
-/* ---- Câmara: cada secção olha para uma zona do mundo ---- */
-let vista = { x: 0, y: 0, k: 1 };
-let atual = document.querySelector('[data-camara]');
+/* ---- Mapa: cada aldeia é desenhada à resolução do ecrã, por isso nunca perde nitidez ---- */
+const tela = document.getElementById('mapa');
+const pincel = tela.getContext('2d', { alpha: false });
+const terra = new Image();
+const CORES = [null, '#5f8a66', '#e9dfbd', '#f4c542', '#58a6ff', '#eb5c50', '#b284ff', '#3ccdbe', '#ff9646'];
+let aldeias = []; // por categoria: [x, y, x, y, …]
 
-function apontar(seccao) {
-  atual = seccao;
-  const alvo = semMovimento.matches ? document.querySelector('[data-camara]') : seccao;
-  const [cx, cy, zoom] = alvo.dataset.camara.split(',').map(Number);
-  const l = innerWidth, a = innerHeight;
-  const k = Math.max(l, a) / LADO * zoom;
-  const limitar = (v, tela) => Math.min(0, Math.max(tela - LADO * k, v));
-  vista = {
-    x: limitar(l / 2 - (cx - MINIMO) / CAMPOS * LADO * k, l),
-    y: limitar(a / 2 - (cy - MINIMO) / CAMPOS * LADO * k, a),
-    k,
-  };
-  mapa.style.transform = `translate(${vista.x}px, ${vista.y}px) scale(${vista.k})`;
+/** Uma aldeia vista de perto é uma casa; de longe, um ponto. */
+function carimbo(cor, lado, barbara) {
+  const c = document.createElement('canvas');
+  const n = c.width = c.height = Math.max(1, Math.ceil(lado));
+  const g = c.getContext('2d');
+  const m = (n - lado) / 2;
+  const p = (x, y) => [m + x * lado, m + y * lado];
+  if (barbara) g.globalAlpha = lado < 7 ? 0.5 : 0.75;
+  if (lado < 7) {
+    g.fillStyle = cor;
+    g.beginPath(); g.roundRect(...p(.12, .12), lado * .76, lado * .76, lado * .22); g.fill();
+    return c;
+  }
+  g.fillStyle = 'rgba(4,18,10,.4)';
+  g.beginPath(); g.ellipse(...p(.54, .86), lado * .4, lado * .1, 0, 0, 7); g.fill();
+  g.fillStyle = barbara ? '#46684c' : '#fbf3dc';
+  g.fillRect(...p(.22, .46), lado * .56, lado * .4);
+  g.fillStyle = 'rgba(40,24,8,.75)';
+  g.fillRect(...p(.43, .62), lado * .14, lado * .24);
+  g.fillStyle = cor;
+  g.beginPath(); g.moveTo(...p(.5, .1)); g.lineTo(...p(.92, .5)); g.lineTo(...p(.08, .5)); g.fill();
+  g.fillStyle = 'rgba(0,0,0,.2)';
+  g.beginPath(); g.moveTo(...p(.5, .1)); g.lineTo(...p(.92, .5)); g.lineTo(...p(.5, .5)); g.fill();
+  return c;
 }
 
-apontar(atual);
-requestAnimationFrame(() => requestAnimationFrame(() => mapa.parentElement.classList.add('viva')));
-addEventListener('resize', () => apontar(atual));
+/** Desenha o mundo com o ponto (cx, cy) no centro; campo é o lado de cada campo em píxeis. */
+function pintar(g, l, a, cx, cy, campo) {
+  const ox = l / 2 - (cx - MINIMO) * campo, oy = a / 2 - (cy - MINIMO) * campo;
+  g.fillStyle = '#143824';
+  g.fillRect(0, 0, l, a);
+  if (terra.complete && terra.naturalWidth) g.drawImage(terra, ox, oy, CAMPOS * campo, CAMPOS * campo);
+  g.lineWidth = 1;
+  g.strokeStyle = 'rgba(247,239,216,.1)';
+  g.beginPath();
+  for (let c = 300; c < MINIMO + CAMPOS; c += 100) { // fronteiras dos continentes
+    const x = Math.round(ox + (c - MINIMO) * campo) + .5, y = Math.round(oy + (c - MINIMO) * campo) + .5;
+    g.moveTo(x, 0); g.lineTo(x, a); g.moveTo(0, y); g.lineTo(l, y);
+  }
+  g.stroke();
+  aldeias.forEach((pontos, tipo) => {
+    if (!tipo) return;
+    const s = carimbo(CORES[tipo], campo * (tipo === 1 ? 1 : tipo === 2 ? 1.15 : 1.45), tipo === 1);
+    const d = (campo - s.width) / 2;
+    for (let i = 0; i < pontos.length; i += 2) {
+      const x = ox + pontos[i] * campo + d, y = oy + pontos[i + 1] * campo + d;
+      if (x > -campo && y > -campo && x < l && y < a) g.drawImage(s, x, y);
+    }
+  });
+}
+
+/* ---- Câmara: cada secção olha para uma zona do mundo ---- */
+let vista = null; // { cx, cy, campo } com campo em píxeis CSS
+let atual = document.querySelector('[data-camara]');
+let animacao = 0;
+
+function alvo() {
+  const s = semMovimento.matches ? document.querySelector('[data-camara]') : atual;
+  const [cx, cy, zoom] = s.dataset.camara.split(',').map(Number);
+  const campo = Math.max(innerWidth, innerHeight) / CAMPOS * zoom;
+  const limitar = (c, lado) => {
+    const meio = lado / 2 / campo;
+    return Math.min(MINIMO + CAMPOS - meio, Math.max(MINIMO + meio, c));
+  };
+  return { cx: limitar(cx, innerWidth), cy: limitar(cy, innerHeight), campo };
+}
+
+function mostrar(v) {
+  vista = v;
+  const ppp = Math.min(devicePixelRatio || 1, 2);
+  const l = Math.round(innerWidth * ppp), a = Math.round(innerHeight * ppp);
+  if (tela.width !== l || tela.height !== a) { tela.width = l; tela.height = a; }
+  pintar(pincel, l, a, v.cx, v.cy, v.campo * ppp);
+}
+
+function viajar() {
+  cancelAnimationFrame(animacao);
+  const de = vista, para = alvo();
+  if (!de || semMovimento.matches || !aldeias.length) return mostrar(para);
+  const inicio = performance.now();
+  const passo = (agora) => {
+    const t = Math.min(1, Math.max(0, (agora - inicio) / 1400));
+    const e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+    const meio = (x, y) => x + (y - x) * e;
+    mostrar({ cx: meio(de.cx, para.cx), cy: meio(de.cy, para.cy), campo: de.campo * (para.campo / de.campo) ** e });
+    if (t < 1) animacao = requestAnimationFrame(passo);
+  };
+  animacao = requestAnimationFrame(passo);
+}
+
+const redesenhar = () => { cancelAnimationFrame(animacao); mostrar(alvo()); };
+redesenhar();
+terra.onload = redesenhar;
+terra.src = 'img/terra.webp';
+fetch('img/mundo.bin.gz')
+  .then((r) => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); })
+  .then((b) => {
+    const novas = CORES.map(() => []);
+    new Uint8Array(b).forEach((tipo, i) => { if (tipo) novas[tipo].push(i % CAMPOS, Math.floor(i / CAMPOS)); });
+    aldeias = novas;
+    redesenhar();
+  })
+  .catch(() => { /* fica só o terreno */ });
+addEventListener('resize', redesenhar);
 const observador = new IntersectionObserver((entradas) => {
-  for (const e of entradas) if (e.isIntersecting) apontar(e.target);
+  for (const e of entradas) if (e.isIntersecting && e.target !== atual) { atual = e.target; viajar(); }
 }, { rootMargin: '-50% 0px -50% 0px' });
 document.querySelectorAll('[data-camara]').forEach((s) => observador.observe(s));
 
@@ -95,26 +182,30 @@ if (navigator.userAgentData && !matchMedia('(prefers-reduced-transparency: reduc
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const lente = document.getElementById('lente');
   const abertura = document.querySelector('.abertura');
-  const T = 210, R = T / 2, ppp = Math.min(devicePixelRatio || 1, 2);
+  const T = 230, R = T / 2, AMPLIA = 5, BORDA = 1.4;
+  const ppp = Math.min(devicePixelRatio || 1, 2);
   lente.width = lente.height = T * ppp;
   const ctx = lente.getContext('2d');
+  const fonte = document.createElement('canvas'); // o que a lente vê, já ampliado
+  fonte.width = fonte.height = Math.ceil(T * AMPLIA / BORDA * ppp);
+  const vidro = fonte.getContext('2d', { alpha: false });
   let pedido = 0, rato = null;
 
   const desenhar = () => {
     pedido = 0;
     const { x, y } = rato;
-    const escala = mapa.naturalWidth / LADO;
-    const ix = (x - vista.x) / vista.k * escala, iy = (y - vista.y) / vista.k * escala;
+    const cx = vista.cx + (x - innerWidth / 2) / vista.campo, cy = vista.cy + (y - innerHeight / 2) / vista.campo;
+    pintar(vidro, fonte.width, fonte.height, cx, cy, vista.campo * AMPLIA * ppp);
     ctx.setTransform(ppp, 0, 0, ppp, 0, 0);
     ctx.clearRect(0, 0, T, T);
     // Anéis de fora para dentro: ampliação forte no centro e curva junto ao aro.
-    for (let r = R; r > 0; r -= r > R * 0.7 ? 1.5 : R) {
-      const t = Math.max(0, (r / R - 0.7) / 0.3);
-      const amplia = 3.2 - 2.5 * t * t;
-      const meia = R / (vista.k * amplia) * escala;
+    for (let r = R; r > 0; r -= r > R * 0.72 ? 1 : R) {
+      const t = Math.max(0, (r / R - 0.72) / 0.28);
+      const amplia = AMPLIA - (AMPLIA - BORDA) * t * t;
+      const lado = T * AMPLIA / amplia * ppp, canto = (fonte.width - lado) / 2;
       ctx.save();
       ctx.beginPath(); ctx.arc(R, R, r, 0, 7); ctx.clip();
-      ctx.drawImage(mapa, ix - meia, iy - meia, meia * 2, meia * 2, 0, 0, T, T);
+      ctx.drawImage(fonte, canto, canto, lado, lado, 0, 0, T, T);
       ctx.restore();
     }
     const brilho = ctx.createLinearGradient(0, 0, T, T);
@@ -122,17 +213,16 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     brilho.addColorStop(.7, 'rgba(255,255,255,.12)'); brilho.addColorStop(1, 'rgba(255,255,255,.6)');
     ctx.strokeStyle = brilho; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(R, R, R - 1.5, 0, 7); ctx.stroke();
-    const campo = (v) => Math.floor(MINIMO + v / mapa.naturalWidth * CAMPOS);
     ctx.font = '700 17px "Alegreya Sans", sans-serif'; ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(11,37,23,.85)';
     ctx.beginPath(); ctx.roundRect(R - 42, T - 50, 84, 27, 14); ctx.fill();
-    ctx.fillStyle = '#f7efd8'; ctx.fillText(`${campo(ix)}|${campo(iy)}`, R, T - 31);
+    ctx.fillStyle = '#f7efd8'; ctx.fillText(`${Math.floor(cx)}|${Math.floor(cy)}`, R, T - 31);
     lente.style.transform = `translate(${x - R}px, ${y - R}px)`;
   };
 
   const esconder = () => lente.classList.remove('visivel');
   addEventListener('pointermove', (e) => {
-    const livre = atual === abertura && scrollY < innerHeight * 0.5 && mapa.complete
+    const livre = atual === abertura && scrollY < innerHeight * 0.5 && aldeias.length
       && !e.target.closest?.('.frase, .vidro, footer');
     if (!livre) return esconder();
     rato = { x: e.clientX, y: e.clientY };

@@ -22,7 +22,7 @@
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
 <div class="mundo" aria-hidden="true">
-  <img id="mapa" src="img/mundo-p.webp" srcset="img/mundo-p.webp 1200w, img/mundo.webp 2400w" sizes="(max-width: 700px) 1200px, 2400px" width="2400" height="2400" alt="" fetchpriority="high">
+  <canvas id="mapa"></canvas>
 </div>
 
 <header class="topo vidro">
@@ -47,56 +47,59 @@
       </p>
     </div>
     <div class="legenda vidro">
-      <p>Isto é o pt119 a 23 de dezembro de 2026: 63 846 aldeias. <span class="com-rato">Passa a lente por cima.</span></p>
+      <p>Um mundo inventado, com 47 398 aldeias, para mostrar como o bot os vê. <span class="com-rato">Passa a lente por cima.</span></p>
       <ul>
-        <li class="sinos">SINOS</li><li class="pumas">Pumas</li><li class="bc">BC.</li><li class="outros">outros jogadores</li>
+        <li class="lobos">LOBOS</li><li class="corvo">CORVO</li><li class="falcao">FALCÃO</li><li class="muro">MURO</li><li class="ferro">FERRO</li><li class="urso">URSO</li>
       </ul>
     </div>
   </section>
 
-  <section id="alertas" class="lado" data-camara="585,605,2.6">
+  <section id="alertas" class="lado" data-camara="578,528,3.4">
     <div class="texto vidro">
       <h2>Cada conquista chega em minutos</h2>
       <p>O bot pergunta ao jogo, minuto a minuto, que aldeias mudaram de dono. Escolhes as tribos e ele separa o que ganharam, o que perderam e o que é bárbaro ou interno.</p>
       <p>Cada aviso traz as ligações para o jogador, a tribo e a aldeia, com os pontos de cada um. Quem conquistar três ou mais em 24 horas leva um 🔥.</p>
+      <p>Com <code>/vigiar</code>, cada canal segue as suas tribos e jogadores: um só para perdas, outro só para o inimigo.</p>
     </div>
-    <div class="cartoes" role="group" aria-label="Exemplos de alertas, com conquistas reais do ptc1 a 23 de dezembro de 2026">
+    <div class="cartoes" role="group" aria-label="Exemplos de alertas">
       <article class="cartao vidro ganho">
-        <h3>Ganhos no ptc1</h3>
-        <p><b>-El Patron.</b> de <b>-V-44</b> conquistou <b>499|443 Arjopiar 001</b> (3 249 p.) a <b>Arjopiar</b> de <b>300</b></p>
-        <time datetime="2026-12-23T16:13Z">16:13</time>
+        <h3>Ganhos</h3>
+        <p><b>Viriato</b> de <b>LOBOS</b> conquistou <b>499|443 Castelo do Vale</b> (3 249 p.) a <b>Dona Urraca</b> de <b>CORVO</b></p>
+        <span class="quando">há 2 minutos</span>
+      </article>
+      <article class="cartao vidro perda">
+        <h3>Perdas</h3>
+        <p><b>Conde Negro</b> de <b>FALCÃO</b> conquistou <b>512|467 Moinho Velho</b> (4 382 p.) a <b>Brites</b> de <b>LOBOS</b></p>
+        <span class="quando">há 25 minutos</span>
       </article>
       <article class="cartao vidro neutra">
-        <h3>Bárbaras e internas no ptc1</h3>
-        <p>[INT] <b>- ThuBy Surgy -</b> de <b>PR54</b> conquistou <b>481|485 BLINDADA</b> (3 565 p.) a <b>- Farm*</b> de <b>PR54</b></p>
-        <time datetime="2026-12-23T14:38Z">14:38</time>
-      </article>
-      <article class="cartao vidro ganho">
-        <h3>Ganhos no ptc1</h3>
-        <p><b>carscp</b> de <b>-V-44</b> conquistou <b>458|445 Aldeia de Glirioz</b> (1 197 p.) a <b>Glirioz</b> de <b>ASAI</b></p>
-        <time datetime="2026-12-23T12:22Z">12:22</time>
+        <h3>Bárbaras e internas</h3>
+        <p><b>Geraldo sem Pavor</b> de <b>LOBOS</b> conquistou <b>481|485 Aldeia bárbara</b> (1 565 p.) a bárbaros</p>
+        <span class="quando">há 2 horas</span>
       </article>
     </div>
   </section>
 
-  <section id="graficos" data-camara="450,440,2">
+  <section id="graficos" data-camara="450,560,1.9">
     <div class="painel vidro">
       <h2>Gráficos prontos para o conselho da tribo</h2>
-      <p>São estas as imagens que o bot envia, feitas com os dados do pt119.</p>
+      <p>São estas as imagens que o bot envia, aqui com dados de exemplo.</p>
       <div class="separadores" role="tablist" aria-label="Gráficos" hidden>
-        <button role="tab" id="s1" aria-controls="g1" aria-selected="true">Comparar tribos</button>
-        <button role="tab" id="s2" aria-controls="g2" aria-selected="false" tabindex="-1">Lista de tribos</button>
-        <button role="tab" id="s3" aria-controls="g3" aria-selected="false" tabindex="-1">Horas de ataque</button>
-        <button role="tab" id="s4" aria-controls="g4" aria-selected="false" tabindex="-1">Saldo do dia</button>
+        <button role="tab" id="s1" aria-controls="g1" aria-selected="true">Evolução</button>
+        <button role="tab" id="s2" aria-controls="g2" aria-selected="false" tabindex="-1">Mapa</button>
+        <button role="tab" id="s3" aria-controls="g3" aria-selected="false" tabindex="-1">Comparar</button>
+        <button role="tab" id="s4" aria-controls="g4" aria-selected="false" tabindex="-1">Horas de ataque</button>
+        <button role="tab" id="s5" aria-controls="g5" aria-selected="false" tabindex="-1">Saldo do dia</button>
       </div>
-      <figure id="g1"><img src="img/evolucao.webp" width="1600" height="840" loading="lazy" alt="Linhas com o saldo de aldeias desde o início do pt119: SINOS mais 971, Pumas mais 457, LEGIÃO mais 59."><figcaption><code>/comparar tribos</code> põe duas ou três lado a lado, desde o início do mundo.</figcaption></figure>
-      <figure id="g2"><img src="img/tribos.webp" width="1600" height="880" loading="lazy" alt="Barras com as dez tribos com mais pontos do pt119, com a SINOS à frente com 4 184 203."><figcaption><code>/tribos</code> lista todas as tribos do mundo, página a página.</figcaption></figure>
-      <figure id="g3"><img src="img/horas.webp" width="1600" height="680" loading="lazy" alt="Barras com as conquistas por hora do dia, com um pico de 53 às 8 da manhã."><figcaption><code>/resumo</code> mostra a que horas caem as aldeias.</figcaption></figure>
-      <figure id="g4"><img src="img/saldo.webp" width="1600" height="1152" loading="lazy" alt="Barras com as tribos que mais aldeias ganharam e perderam em 24 horas, com a SINOS a ganhar 99."><figcaption><code>/resumo</code> também diz quem ganhou e quem perdeu aldeias.</figcaption></figure>
+      <figure id="g1"><img src="img/grafico.webp" width="1600" height="840" loading="lazy" alt="Linhas com os pontos de cinco tribos ao longo de um mês, com os LOBOS à frente."><figcaption><code>/grafico</code> mostra pontos, aldeias ou OD de até cinco tribos ou jogadores.</figcaption></figure>
+      <figure id="g2"><img src="img/mapa.webp" width="1600" height="1780" loading="lazy" alt="Mapa do mundo com as aldeias de cinco tribos em cores diferentes."><figcaption><code>/mapa</code> pinta as aldeias de até cinco tribos ou jogadores.</figcaption></figure>
+      <figure id="g3"><img src="img/evolucao.webp" width="1600" height="840" loading="lazy" alt="Linhas com o saldo de aldeias de três tribos: LOBOS, FALCÃO e CORVO."><figcaption><code>/comparar</code> põe dois ou três lado a lado, desde o início do mundo.</figcaption></figure>
+      <figure id="g4"><img src="img/horas.webp" width="1600" height="680" loading="lazy" alt="Barras com as conquistas por hora do dia, com um pico às 8 da manhã."><figcaption><code>/resumo</code> mostra a que horas caem as aldeias.</figcaption></figure>
+      <figure id="g5"><img src="img/saldo.webp" width="1600" height="1016" loading="lazy" alt="Barras com as tribos que mais aldeias ganharam e perderam em 24 horas."><figcaption><code>/resumo</code> também diz quem ganhou e quem perdeu aldeias.</figcaption></figure>
     </div>
   </section>
 
-  <section id="comandos" class="direita" data-camara="600,690,3">
+  <section id="comandos" class="direita" data-camara="600,425,3.4">
     <div class="painel estreito vidro">
       <h2>Comandos</h2>
       <p>Os nomes aparecem enquanto escreves. Junta a opção <code>mundo</code> para espreitar outro.</p>
@@ -106,16 +109,22 @@
         <div><dt>/tribos</dt><dd>todas as tribos do mundo</dd></div>
         <div><dt>/comparar</dt><dd>duas ou três tribos, ou jogadores, lado a lado</dd></div>
         <div><dt>/top</dt><dd>os 10 melhores por OD, pontos, aldeias ou conquistas</dd></div>
-        <div><dt>/mapa</dt><dd>onde estão as aldeias de até três tribos</dd></div>
+        <div><dt>/grafico</dt><dd>pontos, aldeias ou OD ao longo do tempo</dd></div>
+        <div><dt>/mapa</dt><dd>onde estão até cinco tribos ou jogadores</dd></div>
+        <div><dt>/correio</dt><dd>os membros de tribos, prontos a colar no correio do jogo</dd></div>
         <div><dt>/aldeia</dt><dd>dono e conquistas de umas coordenadas</dd></div>
         <div><dt>/resumo</dt><dd>o que aconteceu nas últimas horas</dd></div>
+        <div><dt>/vigiar</dt><dd>segue uma tribo ou um jogador num canal</dd></div>
+        <div><dt>/canal</dt><dd>usa outro mundo num canal</dd></div>
+        <div><dt>/diagnostico</dt><dd>diz o que falta para o bot funcionar</dd></div>
       </dl>
+      <p>Para ver as aldeias de uma mensagem com coordenadas, abre o menu dela e escolhe Apps, Ver aldeias.</p>
     </div>
   </section>
 
   <section id="mundos" data-camara="500,500,1.15">
     <div class="painel estreito vidro">
-      <h2>Todos os mundos portugueses abertos</h2>
+      <h2>Funciona em todos os mundos portugueses abertos</h2>
       <table>
         <caption>Contagem de 23 de dezembro de 2026</caption>
         <thead><tr><th scope="col">Mundo</th><th scope="col">Aldeias</th><th scope="col">Jogadores</th><th scope="col">Tribos</th></tr></thead>
@@ -134,7 +143,7 @@
     </div>
   </section>
 
-  <section id="comecar" class="lado" data-camara="530,460,2.2">
+  <section id="comecar" class="lado" data-camara="430,470,2.4">
     <div class="texto vidro">
       <h2>Como começar</h2>
       <ol>
@@ -148,8 +157,8 @@
       <h2>Perguntas</h2>
       <details><summary>Preciso de dar a minha conta do jogo?</summary><p>Não. O bot só lê os dados que o jogo publica para toda a gente. Não faz login nem executa ações no jogo.</p></details>
       <details><summary>Quão recentes são os dados?</summary><p>As conquistas são pedidas a cada minuto. Pontos, membros e OD vêm dos ficheiros públicos do jogo, que o bot consulta de hora a hora.</p></details>
-      <details><summary>O que fica guardado do meu servidor?</summary><p>O identificador do servidor e do canal, o mundo, as tribos e a hora do resumo. Quando removes o bot, isso é apagado.</p></details>
-      <details><summary>Não recebo alertas. Porquê?</summary><p>No canal escolhido, o bot precisa de ver o canal, enviar mensagens, inserir links e anexar ficheiros. Confirma também o mundo e as tribos com <code>/configurar</code>.</p></details>
+      <details><summary>O que fica guardado do meu servidor?</summary><p>Os identificadores do servidor e dos canais, os mundos, as tribos e jogadores seguidos e a hora do resumo. Quando removes o bot, isso é apagado.</p></details>
+      <details><summary>Não recebo alertas. Porquê?</summary><p>No canal escolhido, o bot precisa de ver o canal, enviar mensagens, inserir links e anexar ficheiros. O <code>/diagnostico</code> diz-te o que falta.</p></details>
     </div>
   </section>
 </main>
