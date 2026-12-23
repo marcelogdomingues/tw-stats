@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwStats: estatísticas do Tribal Wars no teu Discord</title>
+<meta name="description" content="Bot de Discord gratuito com alertas de conquistas ao minuto, fichas de tribos e jogadores, gráficos, mapas e resumo diário dos mundos portugueses do Tribal Wars.">
+<link rel="canonical" href="https://marcelogdomingues.github.io/tw-stats/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="TwStats: o teu mundo do Tribal Wars, ao minuto">
+<meta property="og:description" content="Alertas de conquistas, fichas, gráficos e mapas no teu Discord. Grátis.">
+<meta property="og:url" content="https://marcelogdomingues.github.io/tw-stats/">
+<meta property="og:image" content="https://marcelogdomingues.github.io/tw-stats/img/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#143824">
+<link rel="icon" href="img/avatar.png">
+<link rel="preload" href="fontes/GrenzeGotisch-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<div class="mundo" aria-hidden="true">
+  <img id="mapa" src="img/mundo-p.webp" srcset="img/mundo-p.webp 1200w, img/mundo.webp 2400w" sizes="(max-width: 700px) 1200px, 2400px" width="2400" height="2400" alt="" fetchpriority="high">
+</div>
+
+<header class="topo vidro">
+  <a class="marca" href="#conteudo"><img src="img/avatar.png" width="36" height="36" alt="">TwStats</a>
+  <nav aria-label="Principal">
+    <a href="#alertas">Alertas</a>
+    <a href="#graficos">Gráficos</a>
+    <a href="#comandos">Comandos</a>
+    <a href="#mundos">Mundos</a>
+  </nav>
+  <a class="botao pequeno" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Adicionar</a>
+</header>
+
+<main id="conteudo">
+  <section class="abertura" data-camara="500,500,1">
+    <div class="frase">
+      <h1>O teu mundo do Tribal Wars, ao minuto</h1>
+      <p>O TwStats avisa o teu Discord de cada conquista, mostra fichas e gráficos de qualquer tribo ou jogador e faz o resumo do dia. É grátis.</p>
+      <p class="acoes">
+        <a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Adicionar ao Discord</a>
+        <a class="botao claro" href="#comecar">Como começar</a>
+      </p>
+    </div>
+    <div class="legenda vidro">
+      <p>Isto é o pt119 a 23 de dezembro de 2026: 63 846 aldeias. <span class="com-rato">Passa a lente por cima.</span></p>
+      <ul>
+        <li class="sinos">SINOS</li><li class="pumas">Pumas</li><li class="bc">BC.</li><li class="outros">outros jogadores</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="alertas" class="lado" data-camara="585,605,2.6">
+    <div class="texto vidro">
+      <h2>Cada conquista chega em minutos</h2>
+      <p>O bot pergunta ao jogo, minuto a minuto, que aldeias mudaram de dono. Escolhes as tribos e ele separa o que ganharam, o que perderam e o que é bárbaro ou interno.</p>
+      <p>Cada aviso traz as ligações para o jogador, a tribo e a aldeia, com os pontos de cada um. Quem conquistar três ou mais em 24 horas leva um 🔥.</p>
+    </div>
+    <div class="cartoes" role="group" aria-label="Exemplos de alertas, com conquistas reais do ptc1 a 23 de dezembro de 2026">
+      <article class="cartao vidro ganho">
+        <h3>Ganhos no ptc1</h3>
+        <p><b>-El Patron.</b> de <b>-V-44</b> conquistou <b>499|443 Arjopiar 001</b> (3 249 p.) a <b>Arjopiar</b> de <b>300</b></p>
+        <time datetime="2026-12-23T16:13Z">16:13</time>
+      </article>
+      <article class="cartao vidro neutra">
+        <h3>Bárbaras e internas no ptc1</h3>
+        <p>[INT] <b>- ThuBy Surgy -</b> de <b>PR54</b> conquistou <b>481|485 BLINDADA</b> (3 565 p.) a <b>- Farm*</b> de <b>PR54</b></p>
+        <time datetime="2026-12-23T14:38Z">14:38</time>
+      </article>
+      <article class="cartao vidro ganho">
+        <h3>Ganhos no ptc1</h3>
+        <p><b>carscp</b> de <b>-V-44</b> conquistou <b>458|445 Aldeia de Glirioz</b> (1 197 p.) a <b>Glirioz</b> de <b>ASAI</b></p>
+        <time datetime="2026-12-23T12:22Z">12:22</time>
+      </article>
+    </div>
+  </section>
+
+  <section id="graficos" data-camara="450,440,2">
+    <div class="painel vidro">
+      <h2>Gráficos prontos para o conselho da tribo</h2>
+      <p>São estas as imagens que o bot envia, feitas com os dados do pt119.</p>
+      <div class="separadores" role="tablist" aria-label="Gráficos" hidden>
+        <button role="tab" id="s1" aria-controls="g1" aria-selected="true">Comparar tribos</button>
+        <button role="tab" id="s2" aria-controls="g2" aria-selected="false" tabindex="-1">Lista de tribos</button>
+        <button role="tab" id="s3" aria-controls="g3" aria-selected="false" tabindex="-1">Horas de ataque</button>
+        <button role="tab" id="s4" aria-controls="g4" aria-selected="false" tabindex="-1">Saldo do dia</button>
+      </div>
+      <figure id="g1"><img src="img/evolucao.webp" width="1600" height="840" loading="lazy" alt="Linhas com o saldo de aldeias desde o início do pt119: SINOS mais 971, Pumas mais 457, LEGIÃO mais 59."><figcaption><code>/comparar tribos</code> põe duas ou três lado a lado, desde o início do mundo.</figcaption></figure>
+      <figure id="g2"><img src="img/tribos.webp" width="1600" height="880" loading="lazy" alt="Barras com as dez tribos com mais pontos do pt119, com a SINOS à frente com 4 184 203."><figcaption><code>/tribos</code> lista todas as tribos do mundo, página a página.</figcaption></figure>
+      <figure id="g3"><img src="img/horas.webp" width="1600" height="680" loading="lazy" alt="Barras com as conquistas por hora do dia, com um pico de 53 às 8 da manhã."><figcaption><code>/resumo</code> mostra a que horas caem as aldeias.</figcaption></figure>
+      <figure id="g4"><img src="img/saldo.webp" width="1600" height="1152" loading="lazy" alt="Barras com as tribos que mais aldeias ganharam e perderam em 24 horas, com a SINOS a ganhar 99."><figcaption><code>/resumo</code> também diz quem ganhou e quem perdeu aldeias.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="comandos" class="direita" data-camara="600,690,3">
+    <div class="painel estreito vidro">
+      <h2>Comandos</h2>
+      <p>Os nomes aparecem enquanto escreves. Junta a opção <code>mundo</code> para espreitar outro.</p>
+      <dl>
+        <div><dt>/tribo</dt><dd>pontos, membros, OD e aldeias ganhas e perdidas</dd></div>
+        <div><dt>/jogador</dt><dd>a ficha de um jogador e as últimas conquistas</dd></div>
+        <div><dt>/tribos</dt><dd>todas as tribos do mundo</dd></div>
+        <div><dt>/comparar</dt><dd>duas ou três tribos, ou jogadores, lado a lado</dd></div>
+        <div><dt>/top</dt><dd>os 10 melhores por OD, pontos, aldeias ou conquistas</dd></div>
+        <div><dt>/mapa</dt><dd>onde estão as aldeias de até três tribos</dd></div>
+        <div><dt>/aldeia</dt><dd>dono e conquistas de umas coordenadas</dd></div>
+        <div><dt>/resumo</dt><dd>o que aconteceu nas últimas horas</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="mundos" data-camara="500,500,1.15">
+    <div class="painel estreito vidro">
+      <h2>Todos os mundos portugueses abertos</h2>
+      <table>
+        <caption>Contagem de 23 de dezembro de 2026</caption>
+        <thead><tr><th scope="col">Mundo</th><th scope="col">Aldeias</th><th scope="col">Jogadores</th><th scope="col">Tribos</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">pt119</th><td>63 846</td><td>6 286</td><td>137</td></tr>
+          <tr><th scope="row">pt118</th><td>15 117</td><td>1 654</td><td>107</td></tr>
+          <tr><th scope="row">pt117</th><td>60 971</td><td>8 980</td><td>102</td></tr>
+          <tr><th scope="row">pt116</th><td>17 874</td><td>718</td><td>51</td></tr>
+          <tr><th scope="row">pt115</th><td>13 516</td><td>1 896</td><td>24</td></tr>
+          <tr><th scope="row">ptc1</th><td>10 454</td><td>1 336</td><td>55</td></tr>
+          <tr><th scope="row">ptc2</th><td>17 791</td><td>485</td><td>9</td></tr>
+          <tr><th scope="row">ptp8</th><td>22 098</td><td>598</td><td>31</td></tr>
+          <tr><th scope="row">pts1</th><td>23 847</td><td>233</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="comecar" class="lado" data-camara="530,460,2.2">
+    <div class="texto vidro">
+      <h2>Como começar</h2>
+      <ol>
+        <li><b>Adiciona o bot</b> a um servidor que possas gerir.</li>
+        <li><b>Escreve <code>/configurar</code></b> e escolhe o mundo, o canal, as tribos e a hora do resumo.</li>
+        <li><b>Espera pela próxima conquista.</b> Entretanto, experimenta <code>/ajuda</code>.</li>
+      </ol>
+      <p><a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Adicionar ao Discord</a></p>
+    </div>
+    <div class="perguntas vidro">
+      <h2>Perguntas</h2>
+      <details><summary>Preciso de dar a minha conta do jogo?</summary><p>Não. O bot só lê os dados que o jogo publica para toda a gente. Não faz login nem executa ações no jogo.</p></details>
+      <details><summary>Quão recentes são os dados?</summary><p>As conquistas são pedidas a cada minuto. Pontos, membros e OD vêm dos ficheiros públicos do jogo, que o bot consulta de hora a hora.</p></details>
+      <details><summary>O que fica guardado do meu servidor?</summary><p>O identificador do servidor e do canal, o mundo, as tribos e a hora do resumo. Quando removes o bot, isso é apagado.</p></details>
+      <details><summary>Não recebo alertas. Porquê?</summary><p>No canal escolhido, o bot precisa de ver o canal, enviar mensagens, inserir links e anexar ficheiros. Confirma também o mundo e as tribos com <code>/configurar</code>.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Projeto não oficial e gratuito, feito para a comunidade. Sem ligação à InnoGames; Tribal Wars é uma marca da InnoGames.</p>
+</footer>
+
+<canvas id="lente" aria-hidden="true"></canvas>
+<svg id="filtros" width="0" height="0" aria-hidden="true"></svg>
+<script src="vidro.js" defer></script>
+</body>
+</html>
