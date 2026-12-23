@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwStats: Tribal Wars-statistieken op je Discord</title>
+<meta name="description" content="Gratis Discord-bot met veroveringen per minuut, een waarschuwing bij aanvallen, looptijden, grafieken en kaarten van alle werelden van Tribal Wars.">
+<link rel="canonical" href="https://marcelogdomingues.github.io/tw-stats/nl/">
+<link rel="alternate" hreflang="pt" href="https://marcelogdomingues.github.io/tw-stats/">
+<link rel="alternate" hreflang="en" href="https://marcelogdomingues.github.io/tw-stats/en/">
+<link rel="alternate" hreflang="es" href="https://marcelogdomingues.github.io/tw-stats/es/">
+<link rel="alternate" hreflang="fr" href="https://marcelogdomingues.github.io/tw-stats/fr/">
+<link rel="alternate" hreflang="de" href="https://marcelogdomingues.github.io/tw-stats/de/">
+<link rel="alternate" hreflang="it" href="https://marcelogdomingues.github.io/tw-stats/it/">
+<link rel="alternate" hreflang="pl" href="https://marcelogdomingues.github.io/tw-stats/pl/">
+<link rel="alternate" hreflang="nl" href="https://marcelogdomingues.github.io/tw-stats/nl/">
+<link rel="alternate" hreflang="x-default" href="https://marcelogdomingues.github.io/tw-stats/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TwStats: Tribal Wars-statistieken op je Discord">
+<meta property="og:description" content="Gratis Discord-bot met veroveringen per minuut, een waarschuwing bij aanvallen, looptijden, grafieken en kaarten van alle werelden van Tribal Wars.">
+<meta property="og:url" content="https://marcelogdomingues.github.io/tw-stats/nl/">
+<meta property="og:image" content="https://marcelogdomingues.github.io/tw-stats/img/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#cfe0a4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1230" media="(prefers-color-scheme: dark)">
+<script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch { /* sem memória, segue o sistema */ }</script>
+<link rel="icon" href="../img/avatar.png">
+<link rel="preload" href="../fontes/GrenzeGotisch-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<a class="saltar" href="#conteudo">Naar de inhoud</a>
+
+<div class="mundo" data-raiz="../">
+  <canvas id="mapa" aria-hidden="true"></canvas>
+  <canvas id="vida" aria-hidden="true"></canvas>
+</div>
+
+<header class="topo vidro">
+  <a class="marca" href="#conteudo"><img src="../img/avatar.png" width="36" height="36" alt="">TwStats</a>
+  <nav aria-label="Hoofdmenu">
+    <a href="#alertas">Meldingen</a>
+    <a href="#guerra">Aanvallen</a>
+    <a href="#graficos">Grafieken</a>
+    <a href="#comandos">Opdrachten</a>
+    <a href="#mundos">Werelden</a>
+  </nav>
+  <details class="linguas">
+    <summary aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>nl</span></summary>
+    <div class="lista-linguas"><a href="../" lang="pt" hreflang="pt" data-esta="Esta página existe em português">Português</a><a href="../en/" lang="en" hreflang="en" data-esta="This page is available in English">English</a><a href="../es/" lang="es" hreflang="es" data-esta="Esta página está en español">Español</a><a href="../fr/" lang="fr" hreflang="fr" data-esta="Cette page existe en français">Français</a><a href="../de/" lang="de" hreflang="de" data-esta="Diese Seite gibt es auf Deutsch">Deutsch</a><a href="../it/" lang="it" hreflang="it" data-esta="Questa pagina è in italiano">Italiano</a><a href="../pl/" lang="pl" hreflang="pl" data-esta="Ta strona jest po polsku">Polski</a><a href="../nl/" lang="nl" hreflang="nl" aria-current=page data-esta="Deze pagina is er in het Nederlands">Nederlands</a></div>
+  </details>
+  <button class="tema" type="button" aria-label="Wissel tussen dag en nacht" title="Wissel tussen dag en nacht" hidden>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+  </button>
+  <a class="botao pequeno" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Toevoegen</a>
+</header>
+
+<main id="conteudo">
+  <section class="abertura" data-camara="505,505,1.25">
+    <div class="frase">
+      <h1>Jouw Tribal Wars-wereld, per minuut</h1>
+      <p>TwStats meldt elke verovering op je Discord, laat zien wie wordt aangevallen en maakt grafieken van elke stam of speler, op alle werelden. Gratis.</p>
+      <p class="acoes">
+        <a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Toevoegen aan Discord</a>
+        <a class="botao claro" href="#comecar">Aan de slag</a>
+      </p>
+      <p class="sugestao" hidden></p>
+    </div>
+    <div class="legenda vidro">
+      <p class="noticia" aria-hidden="true"></p>
+      <ul>
+        <li class="lobos">LOBOS</li><li class="corvo">CORVO</li><li class="falcao">FALCÃO</li><li class="muro">MURO</li><li class="ferro">FERRO</li><li class="urso">URSO</li>
+      </ul>
+      <p class="rodape-legenda"><span>Een verzonnen wereld met 31.304 dorpen.</span> <button class="explorar" type="button" hidden>Verken de kaart</button></p>
+    </div>
+  </section>
+
+  <section id="alertas" class="lado" data-camara="596,540,4.6">
+    <div class="texto vidro">
+      <h2>Elke verovering komt binnen enkele minuten</h2>
+      <p>Elke minuut vraagt de bot aan het spel welke dorpen van eigenaar wisselden. Jij kiest de stammen en hij scheidt winst, verlies en wat barbaars of intern is.</p>
+      <p>Met <code>/volgen</code> volgt elk kanaal zijn eigen stammen en spelers: één alleen voor verlies, een ander alleen voor de vijand. En valt er een dorp, dan kan een rol worden vermeld.</p>
+    </div>
+    <div class="cartoes" role="group" aria-label="Voorbeeldmeldingen">
+      <article class="cartao vidro ganho">
+        <h3>Gewonnen</h3>
+        <p><b>Viriato · LOBOS</b> heeft <b>499|443 Castelo do Vale</b> veroverd van <b>Dona Urraca · CORVO</b></p>
+        <span class="quando">2 minuten geleden</span>
+      </article>
+      <article class="cartao vidro perda">
+        <h3>Verloren</h3>
+        <p><b>Conde Negro · FALCÃO</b> heeft <b>512|467 Moinho Velho</b> veroverd van <b>Brites · LOBOS</b></p>
+        <span class="quando">25 minuten geleden</span>
+      </article>
+      <article class="cartao vidro ataque">
+        <h3>Onder vuur</h3>
+        <p>Hebben het afgelopen uur troepen verslagen als verdediger: <b>Brites · LOBOS</b> +48 200 ODD</p>
+        <span class="quando">40 minuten geleden</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="guerra" data-camara="560,600,3.6">
+    <div class="painel guerra vidro">
+      <div class="calculadora">
+        <h2>Welke aanval komt eraan?</h2>
+        <p>Geef <code>/looptijden</code> de herkomst, het doel en de aankomsttijd. Hij zegt wanneer elke eenheid vertrok en welke afvallen. Probeer het hier.</p>
+        <form id="calculo" hidden>
+          <label>Van<input name="de" value="500|500" inputmode="text" autocomplete="off" spellcheck="false"></label>
+          <label>Naar<input name="para" value="512|467" autocomplete="off" spellcheck="false"></label>
+          <label>Komt aan over<input name="chega" value="8:00" autocomplete="off" spellcheck="false"></label>
+          <label>Snelheid<input name="velocidade" type="number" value="1" min="0.1" max="1000" step="any"></label>
+        </form>
+        <p id="veredicto" role="status"></p>
+        <table id="tempos" hidden>
+          <thead><tr><th scope="col">Eenheid</th><th scope="col">Looptijd</th><th scope="col">Vertrek</th></tr></thead>
+          <tbody><tr data-minutos="9"><th scope="row">Verkenner</th><td></td><td></td></tr><tr data-minutos="10"><th scope="row">Lichte cavalerie, Bereden boogschutter, Ridder</th><td></td><td></td></tr><tr data-minutos="11"><th scope="row">Zware cavalerie</th><td></td><td></td></tr><tr data-minutos="18"><th scope="row">Speervechter, Bijlvechter, Boogschutter</th><td></td><td></td></tr><tr data-minutos="22"><th scope="row">Zwaardvechter</th><td></td><td></td></tr><tr data-minutos="30"><th scope="row">Ram, Katapult</th><td></td><td></td></tr><tr data-minutos="35"><th scope="row">Edelman</th><td></td><td></td></tr></tbody>
+        </table>
+        <p class="nota">Snelheid is wereldsnelheid maal eenheidssnelheid. De bot gebruikt die van de echte wereld.</p>
+      </div>
+      <div class="armas">
+        <h3>Wie klappen krijgt</h3><p>Aankomende aanvallen toont het spel alleen aan wie ze krijgt. Openbaar is de ODD: stijgt die, dan heeft iemand aangeklopt. <code>/aanvallen</code> zet iedereen op volgorde en <code>/volgen</code> meldt het in het kanaal.</p>
+        <h3>Waar aan te vallen</h3><p><code>/doelen</code> toont de dichtstbijzijnde barbaren en inactieve spelers.</p>
+        <h3>Precies op tijd</h3><p><code>/herinnering</code> roept je als het tijd is om te sturen.</p>
+        <h3>Rapporten in het kanaal</h3><p>Plak de link van een openbaar rapport in <code>/rapport</code> en de stam ziet troepen en verliezen zonder Discord te verlaten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="graficos" data-camara="440,560,2">
+    <div class="painel vidro">
+      <h2>Grafieken, klaar voor de stamraad</h2>
+      <p>Dit zijn de afbeeldingen die de bot stuurt, hier met voorbeeldgegevens.</p>
+      <div class="separadores" role="tablist" aria-label="Grafieken" hidden><button role="tab" id="s0" aria-controls="g0" aria-selected="true">Verloop</button><button role="tab" id="s1" aria-controls="g1" aria-selected="false" tabindex=-1>Wie wordt aangevallen</button><button role="tab" id="s2" aria-controls="g2" aria-selected="false" tabindex=-1>Kaart</button><button role="tab" id="s3" aria-controls="g3" aria-selected="false" tabindex=-1>Vergelijken</button><button role="tab" id="s4" aria-controls="g4" aria-selected="false" tabindex=-1>Uren</button><button role="tab" id="s5" aria-controls="g5" aria-selected="false" tabindex=-1>Dagsaldo</button></div>
+      <figure id="g0"><img src="../img/nl/evolucao.webp" width="1600" height="840" loading="lazy" alt="/grafiek toont punten, dorpen of OD van maximaal vijf stammen of spelers."><figcaption><code>/grafiek</code> toont punten, dorpen of OD van maximaal vijf stammen of spelers.</figcaption></figure><figure id="g1"><img src="../img/nl/ataques.webp" width="1600" height="880" loading="lazy" alt="/aanvallen rangschikt spelers op troepen die ze als verdediger versloegen."><figcaption><code>/aanvallen</code> rangschikt spelers op troepen die ze als verdediger versloegen.</figcaption></figure><figure id="g2"><img src="../img/nl/mapa.webp" width="1600" height="1780" loading="lazy" alt="/kaart kleurt de dorpen van maximaal vijf stammen of spelers."><figcaption><code>/kaart</code> kleurt de dorpen van maximaal vijf stammen of spelers.</figcaption></figure><figure id="g3"><img src="../img/nl/comparar.webp" width="1600" height="840" loading="lazy" alt="/vergelijk zet er twee of drie naast elkaar, sinds het begin van de wereld."><figcaption><code>/vergelijk</code> zet er twee of drie naast elkaar, sinds het begin van de wereld.</figcaption></figure><figure id="g4"><img src="../img/nl/horas.webp" width="1600" height="680" loading="lazy" alt="/overzicht toont op welke uren dorpen vallen."><figcaption><code>/overzicht</code> toont op welke uren dorpen vallen.</figcaption></figure><figure id="g5"><img src="../img/nl/saldo.webp" width="1600" height="948" loading="lazy" alt="/overzicht zegt ook wie dorpen won en verloor."><figcaption><code>/overzicht</code> zegt ook wie dorpen won en verloor.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="comandos" data-camara="610,420,4.2">
+    <div class="painel vidro">
+      <h2>Opdrachten</h2>
+      <p>Namen verschijnen tijdens het typen, in de taal van je Discord.</p>
+      <div class="grupos"><div><h3>Stammen en spelers</h3><dl><div><dt>/stammen</dt><dd>Stammen op punten</dd></div><div><dt>/stam</dt><dd>Profiel van een stam</dd></div><div><dt>/speler</dt><dd>Profiel van een speler</dd></div><div><dt>/vergelijk</dt><dd>Vergelijkt stammen of spelers</dd></div><div><dt>/top</dt><dd>De 10 beste spelers</dd></div><div><dt>/post</dt><dd>Stamleden, klaar om in een spelbericht te plakken</dd></div></dl></div><div><h3>Wereld</h3><dl><div><dt>/overzicht</dt><dd>Grootste stijgingen, stamsaldo en uren van de veroveringen</dd></div><div><dt>/grafiek</dt><dd>Punten, dorpen of OD door de tijd</dd></div><div><dt>/kaart</dt><dd>Waar de dorpen liggen</dd></div><div><dt>/dorp</dt><dd>Van wie een dorp is en wie het veroverde</dd></div></dl></div><div><h3>Oorlog</h3><dl><div><dt>/aanvallen</dt><dd>Wie wordt aangevallen, wie aanvalt en wie dorpen verliest</dd></div><div><dt>/looptijden</dt><dd>Looptijd van elke eenheid en welke aanval het kan zijn</dd></div><div><dt>/doelen</dt><dd>Barbaren of inactieve spelers bij jou in de buurt</dd></div><div><dt>/herinnering</dt><dd>Waarschuwt je op tijd, bijvoorbeeld om een aanval te sturen</dd></div><div><dt>/rapport</dt><dd>Toont een openbaar rapport uit het spel</dd></div></dl></div><div><h3>Beheer</h3><dl><div><dt>/instellen</dt><dd>Kies de wereld en het kanaal voor meldingen en het dagelijkse overzicht</dd></div><div><dt>/opties</dt><dd>Taal, dagelijks overzicht, vermelding bij verlies en meer</dd></div><div><dt>/volgen</dt><dd>Volgt stammen en spelers in dit kanaal</dd></div><div><dt>/kanaal</dt><dd>Gebruikt een andere wereld voor opdrachten in dit kanaal</dd></div><div><dt>/diagnose</dt><dd>Controleert of alles klaar is in een kanaal</dd></div></dl></div></div>
+      <h2 class="segundo">Zoals jouw stam het wil</h2>
+      <ul class="ajustes"><li>Taal van de bot op de server, keuze uit acht</li><li>Rol om te vermelden bij verlies</li><li>Minimale dorpspunten voor een melding</li><li>Barbaren en interne overnames, aan of uit</li><li>Dagelijks overzicht, op het uur dat jij kiest</li><li>Hoeveel ODD telt als aanval, per kanaal</li></ul>
+    </div>
+  </section>
+
+  <section id="mundos" data-camara="500,500,1.05">
+    <div class="painel vidro">
+      <h2>Alle werelden, uit alle landen</h2>
+      <p>Op 23 december 2026 waren er 171 werelden open. Nieuwe komen er vanzelf bij en elke wereld gebruikt de tijd van zijn land.</p>
+      <ul class="mercados"><li><span>tribalwars.com.pt</span> <b>9</b></li><li><span>tribalwars.com.br</span> <b>11</b></li><li><span>tribalwars.net</span> <b>10</b></li><li><span>tribalwars.co.uk</span> <b>7</b></li><li><span>tribalwars.us</span> <b>7</b></li><li><span>die-staemme.de</span> <b>13</b></li><li><span>staemme.ch</span> <b>4</b></li><li><span>tribalwars.nl</span> <b>10</b></li><li><span>guerrastribales.es</span> <b>10</b></li><li><span>tribals.it</span> <b>7</b></li><li><span>guerretribale.fr</span> <b>8</b></li><li><span>plemiona.pl</span> <b>14</b></li><li><span>divokekmeny.cz</span> <b>8</b></li><li><span>divoke-kmene.sk</span> <b>6</b></li><li><span>triburile.ro</span> <b>9</b></li><li><span>klanhaboru.hu</span> <b>10</b></li><li><span>fyletikesmaxes.gr</span> <b>7</b></li><li><span>klanlar.org</span> <b>9</b></li><li><span>tribalwars.ae</span> <b>8</b></li><li><span>tribalwars.works</span> <b>4</b></li></ul>
+      <p>Heeft nog niemand om jouw wereld gevraagd? De eerste keer duurt het even voor de gegevens er zijn.</p>
+    </div>
+  </section>
+
+  <section id="comecar" class="lado" data-camara="420,455,3.4">
+    <div class="texto vidro">
+      <h2>Aan de slag</h2>
+      <ol>
+        <li><b>Voeg de bot toe</b> aan een server die je mag beheren.</li>
+        <li><b>Typ <code>/instellen</code></b> en kies de wereld, het kanaal, de stammen en het uur van het overzicht.</li>
+        <li><b>Wacht op de volgende verovering.</b> Probeer intussen <code>/help</code> en kies de taal in <code>/opties</code>.</li>
+      </ol>
+      <p><a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Toevoegen aan Discord</a></p>
+    </div>
+    <div class="perguntas vidro">
+      <h2>Vragen</h2>
+      <details><summary>Moet ik mijn spelaccount geven?</summary><p>Nee. De bot leest alleen wat het spel voor iedereen publiceert. Hij logt niet in en voert geen acties uit in het spel.</p></details>
+      <details><summary>Waarschuwt hij voor aankomende aanvallen?</summary><p>Nee: alleen jouw account ziet die. De bot meldt het na het gevecht, als de ODD stijgt, en helpt je bepalen welke eenheid in de aanval zit die jij ziet.</p></details>
+      <details><summary>Hoe recent zijn de gegevens?</summary><p>Veroveringen worden elke minuut opgevraagd. Punten, leden en OD komen uit de openbare bestanden van het spel, die de bot elk uur leest.</p></details>
+      <details><summary>Wat wordt er van mijn server bewaard?</summary><p>De ID's van de server, de kanalen en de te vermelden rol, de taal, de werelden, de gevolgde stammen en spelers en de opties. Van een herinnering de tekst en wie erom vroeg, tot ze is afgeleverd. Verwijder je de bot, dan wordt dit allemaal gewist.</p></details>
+      <details><summary>Ik krijg geen meldingen. Waarom?</summary><p>In het gekozen kanaal moet de bot het kanaal kunnen bekijken, berichten verzenden, links insluiten en bestanden bijvoegen. <code>/diagnose</code> zegt wat er ontbreekt.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Onofficieel, gratis project voor de community. Niet verbonden aan InnoGames; Tribal Wars is een merk van InnoGames.</p>
+</footer>
+
+<div class="leme vidro" hidden>
+  <p id="aldeia" role="status">Sleep om te bewegen, scroll om te zoomen en klik op een dorp.</p>
+  <button type="button" data-zoom="1.6" aria-label="Inzoomen">+</button>
+  <button type="button" data-zoom="0.625" aria-label="Uitzoomen">−</button>
+  <button type="button" class="fechar">Terug naar de pagina</button>
+</div>
+
+<canvas id="lente" aria-hidden="true"></canvas>
+<svg id="filtros" width="0" height="0" aria-hidden="true"></svg>
+<script type="application/json" id="textos">{"tomou": "{0} heeft {1} veroverd van {2}", "barbara": "Barbarendorp", "outra": "Dorp van een andere stam", "pode": "Als hij al onderweg is, is de traagste: {0}", "nenhuma": "Ze zouden allemaal nog op tijd kunnen vertrekken.", "mal": "Schrijf coördinaten als 500|500 en de tijd als 2:30.", "ainda": "nog niet vertrokken", "explorar": "Verken de kaart", "fechar_mapa": "Terug naar de pagina"}</script>
+<script src="../mapa.js" defer></script>
+<script src="../pagina.js" defer></script>
+</body>
+</html>

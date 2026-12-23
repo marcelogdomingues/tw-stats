@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="{{codigo}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descricao}}">
+<link rel="canonical" href="{{endereco}}">
+{{alternativas}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descricao}}">
+<meta property="og:url" content="{{endereco}}">
+<meta property="og:image" content="https://marcelogdomingues.github.io/tw-stats/img/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#cfe0a4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1230" media="(prefers-color-scheme: dark)">
+<script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch { /* sem memória, segue o sistema */ }</script>
+<link rel="icon" href="{{raiz}}img/avatar.png">
+<link rel="preload" href="{{raiz}}fontes/GrenzeGotisch-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{raiz}}estilo.css">
+</head>
+<body>
+<a class="saltar" href="#conteudo">{{saltar}}</a>
+
+<div class="mundo" data-raiz="{{raiz}}">
+  <canvas id="mapa" aria-hidden="true"></canvas>
+  <canvas id="vida" aria-hidden="true"></canvas>
+</div>
+
+<header class="topo vidro">
+  <a class="marca" href="#conteudo"><img src="{{raiz}}img/avatar.png" width="36" height="36" alt="">TwStats</a>
+  <nav aria-label="{{principal}}">
+    <a href="#alertas">{{m_alertas}}</a>
+    <a href="#guerra">{{m_guerra}}</a>
+    <a href="#graficos">{{m_graficos}}</a>
+    <a href="#comandos">{{m_comandos}}</a>
+    <a href="#mundos">{{m_mundos}}</a>
+  </nav>
+  <details class="linguas">
+    <summary aria-label="{{lingua}}: {{lingua_atual}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{l}}</span></summary>
+    <div class="lista-linguas">{{linguas}}</div>
+  </details>
+  <button class="tema" type="button" aria-label="{{tema}}" title="{{tema}}" hidden>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+  </button>
+  <a class="botao pequeno" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">{{adicionar}}</a>
+</header>
+
+<main id="conteudo">
+  <section class="abertura" data-camara="505,505,1.25">
+    <div class="frase">
+      <h1>{{h1}}</h1>
+      <p>{{abertura}}</p>
+      <p class="acoes">
+        <a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">{{adicionar_longo}}</a>
+        <a class="botao claro" href="#comecar">{{comecar_botao}}</a>
+      </p>
+      <p class="sugestao" hidden></p>
+    </div>
+    <div class="legenda vidro">
+      <p class="noticia" aria-hidden="true"></p>
+      <ul>
+        <li class="lobos">LOBOS</li><li class="corvo">CORVO</li><li class="falcao">FALCÃO</li><li class="muro">MURO</li><li class="ferro">FERRO</li><li class="urso">URSO</li>
+      </ul>
+      <p class="rodape-legenda"><span>{{inventado}}</span> <button class="explorar" type="button" hidden>{{explorar}}</button></p>
+    </div>
+  </section>
+
+  <section id="alertas" class="lado" data-camara="596,540,4.6">
+    <div class="texto vidro">
+      <h2>{{alertas_h}}</h2>
+      <p>{{alertas_1}}</p>
+      <p>{{alertas_2}}</p>
+    </div>
+    <div class="cartoes" role="group" aria-label="{{exemplos}}">
+      <article class="cartao vidro ganho">
+        <h3>{{ganhos}}</h3>
+        <p>{{ex_ganho}}</p>
+        <span class="quando">{{ha2}}</span>
+      </article>
+      <article class="cartao vidro perda">
+        <h3>{{perdas}}</h3>
+        <p>{{ex_perda}}</p>
+        <span class="quando">{{ha25}}</span>
+      </article>
+      <article class="cartao vidro ataque">
+        <h3>{{sob}}</h3>
+        <p>{{sob_texto}} <b>Brites · LOBOS</b> +48 200 ODD</p>
+        <span class="quando">{{ha40}}</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="guerra" data-camara="560,600,3.6">
+    <div class="painel guerra vidro">
+      <div class="calculadora">
+        <h2>{{guerra_h}}</h2>
+        <p>{{guerra_1}}</p>
+        <form id="calculo" hidden>
+          <label>{{de_onde}}<input name="de" value="500|500" inputmode="text" autocomplete="off" spellcheck="false"></label>
+          <label>{{para_onde}}<input name="para" value="512|467" autocomplete="off" spellcheck="false"></label>
+          <label>{{chega}}<input name="chega" value="8:00" autocomplete="off" spellcheck="false"></label>
+          <label>{{velocidade}}<input name="velocidade" type="number" value="1" min="0.1" max="1000" step="any"></label>
+        </form>
+        <p id="veredicto" role="status"></p>
+        <table id="tempos" hidden>
+          <thead><tr><th scope="col">{{unidade}}</th><th scope="col">{{viagem}}</th><th scope="col">{{saida}}</th></tr></thead>
+          <tbody>{{unidades}}</tbody>
+        </table>
+        <p class="nota">{{velocidade_nota}}</p>
+      </div>
+      <div class="armas">
+        <h3>{{g1_h}}</h3><p>{{g1}}</p>
+        <h3>{{g2_h}}</h3><p>{{g2}}</p>
+        <h3>{{g3_h}}</h3><p>{{g3}}</p>
+        <h3>{{g4_h}}</h3><p>{{g4}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="graficos" data-camara="440,560,2">
+    <div class="painel vidro">
+      <h2>{{graficos_h}}</h2>
+      <p>{{graficos_1}}</p>
+      <div class="separadores" role="tablist" aria-label="{{m_graficos}}" hidden>{{separadores}}</div>
+      {{figuras}}
+    </div>
+  </section>
+
+  <section id="comandos" data-camara="610,420,4.2">
+    <div class="painel vidro">
+      <h2>{{m_comandos}}</h2>
+      <p>{{comandos_1}}</p>
+      <div class="grupos">{{comandos}}</div>
+      <h2 class="segundo">{{opcoes_h}}</h2>
+      <ul class="ajustes"><li>{{o1}}</li><li>{{o2}}</li><li>{{o3}}</li><li>{{o4}}</li><li>{{o5}}</li><li>{{o6}}</li></ul>
+    </div>
+  </section>
+
+  <section id="mundos" data-camara="500,500,1.05">
+    <div class="painel vidro">
+      <h2>{{mundos_h}}</h2>
+      <p>{{mundos_1}}</p>
+      <ul class="mercados">{{mercados}}</ul>
+      <p>{{mundos_2}}</p>
+    </div>
+  </section>
+
+  <section id="comecar" class="lado" data-camara="420,455,3.4">
+    <div class="texto vidro">
+      <h2>{{comecar_botao}}</h2>
+      <ol>
+        <li>{{passo_1}}</li>
+        <li>{{passo_2}}</li>
+        <li>{{passo_3}}</li>
+      </ol>
+      <p><a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">{{adicionar_longo}}</a></p>
+    </div>
+    <div class="perguntas vidro">
+      <h2>{{perguntas}}</h2>
+      <details><summary>{{q1}}</summary><p>{{r1}}</p></details>
+      <details><summary>{{q2}}</summary><p>{{r2}}</p></details>
+      <details><summary>{{q3}}</summary><p>{{r3}}</p></details>
+      <details><summary>{{q4}}</summary><p>{{r4}}</p></details>
+      <details><summary>{{q5}}</summary><p>{{r5}}</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>{{rodape}}</p>
+</footer>
+
+<div class="leme vidro" hidden>
+  <p id="aldeia" role="status">{{ajuda_mapa}}</p>
+  <button type="button" data-zoom="1.6" aria-label="{{aproximar}}">+</button>
+  <button type="button" data-zoom="0.625" aria-label="{{afastar}}">−</button>
+  <button type="button" class="fechar">{{fechar_mapa}}</button>
+</div>
+
+<canvas id="lente" aria-hidden="true"></canvas>
+<svg id="filtros" width="0" height="0" aria-hidden="true"></svg>
+<script type="application/json" id="textos">{{json}}</script>
+<script src="{{raiz}}mapa.js" defer></script>
+<script src="{{raiz}}pagina.js" defer></script>
+</body>
+</html>

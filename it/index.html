@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwStats: statistiche di Tribal Wars sul tuo Discord</title>
+<meta name="description" content="Bot Discord gratuito con conquiste al minuto, avviso di chi è sotto attacco, tempi di viaggio, grafici e mappe di tutti i mondi di Tribal Wars.">
+<link rel="canonical" href="https://marcelogdomingues.github.io/tw-stats/it/">
+<link rel="alternate" hreflang="pt" href="https://marcelogdomingues.github.io/tw-stats/">
+<link rel="alternate" hreflang="en" href="https://marcelogdomingues.github.io/tw-stats/en/">
+<link rel="alternate" hreflang="es" href="https://marcelogdomingues.github.io/tw-stats/es/">
+<link rel="alternate" hreflang="fr" href="https://marcelogdomingues.github.io/tw-stats/fr/">
+<link rel="alternate" hreflang="de" href="https://marcelogdomingues.github.io/tw-stats/de/">
+<link rel="alternate" hreflang="it" href="https://marcelogdomingues.github.io/tw-stats/it/">
+<link rel="alternate" hreflang="pl" href="https://marcelogdomingues.github.io/tw-stats/pl/">
+<link rel="alternate" hreflang="nl" href="https://marcelogdomingues.github.io/tw-stats/nl/">
+<link rel="alternate" hreflang="x-default" href="https://marcelogdomingues.github.io/tw-stats/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TwStats: statistiche di Tribal Wars sul tuo Discord">
+<meta property="og:description" content="Bot Discord gratuito con conquiste al minuto, avviso di chi è sotto attacco, tempi di viaggio, grafici e mappe di tutti i mondi di Tribal Wars.">
+<meta property="og:url" content="https://marcelogdomingues.github.io/tw-stats/it/">
+<meta property="og:image" content="https://marcelogdomingues.github.io/tw-stats/img/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#cfe0a4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1230" media="(prefers-color-scheme: dark)">
+<script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch { /* sem memória, segue o sistema */ }</script>
+<link rel="icon" href="../img/avatar.png">
+<link rel="preload" href="../fontes/GrenzeGotisch-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<a class="saltar" href="#conteudo">Vai al contenuto</a>
+
+<div class="mundo" data-raiz="../">
+  <canvas id="mapa" aria-hidden="true"></canvas>
+  <canvas id="vida" aria-hidden="true"></canvas>
+</div>
+
+<header class="topo vidro">
+  <a class="marca" href="#conteudo"><img src="../img/avatar.png" width="36" height="36" alt="">TwStats</a>
+  <nav aria-label="Principale">
+    <a href="#alertas">Avvisi</a>
+    <a href="#guerra">Attacchi</a>
+    <a href="#graficos">Grafici</a>
+    <a href="#comandos">Comandi</a>
+    <a href="#mundos">Mondi</a>
+  </nav>
+  <details class="linguas">
+    <summary aria-label="Lingua: Italiano"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>it</span></summary>
+    <div class="lista-linguas"><a href="../" lang="pt" hreflang="pt" data-esta="Esta página existe em português">Português</a><a href="../en/" lang="en" hreflang="en" data-esta="This page is available in English">English</a><a href="../es/" lang="es" hreflang="es" data-esta="Esta página está en español">Español</a><a href="../fr/" lang="fr" hreflang="fr" data-esta="Cette page existe en français">Français</a><a href="../de/" lang="de" hreflang="de" data-esta="Diese Seite gibt es auf Deutsch">Deutsch</a><a href="../it/" lang="it" hreflang="it" aria-current=page data-esta="Questa pagina è in italiano">Italiano</a><a href="../pl/" lang="pl" hreflang="pl" data-esta="Ta strona jest po polsku">Polski</a><a href="../nl/" lang="nl" hreflang="nl" data-esta="Deze pagina is er in het Nederlands">Nederlands</a></div>
+  </details>
+  <button class="tema" type="button" aria-label="Passa dal giorno alla notte" title="Passa dal giorno alla notte" hidden>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+  </button>
+  <a class="botao pequeno" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Aggiungi</a>
+</header>
+
+<main id="conteudo">
+  <section class="abertura" data-camara="505,505,1.25">
+    <div class="frase">
+      <h1>Il tuo mondo di Tribal Wars, al minuto</h1>
+      <p>TwStats segnala al tuo Discord ogni conquista, dice chi è sotto attacco e mostra i grafici di ogni tribù o giocatore, in tutti i mondi. È gratis.</p>
+      <p class="acoes">
+        <a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Aggiungi a Discord</a>
+        <a class="botao claro" href="#comecar">Come iniziare</a>
+      </p>
+      <p class="sugestao" hidden></p>
+    </div>
+    <div class="legenda vidro">
+      <p class="noticia" aria-hidden="true"></p>
+      <ul>
+        <li class="lobos">LOBOS</li><li class="corvo">CORVO</li><li class="falcao">FALCÃO</li><li class="muro">MURO</li><li class="ferro">FERRO</li><li class="urso">URSO</li>
+      </ul>
+      <p class="rodape-legenda"><span>Un mondo inventato, con 31.304 villaggi.</span> <button class="explorar" type="button" hidden>Esplora la mappa</button></p>
+    </div>
+  </section>
+
+  <section id="alertas" class="lado" data-camara="596,540,4.6">
+    <div class="texto vidro">
+      <h2>Ogni conquista arriva in pochi minuti</h2>
+      <p>Ogni minuto il bot chiede al gioco quali villaggi hanno cambiato proprietario. Tu scegli le tribù e lui separa guadagni, perdite e ciò che è barbaro o interno.</p>
+      <p>Con <code>/sorveglia</code> ogni canale sorveglia le sue tribù e i suoi giocatori: uno solo per le perdite, un altro solo per il nemico. E si può menzionare un ruolo ogni volta che cade un villaggio.</p>
+    </div>
+    <div class="cartoes" role="group" aria-label="Esempi di avvisi">
+      <article class="cartao vidro ganho">
+        <h3>Guadagni</h3>
+        <p><b>Viriato · LOBOS</b> ha conquistato <b>499|443 Castelo do Vale</b> a <b>Dona Urraca · CORVO</b></p>
+        <span class="quando">2 minuti fa</span>
+      </article>
+      <article class="cartao vidro perda">
+        <h3>Perdite</h3>
+        <p><b>Conde Negro · FALCÃO</b> ha conquistato <b>512|467 Moinho Velho</b> a <b>Brites · LOBOS</b></p>
+        <span class="quando">25 minuti fa</span>
+      </article>
+      <article class="cartao vidro ataque">
+        <h3>Sotto attacco</h3>
+        <p>Hanno ucciso truppe in difesa nell'ultima ora: <b>Brites · LOBOS</b> +48 200 ODD</p>
+        <span class="quando">40 minuti fa</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="guerra" data-camara="560,600,3.6">
+    <div class="painel guerra vidro">
+      <div class="calculadora">
+        <h2>Che attacco sta arrivando?</h2>
+        <p>Dai a <code>/tempi</code> l'origine, il bersaglio e l'ora di arrivo. Ti dice quando è partita ogni unità e quali sono escluse. Provalo qui.</p>
+        <form id="calculo" hidden>
+          <label>Da<input name="de" value="500|500" inputmode="text" autocomplete="off" spellcheck="false"></label>
+          <label>A<input name="para" value="512|467" autocomplete="off" spellcheck="false"></label>
+          <label>Arriva tra<input name="chega" value="8:00" autocomplete="off" spellcheck="false"></label>
+          <label>Velocità<input name="velocidade" type="number" value="1" min="0.1" max="1000" step="any"></label>
+        </form>
+        <p id="veredicto" role="status"></p>
+        <table id="tempos" hidden>
+          <thead><tr><th scope="col">Unità</th><th scope="col">Viaggio</th><th scope="col">Partenza</th></tr></thead>
+          <tbody><tr data-minutos="9"><th scope="row">Esploratore</th><td></td><td></td></tr><tr data-minutos="10"><th scope="row">Cavalleria leggera, Arciere a cavallo, Paladino</th><td></td><td></td></tr><tr data-minutos="11"><th scope="row">Cavalleria pesante</th><td></td><td></td></tr><tr data-minutos="18"><th scope="row">Lanciere, Guerriero con ascia, Arciere</th><td></td><td></td></tr><tr data-minutos="22"><th scope="row">Spadaccino</th><td></td><td></td></tr><tr data-minutos="30"><th scope="row">Ariete, Catapulta</th><td></td><td></td></tr><tr data-minutos="35"><th scope="row">Nobile</th><td></td><td></td></tr></tbody>
+        </table>
+        <p class="nota">La velocità è quella del mondo per quella delle unità. Il bot usa quella del mondo vero.</p>
+      </div>
+      <div class="armas">
+        <h3>Chi le sta prendendo</h3><p>Il gioco mostra gli attacchi in arrivo solo a chi sta per riceverli. Ciò che è pubblico è l'ODD: quando sale, qualcuno ha bussato a quella porta. <code>/attacchi</code> mette tutti in ordine e <code>/sorveglia</code> avvisa il canale.</p>
+        <h3>Dove attaccare</h3><p><code>/bersagli</code> mostra i barbari e i giocatori inattivi più vicini.</p>
+        <h3>All'ora giusta</h3><p><code>/promemoria</code> ti chiama quando è ora di inviare.</p>
+        <h3>Rapporti nel canale</h3><p>Incolla il link di un rapporto pubblico in <code>/rapporto</code> e la tribù vede truppe e perdite senza uscire da Discord.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="graficos" data-camara="440,560,2">
+    <div class="painel vidro">
+      <h2>Grafici pronti per il consiglio della tribù</h2>
+      <p>Queste sono le immagini che il bot invia, qui con dati di esempio.</p>
+      <div class="separadores" role="tablist" aria-label="Grafici" hidden><button role="tab" id="s0" aria-controls="g0" aria-selected="true">Andamento</button><button role="tab" id="s1" aria-controls="g1" aria-selected="false" tabindex=-1>Chi è attaccato</button><button role="tab" id="s2" aria-controls="g2" aria-selected="false" tabindex=-1>Mappa</button><button role="tab" id="s3" aria-controls="g3" aria-selected="false" tabindex=-1>Confronto</button><button role="tab" id="s4" aria-controls="g4" aria-selected="false" tabindex=-1>Ore di attacco</button><button role="tab" id="s5" aria-controls="g5" aria-selected="false" tabindex=-1>Saldo del giorno</button></div>
+      <figure id="g0"><img src="../img/it/evolucao.webp" width="1600" height="840" loading="lazy" alt="/grafico mostra punti, villaggi o OD di massimo cinque tribù o giocatori."><figcaption><code>/grafico</code> mostra punti, villaggi o OD di massimo cinque tribù o giocatori.</figcaption></figure><figure id="g1"><img src="../img/it/ataques.webp" width="1600" height="880" loading="lazy" alt="/attacchi ordina i giocatori per truppe uccise in difesa."><figcaption><code>/attacchi</code> ordina i giocatori per truppe uccise in difesa.</figcaption></figure><figure id="g2"><img src="../img/it/mapa.webp" width="1600" height="1780" loading="lazy" alt="/mappa colora i villaggi di massimo cinque tribù o giocatori."><figcaption><code>/mappa</code> colora i villaggi di massimo cinque tribù o giocatori.</figcaption></figure><figure id="g3"><img src="../img/it/comparar.webp" width="1600" height="840" loading="lazy" alt="/confronta ne mette due o tre fianco a fianco, dall&#x27;inizio del mondo."><figcaption><code>/confronta</code> ne mette due o tre fianco a fianco, dall'inizio del mondo.</figcaption></figure><figure id="g4"><img src="../img/it/horas.webp" width="1600" height="680" loading="lazy" alt="/riepilogo mostra a che ore cadono i villaggi."><figcaption><code>/riepilogo</code> mostra a che ore cadono i villaggi.</figcaption></figure><figure id="g5"><img src="../img/it/saldo.webp" width="1600" height="948" loading="lazy" alt="/riepilogo dice anche chi ha guadagnato e chi ha perso villaggi."><figcaption><code>/riepilogo</code> dice anche chi ha guadagnato e chi ha perso villaggi.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="comandos" data-camara="610,420,4.2">
+    <div class="painel vidro">
+      <h2>Comandi</h2>
+      <p>I nomi compaiono mentre scrivi, nella lingua del tuo Discord.</p>
+      <div class="grupos"><div><h3>Tribù e giocatori</h3><dl><div><dt>/lista-tribù</dt><dd>Elenco delle tribù per punti</dd></div><div><dt>/tribù</dt><dd>Scheda di una tribù</dd></div><div><dt>/giocatore</dt><dd>Scheda di un giocatore</dd></div><div><dt>/confronta</dt><dd>Confronta tribù o giocatori</dd></div><div><dt>/top</dt><dd>I 10 migliori giocatori</dd></div><div><dt>/posta</dt><dd>I membri delle tribù, pronti da incollare nella posta del gioco</dd></div></dl></div><div><h3>Mondo</h3><dl><div><dt>/riepilogo</dt><dd>Maggiori aumenti, saldo delle tribù e ore delle conquiste</dd></div><div><dt>/grafico</dt><dd>Punti, villaggi o OD nel tempo</dd></div><div><dt>/mappa</dt><dd>Dove sono i villaggi</dd></div><div><dt>/villaggio</dt><dd>Di chi è un villaggio e chi l&#x27;ha conquistato</dd></div></dl></div><div><h3>Guerra</h3><dl><div><dt>/attacchi</dt><dd>Chi è sotto attacco, chi attacca e chi perde villaggi</dd></div><div><dt>/tempi</dt><dd>Tempo di viaggio di ogni unità e quale attacco può essere</dd></div><div><dt>/bersagli</dt><dd>Barbari o giocatori inattivi vicino a te</dd></div><div><dt>/promemoria</dt><dd>Ti avvisa all&#x27;ora giusta, per esempio per inviare un attacco</dd></div><div><dt>/rapporto</dt><dd>Mostra un rapporto pubblico del gioco</dd></div></dl></div><div><h3>Amministrazione</h3><dl><div><dt>/configura</dt><dd>Scegli il mondo e il canale di avvisi e riepilogo giornaliero</dd></div><div><dt>/opzioni</dt><dd>Lingua, riepilogo giornaliero, menzione sulle perdite e altro</dd></div><div><dt>/sorveglia</dt><dd>Sorveglia tribù e giocatori in questo canale</dd></div><div><dt>/canale</dt><dd>Usa un altro mondo per i comandi di questo canale</dd></div><div><dt>/diagnosi</dt><dd>Controlla che in un canale sia tutto pronto</dd></div></dl></div></div>
+      <h2 class="segundo">Come vuole la tua tribù</h2>
+      <ul class="ajustes"><li>Lingua del bot nel server, tra otto</li><li>Ruolo da menzionare sulle perdite</li><li>Punti minimi di un villaggio per avvisare</li><li>Barbari e scambi interni, attivi o no</li><li>Riepilogo giornaliero, all'ora che vuoi</li><li>Quanto ODD conta come attacco, in ogni canale</li></ul>
+    </div>
+  </section>
+
+  <section id="mundos" data-camara="500,500,1.05">
+    <div class="painel vidro">
+      <h2>Tutti i mondi, di tutti i paesi</h2>
+      <p>Il 23 dicembre 2026 i mondi aperti erano 171. I nuovi si aggiungono da soli e ognuno usa l'ora del suo paese.</p>
+      <ul class="mercados"><li><span>tribalwars.com.pt</span> <b>9</b></li><li><span>tribalwars.com.br</span> <b>11</b></li><li><span>tribalwars.net</span> <b>10</b></li><li><span>tribalwars.co.uk</span> <b>7</b></li><li><span>tribalwars.us</span> <b>7</b></li><li><span>die-staemme.de</span> <b>13</b></li><li><span>staemme.ch</span> <b>4</b></li><li><span>tribalwars.nl</span> <b>10</b></li><li><span>guerrastribales.es</span> <b>10</b></li><li><span>tribals.it</span> <b>7</b></li><li><span>guerretribale.fr</span> <b>8</b></li><li><span>plemiona.pl</span> <b>14</b></li><li><span>divokekmeny.cz</span> <b>8</b></li><li><span>divoke-kmene.sk</span> <b>6</b></li><li><span>triburile.ro</span> <b>9</b></li><li><span>klanhaboru.hu</span> <b>10</b></li><li><span>fyletikesmaxes.gr</span> <b>7</b></li><li><span>klanlar.org</span> <b>9</b></li><li><span>tribalwars.ae</span> <b>8</b></li><li><span>tribalwars.works</span> <b>4</b></li></ul>
+      <p>Nessuno ha ancora chiesto il tuo mondo? La prima volta i dati ci mettono un po' ad arrivare.</p>
+    </div>
+  </section>
+
+  <section id="comecar" class="lado" data-camara="420,455,3.4">
+    <div class="texto vidro">
+      <h2>Come iniziare</h2>
+      <ol>
+        <li><b>Aggiungi il bot</b> a un server che puoi gestire.</li>
+        <li><b>Scrivi <code>/configura</code></b> e scegli il mondo, il canale, le tribù e l'ora del riepilogo.</li>
+        <li><b>Aspetta la prossima conquista.</b> Intanto prova <code>/aiuto</code> e scegli la lingua in <code>/opzioni</code>.</li>
+      </ol>
+      <p><a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Aggiungi a Discord</a></p>
+    </div>
+    <div class="perguntas vidro">
+      <h2>Domande</h2>
+      <details><summary>Devo dare il mio account di gioco?</summary><p>No. Il bot legge solo ciò che il gioco pubblica per tutti. Non fa login né esegue azioni nel gioco.</p></details>
+      <details><summary>Mi avvisa degli attacchi in arrivo?</summary><p>No: li vede solo il tuo account. Il bot avvisa dopo la battaglia, quando l'ODD sale, e ti aiuta a capire quale unità c'è nell'attacco che vedi.</p></details>
+      <details><summary>Quanto sono recenti i dati?</summary><p>Le conquiste vengono chieste ogni minuto. Punti, membri e OD arrivano dai file pubblici del gioco, che il bot consulta ogni ora.</p></details>
+      <details><summary>Cosa viene salvato del mio server?</summary><p>Gli identificativi del server, dei canali e del ruolo da menzionare, la lingua, i mondi, le tribù e i giocatori sorvegliati e le opzioni. Di un promemoria, il testo e chi l'ha chiesto, fino alla consegna. Quando rimuovi il bot, tutto viene cancellato.</p></details>
+      <details><summary>Non ricevo avvisi. Perché?</summary><p>Nel canale scelto il bot deve poter vedere il canale, inviare messaggi, incorporare link e allegare file. <code>/diagnosi</code> ti dice cosa manca.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Progetto non ufficiale e gratuito, fatto per la comunità. Non affiliato a InnoGames; Tribal Wars è un marchio di InnoGames.</p>
+</footer>
+
+<div class="leme vidro" hidden>
+  <p id="aldeia" role="status">Trascina per muoverti, usa la rotella per ingrandire e tocca un villaggio per vederlo.</p>
+  <button type="button" data-zoom="1.6" aria-label="Ingrandisci">+</button>
+  <button type="button" data-zoom="0.625" aria-label="Riduci">−</button>
+  <button type="button" class="fechar">Torna alla pagina</button>
+</div>
+
+<canvas id="lente" aria-hidden="true"></canvas>
+<svg id="filtros" width="0" height="0" aria-hidden="true"></svg>
+<script type="application/json" id="textos">{"tomou": "{0} ha conquistato {1} a {2}", "barbara": "Villaggio barbaro", "outra": "Villaggio di un'altra tribù", "pode": "Se è già in viaggio, la più lenta è: {0}", "nenhuma": "Tutte farebbero ancora in tempo a partire.", "mal": "Scrivi le coordinate come 500|500 e il tempo come 2:30.", "ainda": "non ancora partita", "explorar": "Esplora la mappa", "fechar_mapa": "Torna alla pagina"}</script>
+<script src="../mapa.js" defer></script>
+<script src="../pagina.js" defer></script>
+</body>
+</html>

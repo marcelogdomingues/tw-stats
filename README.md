@@ -1,8 +1,10 @@
-# TwStats
+# TwStats, o site
 
-Site do [TwStats](https://marcelogdomingues.github.io/tw-stats/), um bot de Discord gratuito com
-estatísticas dos mundos portugueses do Tribal Wars.
+Página do bot TwStats em oito línguas: https://marcelogdomingues.github.io/tw-stats/
 
-HTML, CSS e JavaScript sem dependências. Para ver localmente: `python -m http.server`.
+As páginas são geradas. Para mudar um texto, edita `construir/textos.txt` (uma linha por texto, as línguas
+separadas por `¦`) ou `construir/modelo.html` e corre:
 
-Projeto não oficial, sem ligação à InnoGames. Tipos de letra: Grenze Gotisch e Alegreya Sans (SIL OFL).
+    python construir/construir.py
+
+`construir/bot.json` traz do bot os nomes e as descrições dos comandos em cada língua.

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwStats: statystyki Plemion na twoim Discordzie</title>
+<meta name="description" content="Darmowy bot na Discorda: podboje co minutę, ostrzeżenie o atakach, czasy marszu, wykresy i mapy wszystkich światów Plemion.">
+<link rel="canonical" href="https://marcelogdomingues.github.io/tw-stats/pl/">
+<link rel="alternate" hreflang="pt" href="https://marcelogdomingues.github.io/tw-stats/">
+<link rel="alternate" hreflang="en" href="https://marcelogdomingues.github.io/tw-stats/en/">
+<link rel="alternate" hreflang="es" href="https://marcelogdomingues.github.io/tw-stats/es/">
+<link rel="alternate" hreflang="fr" href="https://marcelogdomingues.github.io/tw-stats/fr/">
+<link rel="alternate" hreflang="de" href="https://marcelogdomingues.github.io/tw-stats/de/">
+<link rel="alternate" hreflang="it" href="https://marcelogdomingues.github.io/tw-stats/it/">
+<link rel="alternate" hreflang="pl" href="https://marcelogdomingues.github.io/tw-stats/pl/">
+<link rel="alternate" hreflang="nl" href="https://marcelogdomingues.github.io/tw-stats/nl/">
+<link rel="alternate" hreflang="x-default" href="https://marcelogdomingues.github.io/tw-stats/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TwStats: statystyki Plemion na twoim Discordzie">
+<meta property="og:description" content="Darmowy bot na Discorda: podboje co minutę, ostrzeżenie o atakach, czasy marszu, wykresy i mapy wszystkich światów Plemion.">
+<meta property="og:url" content="https://marcelogdomingues.github.io/tw-stats/pl/">
+<meta property="og:image" content="https://marcelogdomingues.github.io/tw-stats/img/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#cfe0a4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1230" media="(prefers-color-scheme: dark)">
+<script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch { /* sem memória, segue o sistema */ }</script>
+<link rel="icon" href="../img/avatar.png">
+<link rel="preload" href="../fontes/GrenzeGotisch-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<a class="saltar" href="#conteudo">Przejdź do treści</a>
+
+<div class="mundo" data-raiz="../">
+  <canvas id="mapa" aria-hidden="true"></canvas>
+  <canvas id="vida" aria-hidden="true"></canvas>
+</div>
+
+<header class="topo vidro">
+  <a class="marca" href="#conteudo"><img src="../img/avatar.png" width="36" height="36" alt="">TwStats</a>
+  <nav aria-label="Główna">
+    <a href="#alertas">Alerty</a>
+    <a href="#guerra">Ataki</a>
+    <a href="#graficos">Wykresy</a>
+    <a href="#comandos">Polecenia</a>
+    <a href="#mundos">Światy</a>
+  </nav>
+  <details class="linguas">
+    <summary aria-label="Język: Polski"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>pl</span></summary>
+    <div class="lista-linguas"><a href="../" lang="pt" hreflang="pt" data-esta="Esta página existe em português">Português</a><a href="../en/" lang="en" hreflang="en" data-esta="This page is available in English">English</a><a href="../es/" lang="es" hreflang="es" data-esta="Esta página está en español">Español</a><a href="../fr/" lang="fr" hreflang="fr" data-esta="Cette page existe en français">Français</a><a href="../de/" lang="de" hreflang="de" data-esta="Diese Seite gibt es auf Deutsch">Deutsch</a><a href="../it/" lang="it" hreflang="it" data-esta="Questa pagina è in italiano">Italiano</a><a href="../pl/" lang="pl" hreflang="pl" aria-current=page data-esta="Ta strona jest po polsku">Polski</a><a href="../nl/" lang="nl" hreflang="nl" data-esta="Deze pagina is er in het Nederlands">Nederlands</a></div>
+  </details>
+  <button class="tema" type="button" aria-label="Przełącz dzień i noc" title="Przełącz dzień i noc" hidden>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+  </button>
+  <a class="botao pequeno" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Dodaj</a>
+</header>
+
+<main id="conteudo">
+  <section class="abertura" data-camara="505,505,1.25">
+    <div class="frase">
+      <h1>Twój świat Plemion, co do minuty</h1>
+      <p>TwStats powiadamia twojego Discorda o każdym podboju, mówi, kto jest atakowany, i rysuje wykresy każdego plemienia i gracza, na wszystkich światach. Za darmo.</p>
+      <p class="acoes">
+        <a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Dodaj do Discorda</a>
+        <a class="botao claro" href="#comecar">Jak zacząć</a>
+      </p>
+      <p class="sugestao" hidden></p>
+    </div>
+    <div class="legenda vidro">
+      <p class="noticia" aria-hidden="true"></p>
+      <ul>
+        <li class="lobos">LOBOS</li><li class="corvo">CORVO</li><li class="falcao">FALCÃO</li><li class="muro">MURO</li><li class="ferro">FERRO</li><li class="urso">URSO</li>
+      </ul>
+      <p class="rodape-legenda"><span>Zmyślony świat z 31 304 wioskami.</span> <button class="explorar" type="button" hidden>Zwiedzaj mapę</button></p>
+    </div>
+  </section>
+
+  <section id="alertas" class="lado" data-camara="596,540,4.6">
+    <div class="texto vidro">
+      <h2>Każdy podbój dociera w kilka minut</h2>
+      <p>Co minutę bot pyta grę, które wioski zmieniły właściciela. Ty wybierasz plemiona, a on oddziela zdobycze, straty oraz to, co barbarzyńskie lub wewnętrzne.</p>
+      <p>Dzięki <code>/obserwuj</code> każdy kanał obserwuje swoje plemiona i graczy: jeden tylko straty, drugi tylko wroga. A gdy pada wioska, bot może wspomnieć wybraną rolę.</p>
+    </div>
+    <div class="cartoes" role="group" aria-label="Przykładowe powiadomienia">
+      <article class="cartao vidro ganho">
+        <h3>Zdobycze</h3>
+        <p><b>Viriato · LOBOS</b> podbija <b>499|443 Castelo do Vale</b>, poprzednio: <b>Dona Urraca · CORVO</b></p>
+        <span class="quando">2 min temu</span>
+      </article>
+      <article class="cartao vidro perda">
+        <h3>Straty</h3>
+        <p><b>Conde Negro · FALCÃO</b> podbija <b>512|467 Moinho Velho</b>, poprzednio: <b>Brites · LOBOS</b></p>
+        <span class="quando">25 min temu</span>
+      </article>
+      <article class="cartao vidro ataque">
+        <h3>Pod atakiem</h3>
+        <p>Zabili jednostki w obronie w ostatniej godzinie: <b>Brites · LOBOS</b> +48 200 ODD</p>
+        <span class="quando">40 min temu</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="guerra" data-camara="560,600,3.6">
+    <div class="painel guerra vidro">
+      <div class="calculadora">
+        <h2>Jaki atak nadchodzi?</h2>
+        <p>Podaj w <code>/czasy</code>, skąd idzie atak, dokąd i o której dotrze. Bot powie, kiedy wyruszyła każda jednostka i które można wykluczyć. Wypróbuj tutaj.</p>
+        <form id="calculo" hidden>
+          <label>Skąd<input name="de" value="500|500" inputmode="text" autocomplete="off" spellcheck="false"></label>
+          <label>Dokąd<input name="para" value="512|467" autocomplete="off" spellcheck="false"></label>
+          <label>Dotrze za<input name="chega" value="8:00" autocomplete="off" spellcheck="false"></label>
+          <label>Prędkość<input name="velocidade" type="number" value="1" min="0.1" max="1000" step="any"></label>
+        </form>
+        <p id="veredicto" role="status"></p>
+        <table id="tempos" hidden>
+          <thead><tr><th scope="col">Jednostka</th><th scope="col">Marsz</th><th scope="col">Wyjście</th></tr></thead>
+          <tbody><tr data-minutos="9"><th scope="row">Zwiadowca</th><td></td><td></td></tr><tr data-minutos="10"><th scope="row">Lekki kawalerzysta, Łucznik na koniu, Rycerz</th><td></td><td></td></tr><tr data-minutos="11"><th scope="row">Ciężki kawalerzysta</th><td></td><td></td></tr><tr data-minutos="18"><th scope="row">Pikinier, Topornik, Łucznik</th><td></td><td></td></tr><tr data-minutos="22"><th scope="row">Miecznik</th><td></td><td></td></tr><tr data-minutos="30"><th scope="row">Taran, Katapulta</th><td></td><td></td></tr><tr data-minutos="35"><th scope="row">Szlachcic</th><td></td><td></td></tr></tbody>
+        </table>
+        <p class="nota">Prędkość to prędkość świata razy prędkość jednostek. Bot używa tej z prawdziwego świata.</p>
+      </div>
+      <div class="armas">
+        <h3>Kto obrywa</h3><p>Nadchodzące ataki gra pokazuje tylko temu, kto je otrzyma. Publiczne jest ODD: gdy rośnie, ktoś zapukał do tych drzwi. <code>/ataki</code> szereguje wszystkich, a <code>/obserwuj</code> powiadamia kanał.</p>
+        <h3>Gdzie atakować</h3><p><code>/cele</code> pokazuje najbliższych barbarzyńców i nieaktywnych graczy.</p>
+        <h3>O właściwej porze</h3><p><code>/przypomnienie</code> zawoła cię, gdy pora wysyłać.</p>
+        <h3>Raporty na kanale</h3><p>Wklej link do publicznego raportu w <code>/raport</code>, a plemię zobaczy jednostki i straty bez wychodzenia z Discorda.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="graficos" data-camara="440,560,2">
+    <div class="painel vidro">
+      <h2>Wykresy gotowe na radę plemienia</h2>
+      <p>To obrazy, które wysyła bot, tutaj z przykładowymi danymi.</p>
+      <div class="separadores" role="tablist" aria-label="Wykresy" hidden><button role="tab" id="s0" aria-controls="g0" aria-selected="true">Rozwój</button><button role="tab" id="s1" aria-controls="g1" aria-selected="false" tabindex=-1>Kto jest atakowany</button><button role="tab" id="s2" aria-controls="g2" aria-selected="false" tabindex=-1>Mapa</button><button role="tab" id="s3" aria-controls="g3" aria-selected="false" tabindex=-1>Porównanie</button><button role="tab" id="s4" aria-controls="g4" aria-selected="false" tabindex=-1>Godziny</button><button role="tab" id="s5" aria-controls="g5" aria-selected="false" tabindex=-1>Bilans dnia</button></div>
+      <figure id="g0"><img src="../img/pl/evolucao.webp" width="1600" height="840" loading="lazy" alt="/wykres pokazuje punkty, wioski lub OD do pięciu plemion lub graczy."><figcaption><code>/wykres</code> pokazuje punkty, wioski lub OD do pięciu plemion lub graczy.</figcaption></figure><figure id="g1"><img src="../img/pl/ataques.webp" width="1600" height="880" loading="lazy" alt="/ataki szereguje graczy według jednostek zabitych w obronie."><figcaption><code>/ataki</code> szereguje graczy według jednostek zabitych w obronie.</figcaption></figure><figure id="g2"><img src="../img/pl/mapa.webp" width="1600" height="1780" loading="lazy" alt="/mapa koloruje wioski do pięciu plemion lub graczy."><figcaption><code>/mapa</code> koloruje wioski do pięciu plemion lub graczy.</figcaption></figure><figure id="g3"><img src="../img/pl/comparar.webp" width="1600" height="840" loading="lazy" alt="/porównaj zestawia dwa lub trzy obok siebie, od początku świata."><figcaption><code>/porównaj</code> zestawia dwa lub trzy obok siebie, od początku świata.</figcaption></figure><figure id="g4"><img src="../img/pl/horas.webp" width="1600" height="680" loading="lazy" alt="/podsumowanie pokazuje, o jakich godzinach padają wioski."><figcaption><code>/podsumowanie</code> pokazuje, o jakich godzinach padają wioski.</figcaption></figure><figure id="g5"><img src="../img/pl/saldo.webp" width="1600" height="948" loading="lazy" alt="/podsumowanie mówi też, kto zyskał, a kto stracił wioski."><figcaption><code>/podsumowanie</code> mówi też, kto zyskał, a kto stracił wioski.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="comandos" data-camara="610,420,4.2">
+    <div class="painel vidro">
+      <h2>Polecenia</h2>
+      <p>Nazwy pojawiają się podczas pisania, w języku twojego Discorda.</p>
+      <div class="grupos"><div><h3>Plemiona i gracze</h3><dl><div><dt>/plemiona</dt><dd>Lista plemion według punktów</dd></div><div><dt>/plemię</dt><dd>Karta plemienia</dd></div><div><dt>/gracz</dt><dd>Karta gracza</dd></div><div><dt>/porównaj</dt><dd>Porównuje plemiona lub graczy</dd></div><div><dt>/top</dt><dd>10 najlepszych graczy</dd></div><div><dt>/poczta</dt><dd>Członkowie plemion, gotowi do wklejenia w poczcie gry</dd></div></dl></div><div><h3>Świat</h3><dl><div><dt>/podsumowanie</dt><dd>Największe przyrosty, bilans plemion i godziny podbojów</dd></div><div><dt>/wykres</dt><dd>Punkty, wioski lub OD w czasie</dd></div><div><dt>/mapa</dt><dd>Gdzie są wioski</dd></div><div><dt>/wioska</dt><dd>Do kogo należy wioska i kto ją podbił</dd></div></dl></div><div><h3>Wojna</h3><dl><div><dt>/ataki</dt><dd>Kto jest atakowany, kto atakuje i kto traci wioski</dd></div><div><dt>/czasy</dt><dd>Czas marszu każdej jednostki i jaki to może być atak</dd></div><div><dt>/cele</dt><dd>Barbarzyńcy lub nieaktywni gracze w pobliżu</dd></div><div><dt>/przypomnienie</dt><dd>Przypomni ci o właściwej porze, na przykład o wysłaniu ataku</dd></div><div><dt>/raport</dt><dd>Pokazuje publiczny raport z gry</dd></div></dl></div><div><h3>Administracja</h3><dl><div><dt>/konfiguruj</dt><dd>Wybierz świat i kanał powiadomień oraz dziennego podsumowania</dd></div><div><dt>/opcje</dt><dd>Język, dzienne podsumowanie, wzmianki o stratach i inne ustawienia</dd></div><div><dt>/obserwuj</dt><dd>Obserwuj plemiona i graczy na tym kanale</dd></div><div><dt>/kanał</dt><dd>Inny świat dla poleceń na tym kanale</dd></div><div><dt>/diagnostyka</dt><dd>Sprawdza, czy na kanale wszystko gotowe</dd></div></dl></div></div>
+      <h2 class="segundo">Tak, jak chce twoje plemię</h2>
+      <ul class="ajustes"><li>Język bota na serwerze, jeden z ośmiu</li><li>Rola wspominana przy stratach</li><li>Minimalne punkty wioski, by powiadomić</li><li>Barbarzyńcy i przejęcia wewnętrzne, włączone lub nie</li><li>Dzienne podsumowanie o wybranej godzinie</li><li>Ile ODD liczy się jako atak, osobno na każdym kanale</li></ul>
+    </div>
+  </section>
+
+  <section id="mundos" data-camara="500,500,1.05">
+    <div class="painel vidro">
+      <h2>Wszystkie światy ze wszystkich krajów</h2>
+      <p>23 grudnia 2026 otwartych światów było 171. Nowe dochodzą same, a każdy używa czasu swojego kraju.</p>
+      <ul class="mercados"><li><span>tribalwars.com.pt</span> <b>9</b></li><li><span>tribalwars.com.br</span> <b>11</b></li><li><span>tribalwars.net</span> <b>10</b></li><li><span>tribalwars.co.uk</span> <b>7</b></li><li><span>tribalwars.us</span> <b>7</b></li><li><span>die-staemme.de</span> <b>13</b></li><li><span>staemme.ch</span> <b>4</b></li><li><span>tribalwars.nl</span> <b>10</b></li><li><span>guerrastribales.es</span> <b>10</b></li><li><span>tribals.it</span> <b>7</b></li><li><span>guerretribale.fr</span> <b>8</b></li><li><span>plemiona.pl</span> <b>14</b></li><li><span>divokekmeny.cz</span> <b>8</b></li><li><span>divoke-kmene.sk</span> <b>6</b></li><li><span>triburile.ro</span> <b>9</b></li><li><span>klanhaboru.hu</span> <b>10</b></li><li><span>fyletikesmaxes.gr</span> <b>7</b></li><li><span>klanlar.org</span> <b>9</b></li><li><span>tribalwars.ae</span> <b>8</b></li><li><span>tribalwars.works</span> <b>4</b></li></ul>
+      <p>Nikt jeszcze nie pytał o twój świat? Za pierwszym razem dane docierają po chwili.</p>
+    </div>
+  </section>
+
+  <section id="comecar" class="lado" data-camara="420,455,3.4">
+    <div class="texto vidro">
+      <h2>Jak zacząć</h2>
+      <ol>
+        <li><b>Dodaj bota</b> do serwera, którym możesz zarządzać.</li>
+        <li><b>Wpisz <code>/konfiguruj</code></b> i wybierz świat, kanał, plemiona i godzinę podsumowania.</li>
+        <li><b>Poczekaj na następny podbój.</b> Tymczasem wypróbuj <code>/pomoc</code> i wybierz język w <code>/opcje</code>.</li>
+      </ol>
+      <p><a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Dodaj do Discorda</a></p>
+    </div>
+    <div class="perguntas vidro">
+      <h2>Pytania</h2>
+      <details><summary>Czy muszę podać swoje konto w grze?</summary><p>Nie. Bot czyta tylko to, co gra publikuje dla wszystkich. Nie loguje się i nie wykonuje akcji w grze.</p></details>
+      <details><summary>Czy ostrzega o nadchodzących atakach?</summary><p>Nie: widzi je tylko twoje konto. Bot powiadamia po walce, gdy rośnie ODD, i pomaga ustalić, jaka jednostka idzie w ataku, który widzisz.</p></details>
+      <details><summary>Jak świeże są dane?</summary><p>Podboje są sprawdzane co minutę. Punkty, członkowie i OD pochodzą z publicznych plików gry, które bot czyta co godzinę.</p></details>
+      <details><summary>Co jest zapisywane o moim serwerze?</summary><p>Identyfikatory serwera, kanałów i wspominanej roli, język, światy, obserwowane plemiona i gracze oraz opcje. Przy przypomnieniu: jego treść i kto o nie prosił, aż do dostarczenia. Gdy usuniesz bota, wszystko to znika.</p></details>
+      <details><summary>Nie dostaję powiadomień. Dlaczego?</summary><p>Na wybranym kanale bot musi móc wyświetlać kanał, wysyłać wiadomości, osadzać linki i załączać pliki. <code>/diagnostyka</code> powie, czego brakuje.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Nieoficjalny, darmowy projekt dla społeczności. Niezwiązany z InnoGames; Tribal Wars jest znakiem towarowym InnoGames.</p>
+</footer>
+
+<div class="leme vidro" hidden>
+  <p id="aldeia" role="status">Przeciągaj, aby się poruszać, kręć kółkiem, aby przybliżyć, i kliknij wioskę.</p>
+  <button type="button" data-zoom="1.6" aria-label="Przybliż">+</button>
+  <button type="button" data-zoom="0.625" aria-label="Oddal">−</button>
+  <button type="button" class="fechar">Wróć do strony</button>
+</div>
+
+<canvas id="lente" aria-hidden="true"></canvas>
+<svg id="filtros" width="0" height="0" aria-hidden="true"></svg>
+<script type="application/json" id="textos">{"tomou": "{0} podbija {1}, poprzednio: {2}", "barbara": "Wioska barbarzyńska", "outra": "Wioska innego plemienia", "pode": "Jeśli już idzie, najwolniejsza to: {0}", "nenhuma": "Każda zdążyłaby jeszcze wyruszyć.", "mal": "Wpisz współrzędne jako 500|500, a czas jako 2:30.", "ainda": "jeszcze nie wyszła", "explorar": "Zwiedzaj mapę", "fechar_mapa": "Wróć do strony"}</script>
+<script src="../mapa.js" defer></script>
+<script src="../pagina.js" defer></script>
+</body>
+</html>
