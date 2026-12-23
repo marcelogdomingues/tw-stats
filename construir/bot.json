@@ -20,7 +20,8 @@
   "resumo": "Maiores subidas, saldo das tribos e horas das conquistas",
   "vigiar": "Segue tribos e jogadores neste canal",
   "canal": "Usa outro mundo nos comandos deste canal",
-  "diagnostico": "Vê se está tudo pronto num canal"
+  "diagnostico": "Vê se está tudo pronto num canal",
+  "versao": "Versão do bot e o que há de novo"
  },
  "textos": {
   "/ajuda": {
@@ -508,6 +509,24 @@
    "it": "Nobile",
    "pl": "Szlachcic",
    "nl": "Edelman"
+  },
+  "/versao": {
+   "en": "/version",
+   "es": "/version",
+   "fr": "/version",
+   "de": "/version",
+   "it": "/versione",
+   "pl": "/wersja",
+   "nl": "/versie"
+  },
+  "Versão do bot e o que há de novo": {
+   "en": "Bot version and what's new",
+   "es": "Versión del bot y novedades",
+   "fr": "Version du bot et nouveautés",
+   "de": "Version des Bots und Neuigkeiten",
+   "it": "Versione del bot e novità",
+   "pl": "Wersja bota i nowości",
+   "nl": "Botversie en wat er nieuw is"
   }
  }
 }

@@ -16,7 +16,7 @@ MERCADOS = [('tribalwars.com.pt', 9), ('tribalwars.com.br', 11), ('tribalwars.ne
 COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'correio']),
             ('c_mundo', ['resumo', 'grafico', 'mapa', 'aldeia']),
             ('c_guerra', ['ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
-            ('c_admin', ['configurar', 'opcoes', 'vigiar', 'canal', 'diagnostico'])]
+            ('c_admin', ['configurar', 'opcoes', 'vigiar', 'canal', 'diagnostico', 'versao'])]
 # minutos por campo num mundo de velocidade 1
 UNIDADES = [(9, ['Batedor']), (10, ['Cavalaria leve', 'Arqueiro a cavalo', 'Paladino']), (11, ['Cavalaria pesada']),
             (18, ['Lanceiro', 'Viking', 'Arqueiro']), (22, ['Espadachim']), (30, ['Aríete', 'Catapulta']), (35, ['Nobre'])]
