@@ -14,14 +14,39 @@ MERCADOS = [('tribalwars.com.pt', 9), ('tribalwars.com.br', 11), ('tribalwars.ne
             ('divokekmeny.cz', 8), ('divoke-kmene.sk', 6), ('triburile.ro', 9), ('klanhaboru.hu', 10),
             ('fyletikesmaxes.gr', 7), ('klanlar.org', 9), ('tribalwars.ae', 8), ('tribalwars.works', 4)]
 COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'correio']),
-            ('c_mundo', ['resumo', 'grafico', 'mapa', 'aldeia']),
+            ('c_mundo', ['resumo', 'grafico', 'mapa', 'continentes', 'aldeia']),
+            ('c_analise', ['metrica', 'dispersao', 'guerra', 'atividade']),
             ('c_guerra', ['ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
             ('c_admin', ['configurar', 'vigiar', 'canal', 'diagnostico', 'versao'])]
 # minutos por campo num mundo de velocidade 1
 UNIDADES = [(9, ['Batedor']), (10, ['Cavalaria leve', 'Arqueiro a cavalo', 'Paladino']), (11, ['Cavalaria pesada']),
             (18, ['Lanceiro', 'Viking', 'Arqueiro']), (22, ['Espadachim']), (30, ['Aríete', 'Catapulta']), (35, ['Nobre'])]
-GRAFICOS = ['evolucao', 'ataques', 'mapa', 'comparar', 'horas', 'saldo']
-ALTURAS = {'evolucao': 840, 'ataques': 880, 'mapa': 1780, 'comparar': 840, 'horas': 680, 'saldo': 948}
+# imagem, altura, comando e opções; "=" marca uma fórmula, que muda com a língua
+GRAFICOS = [('ataques', 880, '/ataques', [('horas', '24')]),
+            ('guerra', 840, '/guerra', [('tribo1', 'LOBOS'), ('tribo2', 'CORVO')]),
+            ('metrica', 880, '/metrica ranking', [('formula', '=(oda + odd) / aldeias'), ('minimo', '5')]),
+            ('atividade', 712, '/atividade', [('tribo', 'LOBOS')]),
+            ('dispersao', 1120, '/dispersao', [('horizontal', '=pontos'), ('vertical', '=oda + odd')]),
+            ('mapa', 1780, '/mapa tribos', [('tribo1', 'LOBOS'), ('tribo2', 'CORVO')]),
+            ('continentes', 1328, '/continentes', []),
+            ('evolucao', 840, '/grafico tribos', [('tribo1', 'LOBOS'), ('tribo2', 'CORVO'), ('tribo3', 'FALCÃO')]),
+            ('comparar', 840, '/comparar tribos', [('tribo1', 'LOBOS'), ('tribo2', 'CORVO')]),
+            ('saldo', 948, '/resumo', [])]
+# os nomes que o bot aceita nas fórmulas (Metrica.java), pela ordem de LINGUAS
+VALORES = {'pontos': 'pontos points puntos points punkte punti punkty punten',
+           'aldeias': 'aldeias villages pueblos villages dorfer villaggi wioski dorpen',
+           'membros': 'membros members miembros membres mitglieder membri czlonkowie leden',
+           'ganhas': 'ganhas won ganadas gagnes erobert vinti zdobyte gewonnen',
+           'perdidas': 'perdidas lost perdidas perdus verloren persi stracone verloren',
+           'oda': 'oda ' * 8, 'odd': 'odd ' * 8, 'ods': 'ods ' * 8, 'od': 'od ' * 8}
+ORDEM = ['pt', 'en', 'es', 'fr', 'de', 'it', 'pl', 'nl']
+EXEMPLOS = ['(oda + odd) / aldeias', 'pontos / aldeias', 'oda_7d / aldeias', 'ganhas_7d - perdidas_7d', 'odd_24h', 'od / pontos * 100']
+
+# o prefixo dos mundos de cada país
+PREFIXOS = '''"tribalwars.com.pt": "pt" "tribalwars.com.br": "br" "tribalwars.net": "en" "tribalwars.co.uk": "uk" "tribalwars.us": "us"
+"die-staemme.de": "de" "staemme.ch": "ch" "tribalwars.nl": "nl" "guerrastribales.es": "es" "tribals.it": "it" "guerretribale.fr": "fr"
+"plemiona.pl": "pl" "divokekmeny.cz": "cs" "divoke-kmene.sk": "sk" "triburile.ro": "ro" "klanhaboru.hu": "hu" "fyletikesmaxes.gr": "gr"
+"klanlar.org": "tr" "tribalwars.ae": "ae" "tribalwars.works": "master"'''
 
 bot = json.loads((AQUI / 'bot.json').read_text('utf8'))
 modelo = (AQUI / 'modelo.html').read_text('utf8')
@@ -39,9 +64,24 @@ def pagina(l):
     def comando(nome):
         return '/' + (nome if l == 'pt' else bot['textos']['/' + nome][l].lstrip('/'))
 
+    def formula(f):
+        return re.sub(r'[a-z]+(?=_|\b)', lambda m: VALORES[m[0]].split()[ORDEM.index(l)] if m[0] in VALORES else m[0], f)
+
+    def opcao(nome):
+        return comando(nome.rstrip('0123456789'))[1:] + nome[len(nome.rstrip('0123456789')):]
+
+    def inteiro(c):  # "/metrica criar", com as duas partes traduzidas
+        return ' '.join(comando(x.lstrip('/')) if n == 0 else comando(x)[1:] for n, x in enumerate(c.split()))
+
+    def escrito(c, opcoes):
+        return f'<b>{inteiro(c)}</b>' + ''.join(
+            f' <span><i>{opcao(o)}:</i> {html.escape(formula(v[1:]) if v[0] == "=" else v)}</span>' for o, v in opcoes)
+
     def t(chave):
         s = textos[chave][l].replace('{n}', str(sum(n for _, n in MERCADOS)))
-        return re.sub(r'\{/(\w+)\}', lambda m: f'<code>{comando(m[1])}</code>', s)
+        s = re.sub(r'\{=([^}]+)\}', lambda m: f'<b>{do_bot(m[1])}</b>', s)
+        s = re.sub(r'\{-(\w+)\}', lambda m: f'<b>{opcao(m[1])}</b>', s)
+        return re.sub(r'\{/([\w ]+)\}', lambda m: f'<code>{inteiro("/" + m[1])}</code>', s)
 
     raiz = '' if l == 'pt' else '../'
     endereco = lambda x: SITE + ('' if x == 'pt' else x + '/')
@@ -59,24 +99,31 @@ def pagina(l):
             + '</dl></div>' for g, cs in COMANDOS),
         'separadores': ''.join(
             f'<button role="tab" id="s{i}" aria-controls="g{i}" aria-selected="{str(i == 0).lower()}"'
-            f'{"" if i == 0 else " tabindex=-1"}>{t("s_" + g)}</button>' for i, g in enumerate(GRAFICOS)),
+            f'{"" if i == 0 else " tabindex=-1"}>{inteiro(c)}</button>' for i, (_, _, c, _) in enumerate(GRAFICOS)),
         'figuras': ''.join(
-            f'<figure id="g{i}"><img src="{raiz}img/{l}/{g}.webp" width="1600" height="{ALTURAS[g]}" loading="lazy" alt="'
-            f'{html.escape(re.sub("<[^>]+>", "", t("f_" + g)))}"><figcaption>{t("f_" + g)}</figcaption></figure>'
-            for i, g in enumerate(GRAFICOS)),
+            f'<figure id="g{i}"><figcaption>{t("f_" + g)}</figcaption><div class="discord"><p class="escrito">{escrito(c, o)}</p>'
+            f'<div class="msg"><img class="cara" src="{raiz}img/avatar.png" width="40" height="40" alt="" loading="lazy"><div>'
+            f'<p class="quem"><b>TwStats</b> <span class="app">APP</span></p>'
+            f'<a href="{raiz}img/{l}/{g}.webp"><img class="grafico" src="{raiz}img/{l}/{g}.webp" width="1600" height="{a}" loading="lazy" alt="'
+            f'{html.escape(re.sub("<[^>]+>", "", t("f_" + g)))}"></a></div></div></div></figure>'
+            for i, (g, a, c, o) in enumerate(GRAFICOS)),
+        'passos': ''.join(f'<li><h3>{t(f"e{n}")}</h3><p>{t(f"e{n}t")}</p></li>' for n in range(5)),
+        'tarefas': ''.join(
+            f'<details{" open" if n == 1 else ""}><summary>{t(f"t{n}")}</summary><ol>'
+            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in range(1, 8)),
+        'valores': ''.join(f'<button type="button">{formula(v)}</button>' for v in VALORES if v != 'membros'),
+        'exemplos': ''.join(f'<button type="button">{formula(v)}</button>' for v in EXEMPLOS),
+        'formula_1': formula(EXEMPLOS[0]), 'cmd_ranking': f'{inteiro("/metrica ranking")} {opcao("formula")}:',
         'unidades': ''.join(f'<tr data-minutos="{m}"><th scope="row">{", ".join(do_bot(u) for u in us)}</th><td></td><td></td></tr>'
                             for m, us in UNIDADES),
-        'json': json.dumps({k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda',
-                                                      'explorar', 'fechar_mapa')},
-                           ensure_ascii=False).replace('<', '\\u003c'),
-        'ha2': t('ha').replace('{0}', '2'), 'ha25': t('ha').replace('{0}', '25'), 'ha40': t('ha').replace('{0}', '40'),
+        'json': json.dumps(
+            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado')}
+            | {'valores': {k: v.split() for k, v in VALORES.items()},
+               'configurar': comando('configurar'),
+               'mundos': [[d, re.search(r'"' + re.escape(d) + r'": "(\w+)"', PREFIXOS)[1], n] for d, n in MERCADOS],
+               'bot': {k: do_bot(k) for k in bot['textos'] if k[0] != '/' and k not in bot['descricoes'].values()}},
+            ensure_ascii=False).replace('<', '\\u003c'),
     }
-    for a, nome in (('LOBOS', 'ex_ganho'), ('FALCÃO', 'ex_perda')):
-        quem, aldeia, de = (('Viriato', '499|443 Castelo do Vale', 'Dona Urraca · CORVO') if nome == 'ex_ganho'
-                            else ('Conde Negro', '512|467 Moinho Velho', 'Brites · LOBOS'))
-        partes[nome] = textos['tomou'][l].replace('{0}', f'<b>{quem} · {a}</b>').replace(
-            '{1}', f'<b>{aldeia}</b>').replace('{2}', f'<b>{de}</b>')
-
     def trocar(m):
         k = m[1]
         return partes[k] if k in partes else t(k)
@@ -89,4 +136,8 @@ def pagina(l):
 
 for l in LINGUAS:
     pagina(l)
+usadas = set(re.findall(r'\{\{(\w+)\}\}', modelo)) | set(re.findall(r"'(\w+)'", pathlib.Path(__file__).read_text('utf8')))
+sobram = [k for k in textos if k not in usadas and not re.fullmatch(r'(esta|f_\w+|e\d|e\dt|t\d|t\dp)', k)]
+if sobram:
+    print('textos sem uso:', ', '.join(sobram))
 print(len(LINGUAS), 'páginas;', sum(n for _, n in MERCADOS), 'mundos')

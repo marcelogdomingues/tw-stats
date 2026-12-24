@@ -71,85 +71,46 @@
   setInterval(() => { if (!document.hidden) contar(); }, 60_000);
 }
 
-/* ---- Refração nas margens do vidro. Só o Chromium aceita filtros SVG em backdrop-filter. ---- */
-if (navigator.userAgentData && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.getElementById('filtros');
-  const MARGEM = 32; // largura da zona curva, em px
-  const FORCA = 110;
-
-  const desenharMapa = (l, a, raio) => {
-    const c = document.createElement('canvas');
-    c.width = l; c.height = a;
-    const ctx = c.getContext('2d');
-    const img = ctx.createImageData(l, a);
-    const d = img.data;
-    for (let y = 0, i = 0; y < a; y++) {
-      for (let x = 0; x < l; x++, i += 4) {
-        const px = x + 0.5 - l / 2, py = y + 0.5 - a / 2;
-        const qx = Math.abs(px) - (l / 2 - raio), qy = Math.abs(py) - (a / 2 - raio);
-        let nx = 0, ny = 0, dentro;
-        if (qx > 0 && qy > 0) {
-          const h = Math.hypot(qx, qy) || 1;
-          dentro = raio - h; nx = qx / h; ny = qy / h;
-        } else if (qx > qy) { dentro = raio - qx; nx = 1; } else { dentro = raio - qy; ny = 1; }
-        const t = Math.min(1, Math.max(0, 1 - dentro / MARGEM));
-        const m = t * t * 127;
-        d[i] = 128 - Math.sign(px) * nx * m;
-        d[i + 1] = 128 - Math.sign(py) * ny * m;
-        d[i + 2] = 128; d[i + 3] = 255;
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-    return c.toDataURL();
-  };
-
-  const criar = (nome, atributos, pai) => {
-    const e = document.createElementNS(NS, nome);
-    for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
-    pai.append(e);
-    return e;
-  };
-
-  const atualizar = (el, n) => {
-    const l = Math.round(el.offsetWidth), a = Math.round(el.offsetHeight);
-    if (!l || !a || el.dataset.medida === `${l}x${a}`) return;
-    el.dataset.medida = `${l}x${a}`;
-    const raio = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, l / 2, a / 2);
-    document.getElementById(`vidro${n}`)?.remove();
-    const f = criar('filter', { id: `vidro${n}`, x: 0, y: 0, width: l, height: a, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, svg);
-    criar('feImage', { href: desenharMapa(l, a, raio), x: 0, y: 0, width: l, height: a, result: 'mapa' }, f);
-    criar('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 3.5, result: 'suave' }, f);
-    criar('feDisplacementMap', { in: 'suave', in2: 'mapa', scale: FORCA, xChannelSelector: 'R', yChannelSelector: 'G' }, f);
-    el.style.setProperty('--refracao', `url(#vidro${n})`);
-  };
-
-  const vidros = [...document.querySelectorAll('.vidro')];
-  const medidor = new ResizeObserver((es) => es.forEach((e) => atualizar(e.target, vidros.indexOf(e.target))));
-  vidros.forEach((v) => medidor.observe(v));
+/* ---- Um comando de cada vez. Sem JavaScript, aparecem todos seguidos. ---- */
+{
+  const grupo = document.querySelector('.escolhas');
+  const separadores = [...grupo.children];
+  const escolher = (s) => separadores.forEach((o) => {
+    o.setAttribute('aria-selected', o === s);
+    o.tabIndex = o === s ? 0 : -1;
+    document.getElementById(o.getAttribute('aria-controls')).hidden = o !== s;
+  });
+  separadores.forEach((s, i) => {
+    const painel = document.getElementById(s.getAttribute('aria-controls'));
+    painel.setAttribute('role', 'tabpanel');
+    painel.setAttribute('aria-labelledby', s.id);
+    s.addEventListener('click', () => escolher(s));
+    s.addEventListener('keydown', (e) => {
+      const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: separadores.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      const novo = separadores[(n + separadores.length) % separadores.length];
+      escolher(novo); novo.focus();
+    });
+  });
+  grupo.hidden = false;
+  document.querySelector('.respostas').classList.add('so-uma');
+  escolher(separadores[0]);
 }
 
-/* ---- Separadores dos gráficos. Sem JavaScript, aparecem todos seguidos. ---- */
-const lista = document.querySelector('[role=tablist]');
-const separadores = [...lista.children];
-const escolher = (s) => separadores.forEach((o) => {
-  o.setAttribute('aria-selected', o === s);
-  o.tabIndex = o === s ? 0 : -1;
-  document.getElementById(o.getAttribute('aria-controls')).hidden = o !== s;
-});
-separadores.forEach((s, i) => {
-  const painel = document.getElementById(s.getAttribute('aria-controls'));
-  painel.setAttribute('role', 'tabpanel');
-  painel.setAttribute('aria-labelledby', s.id);
-  s.addEventListener('click', () => escolher(s));
-  s.addEventListener('keydown', (e) => {
-    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: separadores.length - 1 }[e.key];
-    if (n === undefined) return;
-    e.preventDefault();
-    const novo = separadores[(n + separadores.length) % separadores.length];
-    escolher(novo); novo.focus();
+/* ---- Procurar na lista de comandos ---- */
+{
+  const campo = document.getElementById('procura');
+  const simples = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  campo.parentElement.hidden = false;
+  campo.addEventListener('input', () => {
+    const p = simples(campo.value.trim());
+    let algum = false;
+    for (const g of document.querySelectorAll('.grupos > div')) {
+      let ha = false;
+      for (const l of g.querySelectorAll('dl > div')) { l.hidden = !simples(l.textContent).includes(p); ha ||= !l.hidden; }
+      g.hidden = !ha; algum ||= ha;
+    }
+    document.querySelector('.nada').hidden = algum;
   });
-});
-lista.hidden = false;
-lista.parentElement.classList.add('com-separadores');
-escolher(separadores[0]);
+}

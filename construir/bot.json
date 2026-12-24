@@ -17,6 +17,11 @@
   "correio": "Os membros de tribos, prontos a colar no correio do jogo",
   "aldeia": "Quem é o dono de uma aldeia e quem a conquistou",
   "resumo": "Maiores subidas, saldo das tribos e horas das conquistas",
+  "continentes": "Quem manda em cada continente",
+  "metrica": "Cria as tuas métricas com uma fórmula e vê rankings e gráficos",
+  "dispersao": "Compara os jogadores em duas métricas ao mesmo tempo",
+  "guerra": "Frente a frente: as aldeias que duas tribos tomam uma à outra",
+  "atividade": "A que dias e horas uma tribo ou jogador conquista ou perde",
   "vigiar": "Segue tribos e jogadores neste canal",
   "canal": "Usa outro mundo nos comandos deste canal",
   "diagnostico": "Vê se está tudo pronto num canal",
@@ -32,95 +37,14 @@
    "pl": "/pomoc",
    "nl": "/help"
   },
-  "/configurar": {
-   "en": "/setup",
-   "es": "/configurar",
-   "fr": "/configurer",
-   "de": "/einrichten",
-   "it": "/configura",
-   "pl": "/konfiguruj",
-   "nl": "/instellen"
-  },
-  "/tribos": {
-   "en": "/tribes",
-   "es": "/tribus",
-   "fr": "/tribus",
-   "de": "/stämme",
-   "it": "/lista-tribù",
-   "pl": "/plemiona",
-   "nl": "/stammen"
-  },
-  "/tribo": {
-   "en": "/tribe",
-   "es": "/tribu",
-   "fr": "/tribu",
-   "de": "/stamm",
-   "it": "/tribù",
-   "pl": "/plemię",
-   "nl": "/stam"
-  },
-  "/jogador": {
-   "en": "/player",
-   "es": "/jugador",
-   "fr": "/joueur",
-   "de": "/spieler",
-   "it": "/giocatore",
-   "pl": "/gracz",
-   "nl": "/speler"
-  },
-  "/comparar": {
-   "en": "/compare",
-   "es": "/comparar",
-   "fr": "/comparer",
-   "de": "/vergleich",
-   "it": "/confronta",
-   "pl": "/porównaj",
-   "nl": "/vergelijk"
-  },
-  "/top": {
-   "en": "/top",
-   "es": "/top",
-   "fr": "/top",
-   "de": "/top",
-   "it": "/top",
-   "pl": "/top",
-   "nl": "/top"
-  },
-  "/mapa": {
-   "en": "/map",
-   "es": "/mapa",
-   "fr": "/carte",
-   "de": "/karte",
-   "it": "/mappa",
-   "pl": "/mapa",
-   "nl": "/kaart"
-  },
-  "/grafico": {
-   "en": "/chart",
-   "es": "/gráfico",
-   "fr": "/graphique",
-   "de": "/diagramm",
-   "it": "/grafico",
-   "pl": "/wykres",
-   "nl": "/grafiek"
-  },
-  "/ataques": {
-   "en": "/attacks",
-   "es": "/ataques",
-   "fr": "/attaques",
-   "de": "/angriffe",
-   "it": "/attacchi",
-   "pl": "/ataki",
-   "nl": "/aanvallen"
-  },
-  "/tempos": {
-   "en": "/times",
-   "es": "/tiempos",
-   "fr": "/temps",
-   "de": "/laufzeiten",
-   "it": "/tempi",
-   "pl": "/czasy",
-   "nl": "/looptijden"
+  "/aldeia": {
+   "en": "/village",
+   "es": "/aldea",
+   "fr": "/village",
+   "de": "/dorf",
+   "it": "/villaggio",
+   "pl": "/wioska",
+   "nl": "/dorp"
   },
   "/alvos": {
    "en": "/targets",
@@ -131,59 +55,23 @@
    "pl": "/cele",
    "nl": "/doelen"
   },
-  "/lembrete": {
-   "en": "/reminder",
-   "es": "/recordatorio",
-   "fr": "/rappel",
-   "de": "/erinnerung",
-   "it": "/promemoria",
-   "pl": "/przypomnienie",
-   "nl": "/herinnering"
+  "/ataques": {
+   "en": "/attacks",
+   "es": "/ataques",
+   "fr": "/attaques",
+   "de": "/angriffe",
+   "it": "/attacchi",
+   "pl": "/ataki",
+   "nl": "/aanvallen"
   },
-  "/relatorio": {
-   "en": "/report",
-   "es": "/informe",
-   "fr": "/rapport",
-   "de": "/bericht",
-   "it": "/rapporto",
-   "pl": "/raport",
-   "nl": "/rapport"
-  },
-  "/correio": {
-   "en": "/mail",
-   "es": "/correo",
-   "fr": "/courrier",
-   "de": "/igm",
-   "it": "/posta",
-   "pl": "/poczta",
-   "nl": "/post"
-  },
-  "/aldeia": {
-   "en": "/village",
-   "es": "/aldea",
-   "fr": "/village",
-   "de": "/dorf",
-   "it": "/villaggio",
-   "pl": "/wioska",
-   "nl": "/dorp"
-  },
-  "/resumo": {
-   "en": "/summary",
-   "es": "/resumen",
-   "fr": "/résumé",
-   "de": "/übersicht",
-   "it": "/riepilogo",
-   "pl": "/podsumowanie",
-   "nl": "/overzicht"
-  },
-  "/vigiar": {
-   "en": "/watch",
-   "es": "/vigilar",
-   "fr": "/surveiller",
-   "de": "/beobachten",
-   "it": "/sorveglia",
-   "pl": "/obserwuj",
-   "nl": "/volgen"
+  "/atividade": {
+   "en": "/activity",
+   "es": "/actividad",
+   "fr": "/activite",
+   "de": "/aktivitaet",
+   "it": "/attivita",
+   "pl": "/aktywnosc",
+   "nl": "/activiteit"
   },
   "/canal": {
    "en": "/channel",
@@ -194,6 +82,51 @@
    "pl": "/kanał",
    "nl": "/kanaal"
   },
+  "/comparar": {
+   "en": "/compare",
+   "es": "/comparar",
+   "fr": "/comparer",
+   "de": "/vergleich",
+   "it": "/confronta",
+   "pl": "/porównaj",
+   "nl": "/vergelijk"
+  },
+  "/configurar": {
+   "en": "/setup",
+   "es": "/configurar",
+   "fr": "/configurer",
+   "de": "/einrichten",
+   "it": "/configura",
+   "pl": "/konfiguruj",
+   "nl": "/instellen"
+  },
+  "/continentes": {
+   "en": "/continents",
+   "es": "/continentes",
+   "fr": "/continents",
+   "de": "/kontinente",
+   "it": "/continenti",
+   "pl": "/kontynenty",
+   "nl": "/continenten"
+  },
+  "/correio": {
+   "en": "/mail",
+   "es": "/correo",
+   "fr": "/courrier",
+   "de": "/igm",
+   "it": "/posta",
+   "pl": "/poczta",
+   "nl": "/post"
+  },
+  "/criar": {
+   "en": "/create",
+   "es": "/crear",
+   "fr": "/creer",
+   "de": "/erstellen",
+   "it": "/crea",
+   "pl": "/utworz",
+   "nl": "/maken"
+  },
   "/diagnostico": {
    "en": "/diagnostics",
    "es": "/diagnóstico",
@@ -203,284 +136,185 @@
    "pl": "/diagnostyka",
    "nl": "/diagnose"
   },
-  "Todos os comandos e o que significam ODA, ODD e ODS": {
-   "en": "All commands and what ODA, ODD and ODS mean",
-   "es": "Todos los comandos y qué significan ODA, ODD y ODS",
-   "fr": "Toutes les commandes et le sens de ODA, ODD et ODS",
-   "de": "Alle Befehle und was ODA, ODD und ODS bedeuten",
-   "it": "Tutti i comandi e cosa significano ODA, ODD e ODS",
-   "pl": "Wszystkie polecenia oraz co znaczą ODA, ODD i ODS",
-   "nl": "Alle opdrachten en wat ODA, ODD en ODS betekenen"
+  "/dispersao": {
+   "en": "/scatter",
+   "es": "/dispersion",
+   "fr": "/nuage",
+   "de": "/streuung",
+   "it": "/dispersione",
+   "pl": "/rozrzut",
+   "nl": "/spreiding"
   },
-  "Lista das tribos por pontos": {
-   "en": "Tribes ranked by points",
-   "es": "Lista de tribus por puntos",
-   "fr": "Liste des tribus par points",
-   "de": "Stämme nach Punkten",
-   "it": "Elenco delle tribù per punti",
-   "pl": "Lista plemion według punktów",
-   "nl": "Stammen op punten"
+  "/formula": {
+   "en": "/formula",
+   "es": "/formula",
+   "fr": "/formule",
+   "de": "/formel",
+   "it": "/formula",
+   "pl": "/wzor",
+   "nl": "/formule"
   },
-  "Ficha de uma tribo": {
-   "en": "A tribe's profile",
-   "es": "Ficha de una tribu",
-   "fr": "Fiche d'une tribu",
-   "de": "Steckbrief eines Stammes",
-   "it": "Scheda di una tribù",
-   "pl": "Karta plemienia",
-   "nl": "Profiel van een stam"
+  "/grafico": {
+   "en": "/chart",
+   "es": "/gráfico",
+   "fr": "/graphique",
+   "de": "/diagramm",
+   "it": "/grafico",
+   "pl": "/wykres",
+   "nl": "/grafiek"
   },
-  "Ficha de um jogador": {
-   "en": "A player's profile",
-   "es": "Ficha de un jugador",
-   "fr": "Fiche d'un joueur",
-   "de": "Steckbrief eines Spielers",
-   "it": "Scheda di un giocatore",
-   "pl": "Karta gracza",
-   "nl": "Profiel van een speler"
+  "/guerra": {
+   "en": "/war",
+   "es": "/guerra",
+   "fr": "/guerre",
+   "de": "/krieg",
+   "it": "/guerra",
+   "pl": "/wojna",
+   "nl": "/oorlog"
   },
-  "Compara tribos ou jogadores": {
-   "en": "Compare tribes or players",
-   "es": "Compara tribus o jugadores",
-   "fr": "Compare des tribus ou des joueurs",
-   "de": "Vergleicht Stämme oder Spieler",
-   "it": "Confronta tribù o giocatori",
-   "pl": "Porównuje plemiona lub graczy",
-   "nl": "Vergelijkt stammen of spelers"
+  "/horas": {
+   "en": "/hours",
+   "es": "/horas",
+   "fr": "/heures",
+   "de": "/stunden",
+   "it": "/ore",
+   "pl": "/godziny",
+   "nl": "/uren"
   },
-  "Os 10 melhores jogadores": {
-   "en": "The top 10 players",
-   "es": "Los 10 mejores jugadores",
-   "fr": "Les 10 meilleurs joueurs",
-   "de": "Die 10 besten Spieler",
-   "it": "I 10 migliori giocatori",
-   "pl": "10 najlepszych graczy",
-   "nl": "De 10 beste spelers"
+  "/horizontal": {
+   "en": "/horizontal",
+   "es": "/horizontal",
+   "fr": "/horizontal",
+   "de": "/horizontal",
+   "it": "/orizzontale",
+   "pl": "/pozioma",
+   "nl": "/horizontaal"
   },
-  "Onde estão as aldeias": {
-   "en": "Where the villages are",
-   "es": "Dónde están las aldeas",
-   "fr": "Où sont les villages",
-   "de": "Wo die Dörfer liegen",
-   "it": "Dove sono i villaggi",
-   "pl": "Gdzie są wioski",
-   "nl": "Waar de dorpen liggen"
+  "/jogador": {
+   "en": "/player",
+   "es": "/jugador",
+   "fr": "/joueur",
+   "de": "/spieler",
+   "it": "/giocatore",
+   "pl": "/gracz",
+   "nl": "/speler"
   },
-  "Pontos, aldeias ou OD ao longo do tempo": {
-   "en": "Points, villages or OD over time",
-   "es": "Puntos, aldeas u OD a lo largo del tiempo",
-   "fr": "Points, villages ou OD au fil du temps",
-   "de": "Punkte, Dörfer oder OD im Zeitverlauf",
-   "it": "Punti, villaggi o OD nel tempo",
-   "pl": "Punkty, wioski lub OD w czasie",
-   "nl": "Punten, dorpen of OD door de tijd"
+  "/jogadores": {
+   "en": "/players",
+   "es": "/jugadores",
+   "fr": "/joueurs",
+   "de": "/alle-spieler",
+   "it": "/giocatori",
+   "pl": "/gracze",
+   "nl": "/spelers"
   },
-  "Quem está a ser atacado, quem ataca e quem perde aldeias": {
-   "en": "Who is under attack, who attacks and who loses villages",
-   "es": "Quién está siendo atacado, quién ataca y quién pierde aldeas",
-   "fr": "Qui est attaqué, qui attaque et qui perd des villages",
-   "de": "Wer angegriffen wird, wer angreift und wer Dörfer verliert",
-   "it": "Chi è sotto attacco, chi attacca e chi perde villaggi",
-   "pl": "Kto jest atakowany, kto atakuje i kto traci wioski",
-   "nl": "Wie wordt aangevallen, wie aanvalt en wie dorpen verliest"
+  "/lembrete": {
+   "en": "/reminder",
+   "es": "/recordatorio",
+   "fr": "/rappel",
+   "de": "/erinnerung",
+   "it": "/promemoria",
+   "pl": "/przypomnienie",
+   "nl": "/herinnering"
   },
-  "Tempo de viagem de cada unidade e que ataque pode ser": {
-   "en": "Travel time of each unit and which attack it could be",
-   "es": "Tiempo de viaje de cada unidad y qué ataque puede ser",
-   "fr": "Temps de trajet de chaque unité et quelle attaque ça peut être",
-   "de": "Laufzeit jeder Einheit und welcher Angriff es sein kann",
-   "it": "Tempo di viaggio di ogni unità e quale attacco può essere",
-   "pl": "Czas marszu każdej jednostki i jaki to może być atak",
-   "nl": "Looptijd van elke eenheid en welke aanval het kan zijn"
+  "/mapa": {
+   "en": "/map",
+   "es": "/mapa",
+   "fr": "/carte",
+   "de": "/karte",
+   "it": "/mappa",
+   "pl": "/mapa",
+   "nl": "/kaart"
   },
-  "Bárbaras ou jogadores parados perto de ti": {
-   "en": "Barbarians or inactive players near you",
-   "es": "Bárbaras o jugadores inactivos cerca de ti",
-   "fr": "Barbares ou joueurs inactifs près de toi",
-   "de": "Barbaren oder inaktive Spieler in deiner Nähe",
-   "it": "Barbari o giocatori inattivi vicino a te",
-   "pl": "Barbarzyńcy lub nieaktywni gracze w pobliżu",
-   "nl": "Barbaren of inactieve spelers bij jou in de buurt"
+  "/medida": {
+   "en": "/measure",
+   "es": "/medida",
+   "fr": "/mesure",
+   "de": "/messwert",
+   "it": "/misura",
+   "pl": "/miara",
+   "nl": "/meting"
   },
-  "Avisa-te à hora certa, por exemplo para enviar um ataque": {
-   "en": "Pings you at the right time, for example to send an attack",
-   "es": "Te avisa a la hora justa, por ejemplo para enviar un ataque",
-   "fr": "Te prévient à l'heure dite, par exemple pour lancer une attaque",
-   "de": "Erinnert dich pünktlich, zum Beispiel an einen Angriff",
-   "it": "Ti avvisa all'ora giusta, per esempio per inviare un attacco",
-   "pl": "Przypomni ci o właściwej porze, na przykład o wysłaniu ataku",
-   "nl": "Waarschuwt je op tijd, bijvoorbeeld om een aanval te sturen"
+  "/metrica": {
+   "en": "/metric",
+   "es": "/metrica",
+   "fr": "/metrique",
+   "de": "/metrik",
+   "it": "/metrica",
+   "pl": "/metryka",
+   "nl": "/metriek"
   },
-  "Mostra um relatório público do jogo": {
-   "en": "Shows a public report from the game",
-   "es": "Muestra un informe público del juego",
-   "fr": "Affiche un rapport public du jeu",
-   "de": "Zeigt einen öffentlichen Bericht aus dem Spiel",
-   "it": "Mostra un rapporto pubblico del gioco",
-   "pl": "Pokazuje publiczny raport z gry",
-   "nl": "Toont een openbaar rapport uit het spel"
+  "/minimo": {
+   "en": "/minimum",
+   "es": "/minimo",
+   "fr": "/minimum",
+   "de": "/minimum",
+   "it": "/minimo",
+   "pl": "/minimum",
+   "nl": "/minimum"
   },
-  "Os membros de tribos, prontos a colar no correio do jogo": {
-   "en": "Tribe members, ready to paste into in-game mail",
-   "es": "Los miembros de tribus, listos para pegar en el correo del juego",
-   "fr": "Les membres de tribus, prêts à coller dans le courrier du jeu",
-   "de": "Stammesmitglieder, fertig zum Einfügen in eine IGM",
-   "it": "I membri delle tribù, pronti da incollare nella posta del gioco",
-   "pl": "Członkowie plemion, gotowi do wklejenia w poczcie gry",
-   "nl": "Stamleden, klaar om in een spelbericht te plakken"
+  "/ranking": {
+   "en": "/ranking",
+   "es": "/ranking",
+   "fr": "/classement",
+   "de": "/rangliste",
+   "it": "/classifica",
+   "pl": "/ranking",
+   "nl": "/ranglijst"
   },
-  "Quem é o dono de uma aldeia e quem a conquistou": {
-   "en": "Who owns a village and who conquered it",
-   "es": "Quién es el dueño de una aldea y quién la conquistó",
-   "fr": "À qui est un village et qui l'a conquis",
-   "de": "Wem ein Dorf gehört und wer es erobert hat",
-   "it": "Di chi è un villaggio e chi l'ha conquistato",
-   "pl": "Do kogo należy wioska i kto ją podbił",
-   "nl": "Van wie een dorp is en wie het veroverde"
+  "/relatorio": {
+   "en": "/report",
+   "es": "/informe",
+   "fr": "/rapport",
+   "de": "/bericht",
+   "it": "/rapporto",
+   "pl": "/raport",
+   "nl": "/rapport"
   },
-  "Maiores subidas, saldo das tribos e horas das conquistas": {
-   "en": "Biggest gains, tribe balance and conquest hours",
-   "es": "Mayores subidas, saldo de las tribus y horas de las conquistas",
-   "fr": "Plus fortes hausses, solde des tribus et heures des conquêtes",
-   "de": "Größte Zuwächse, Stammessaldo und Uhrzeiten der Eroberungen",
-   "it": "Maggiori aumenti, saldo delle tribù e ore delle conquiste",
-   "pl": "Największe przyrosty, bilans plemion i godziny podbojów",
-   "nl": "Grootste stijgingen, stamsaldo en uren van de veroveringen"
+  "/resumo": {
+   "en": "/summary",
+   "es": "/resumen",
+   "fr": "/résumé",
+   "de": "/übersicht",
+   "it": "/riepilogo",
+   "pl": "/podsumowanie",
+   "nl": "/overzicht"
   },
-  "Segue tribos e jogadores neste canal": {
-   "en": "Watch tribes and players in this channel",
-   "es": "Vigila tribus y jugadores en este canal",
-   "fr": "Surveille des tribus et des joueurs dans ce salon",
-   "de": "Beobachtet Stämme und Spieler in diesem Kanal",
-   "it": "Sorveglia tribù e giocatori in questo canale",
-   "pl": "Obserwuj plemiona i graczy na tym kanale",
-   "nl": "Volgt stammen en spelers in dit kanaal"
+  "/tempos": {
+   "en": "/times",
+   "es": "/tiempos",
+   "fr": "/temps",
+   "de": "/laufzeiten",
+   "it": "/tempi",
+   "pl": "/czasy",
+   "nl": "/looptijden"
   },
-  "Usa outro mundo nos comandos deste canal": {
-   "en": "Use another world for commands in this channel",
-   "es": "Usa otro mundo en los comandos de este canal",
-   "fr": "Utilise un autre monde pour les commandes de ce salon",
-   "de": "Andere Welt für die Befehle in diesem Kanal",
-   "it": "Usa un altro mondo per i comandi di questo canale",
-   "pl": "Inny świat dla poleceń na tym kanale",
-   "nl": "Gebruikt een andere wereld voor opdrachten in dit kanaal"
+  "/top": {
+   "en": "/top",
+   "es": "/top",
+   "fr": "/top",
+   "de": "/top",
+   "it": "/top",
+   "pl": "/top",
+   "nl": "/top"
   },
-  "Vê se está tudo pronto num canal": {
-   "en": "Check that everything is ready in a channel",
-   "es": "Comprueba si todo está listo en un canal",
-   "fr": "Vérifie que tout est prêt dans un salon",
-   "de": "Prüft, ob in einem Kanal alles bereit ist",
-   "it": "Controlla che in un canale sia tutto pronto",
-   "pl": "Sprawdza, czy na kanale wszystko gotowe",
-   "nl": "Controleert of alles klaar is in een kanaal"
+  "/tribo": {
+   "en": "/tribe",
+   "es": "/tribu",
+   "fr": "/tribu",
+   "de": "/stamm",
+   "it": "/tribù",
+   "pl": "/plemię",
+   "nl": "/stam"
   },
-  "Batedor": {
-   "en": "Scout",
-   "es": "Explorador",
-   "fr": "Éclaireur",
-   "de": "Späher",
-   "it": "Esploratore",
-   "pl": "Zwiadowca",
-   "nl": "Verkenner"
-  },
-  "Cavalaria leve": {
-   "en": "Light cavalry",
-   "es": "Caballería ligera",
-   "fr": "Cavalerie légère",
-   "de": "Leichte Kavallerie",
-   "it": "Cavalleria leggera",
-   "pl": "Lekki kawalerzysta",
-   "nl": "Lichte cavalerie"
-  },
-  "Arqueiro a cavalo": {
-   "en": "Mounted archer",
-   "es": "Arquero a caballo",
-   "fr": "Archer monté",
-   "de": "Berittener Bogenschütze",
-   "it": "Arciere a cavallo",
-   "pl": "Łucznik na koniu",
-   "nl": "Bereden boogschutter"
-  },
-  "Paladino": {
-   "en": "Paladin",
-   "es": "Paladín",
-   "fr": "Paladin",
-   "de": "Paladin",
-   "it": "Paladino",
-   "pl": "Rycerz",
-   "nl": "Ridder"
-  },
-  "Cavalaria pesada": {
-   "en": "Heavy cavalry",
-   "es": "Caballería pesada",
-   "fr": "Cavalerie lourde",
-   "de": "Schwere Kavallerie",
-   "it": "Cavalleria pesante",
-   "pl": "Ciężki kawalerzysta",
-   "nl": "Zware cavalerie"
-  },
-  "Lanceiro": {
-   "en": "Spear fighter",
-   "es": "Lancero",
-   "fr": "Lancier",
-   "de": "Speerträger",
-   "it": "Lanciere",
-   "pl": "Pikinier",
-   "nl": "Speervechter"
-  },
-  "Viking": {
-   "en": "Axeman",
-   "es": "Soldado con hacha",
-   "fr": "Guerrier à la hache",
-   "de": "Axtkämpfer",
-   "it": "Guerriero con ascia",
-   "pl": "Topornik",
-   "nl": "Bijlvechter"
-  },
-  "Arqueiro": {
-   "en": "Archer",
-   "es": "Arquero",
-   "fr": "Archer",
-   "de": "Bogenschütze",
-   "it": "Arciere",
-   "pl": "Łucznik",
-   "nl": "Boogschutter"
-  },
-  "Espadachim": {
-   "en": "Swordsman",
-   "es": "Espadachín",
-   "fr": "Porteur d'épée",
-   "de": "Schwertkämpfer",
-   "it": "Spadaccino",
-   "pl": "Miecznik",
-   "nl": "Zwaardvechter"
-  },
-  "Aríete": {
-   "en": "Ram",
-   "es": "Ariete",
-   "fr": "Bélier",
-   "de": "Rammbock",
-   "it": "Ariete",
-   "pl": "Taran",
-   "nl": "Ram"
-  },
-  "Catapulta": {
-   "en": "Catapult",
-   "es": "Catapulta",
-   "fr": "Catapulte",
-   "de": "Katapult",
-   "it": "Catapulta",
-   "pl": "Katapulta",
-   "nl": "Katapult"
-  },
-  "Nobre": {
-   "en": "Nobleman",
-   "es": "Noble",
-   "fr": "Noble",
-   "de": "Adelsgeschlecht",
-   "it": "Nobile",
-   "pl": "Szlachcic",
-   "nl": "Edelman"
+  "/tribos": {
+   "en": "/tribes",
+   "es": "/tribus",
+   "fr": "/tribus",
+   "de": "/stämme",
+   "it": "/lista-tribù",
+   "pl": "/plemiona",
+   "nl": "/stammen"
   },
   "/versao": {
    "en": "/version",
@@ -491,6 +325,672 @@
    "pl": "/wersja",
    "nl": "/versie"
   },
+  "/vertical": {
+   "en": "/vertical",
+   "es": "/vertical",
+   "fr": "/vertical",
+   "de": "/vertikal",
+   "it": "/verticale",
+   "pl": "/pionowa",
+   "nl": "/verticaal"
+  },
+  "/vigiar": {
+   "en": "/watch",
+   "es": "/vigilar",
+   "fr": "/surveiller",
+   "de": "/beobachten",
+   "it": "/sorveglia",
+   "pl": "/obserwuj",
+   "nl": "/volgen"
+  },
+  "A que dias e horas uma tribo ou jogador conquista ou perde": {
+   "en": "Which days and hours a tribe or player conquers or loses",
+   "es": "Qué días y horas conquista o pierde una tribu o jugador",
+   "fr": "Quels jours et heures une tribu ou un joueur conquiert ou perd",
+   "de": "An welchen Tagen und Stunden ein Stamm oder Spieler erobert oder verliert",
+   "it": "In che giorni e ore una tribù o un giocatore conquista o perde",
+   "pl": "W jakie dni i godziny plemię lub gracz podbija albo traci",
+   "nl": "Op welke dagen en uren een stam of speler verovert of verliest"
+  },
+  "Alertas ligados": {
+   "en": "Alerts are on",
+   "es": "Avisos activados",
+   "fr": "Alertes activées",
+   "de": "Meldungen sind an",
+   "it": "Avvisi attivi",
+   "pl": "Powiadomienia włączone",
+   "nl": "Meldingen staan aan"
+  },
+  "Anexar ficheiros": {
+   "en": "Attach Files",
+   "es": "Adjuntar archivos",
+   "fr": "Joindre des fichiers",
+   "de": "Dateien anhängen",
+   "it": "Allegare file",
+   "pl": "Załączanie plików",
+   "nl": "Bestanden bijvoegen"
+  },
+  "Anterior": {
+   "en": "Back",
+   "es": "Anterior",
+   "fr": "Retour",
+   "de": "Zurück",
+   "it": "Indietro",
+   "pl": "Wstecz",
+   "nl": "Vorige"
+  },
+  "Arqueiro": {
+   "en": "Archer",
+   "es": "Arquero",
+   "fr": "Archer",
+   "de": "Bogenschütze",
+   "it": "Arciere",
+   "pl": "Łucznik",
+   "nl": "Boogschutter"
+  },
+  "Arqueiro a cavalo": {
+   "en": "Mounted archer",
+   "es": "Arquero a caballo",
+   "fr": "Archer monté",
+   "de": "Berittener Bogenschütze",
+   "it": "Arciere a cavallo",
+   "pl": "Łucznik na koniu",
+   "nl": "Bereden boogschutter"
+  },
+  "Aríete": {
+   "en": "Ram",
+   "es": "Ariete",
+   "fr": "Bélier",
+   "de": "Rammbock",
+   "it": "Ariete",
+   "pl": "Taran",
+   "nl": "Ram"
+  },
+  "Avisa-te à hora certa, por exemplo para enviar um ataque": {
+   "en": "Pings you at the right time, for example to send an attack",
+   "es": "Te avisa a la hora justa, por ejemplo para enviar un ataque",
+   "fr": "Te prévient à l'heure dite, par exemple pour lancer une attaque",
+   "de": "Erinnert dich pünktlich, zum Beispiel an einen Angriff",
+   "it": "Ti avvisa all'ora giusta, per esempio per inviare un attacco",
+   "pl": "Przypomni ci o właściwej porze, na przykład o wysłaniu ataku",
+   "nl": "Waarschuwt je op tijd, bijvoorbeeld om een aanval te sturen"
+  },
+  "Aviso este servidor das conquistas do Tribal Wars, digo quem está a ser atacado e faço gráficos de qualquer tribo ou jogador.\\n\\nFalta escolher o mundo e o canal: são três passos rápidos.": {
+   "en": "I tell this server about Tribal Wars conquests, show who is under attack and chart any tribe or player.\\n\\nAll that's left is picking the world and the channel: three quick steps.",
+   "es": "Aviso a este servidor de las conquistas de Tribal Wars, digo quién está siendo atacado y hago gráficos de cualquier tribu o jugador.\\n\\nFalta elegir el mundo y el canal: son tres pasos rápidos.",
+   "fr": "Je signale à ce serveur les conquêtes de Tribal Wars, je dis qui est attaqué et je trace les graphiques de toute tribu ou tout joueur.\\n\\nIl reste à choisir le monde et le salon : trois étapes rapides.",
+   "de": "Ich melde diesem Server Eroberungen in Tribal Wars, zeige, wer angegriffen wird, und zeichne Diagramme zu jedem Stamm und Spieler.\\n\\nEs fehlen nur noch Welt und Kanal: drei schnelle Schritte.",
+   "it": "Segnalo a questo server le conquiste di Tribal Wars, dico chi è sotto attacco e faccio grafici di ogni tribù o giocatore.\\n\\nManca solo scegliere il mondo e il canale: tre passi veloci.",
+   "pl": "Powiadamiam ten serwer o podbojach w Plemionach, mówię, kto jest atakowany, i rysuję wykresy każdego plemienia i gracza.\\n\\nWystarczy wybrać świat i kanał: trzy szybkie kroki.",
+   "nl": "Ik meld veroveringen in Tribal Wars op deze server, laat zien wie wordt aangevallen en maak grafieken van elke stam of speler.\\n\\nKies alleen nog de wereld en het kanaal: drie snelle stappen."
+  },
+  "Batedor": {
+   "en": "Scout",
+   "es": "Explorador",
+   "fr": "Éclaireur",
+   "de": "Späher",
+   "it": "Esploratore",
+   "pl": "Zwiadowca",
+   "nl": "Verkenner"
+  },
+  "Bárbaras ou jogadores parados perto de ti": {
+   "en": "Barbarians or inactive players near you",
+   "es": "Bárbaras o jugadores inactivos cerca de ti",
+   "fr": "Barbares ou joueurs inactifs près de toi",
+   "de": "Barbaren oder inaktive Spieler in deiner Nähe",
+   "it": "Barbari o giocatori inattivi vicino a te",
+   "pl": "Barbarzyńcy lub nieaktywni gracze w pobliżu",
+   "nl": "Barbaren of inactieve spelers bij jou in de buurt"
+  },
+  "Canal dos avisos": {
+   "en": "Alert channel",
+   "es": "Canal de los avisos",
+   "fr": "Salon des alertes",
+   "de": "Kanal für Meldungen",
+   "it": "Canale degli avvisi",
+   "pl": "Kanał powiadomień",
+   "nl": "Kanaal voor meldingen"
+  },
+  "Catapulta": {
+   "en": "Catapult",
+   "es": "Catapulta",
+   "fr": "Catapulte",
+   "de": "Katapult",
+   "it": "Catapulta",
+   "pl": "Katapulta",
+   "nl": "Katapult"
+  },
+  "Cavalaria leve": {
+   "en": "Light cavalry",
+   "es": "Caballería ligera",
+   "fr": "Cavalerie légère",
+   "de": "Leichte Kavallerie",
+   "it": "Cavalleria leggera",
+   "pl": "Lekki kawalerzysta",
+   "nl": "Lichte cavalerie"
+  },
+  "Cavalaria pesada": {
+   "en": "Heavy cavalry",
+   "es": "Caballería pesada",
+   "fr": "Cavalerie lourde",
+   "de": "Schwere Kavallerie",
+   "it": "Cavalleria pesante",
+   "pl": "Ciężki kawalerzysta",
+   "nl": "Zware cavalerie"
+  },
+  "Começar": {
+   "en": "Get started",
+   "es": "Empezar",
+   "fr": "Commencer",
+   "de": "Loslegen",
+   "it": "Inizia",
+   "pl": "Zaczynamy",
+   "nl": "Beginnen"
+  },
+  "Compara os jogadores em duas métricas ao mesmo tempo": {
+   "en": "Compare players on two metrics at once",
+   "es": "Compara a los jugadores en dos métricas a la vez",
+   "fr": "Compare les joueurs sur deux métriques à la fois",
+   "de": "Vergleicht Spieler in zwei Metriken gleichzeitig",
+   "it": "Confronta i giocatori su due metriche insieme",
+   "pl": "Porównuje graczy w dwóch metrykach naraz",
+   "nl": "Vergelijkt spelers op twee metrieken tegelijk"
+  },
+  "Compara tribos ou jogadores": {
+   "en": "Compare tribes or players",
+   "es": "Compara tribus o jugadores",
+   "fr": "Compare des tribus ou des joueurs",
+   "de": "Vergleicht Stämme oder Spieler",
+   "it": "Confronta tribù o giocatori",
+   "pl": "Porównuje plemiona lub graczy",
+   "nl": "Vergelijkt stammen of spelers"
+  },
+  "Concluir": {
+   "en": "Finish",
+   "es": "Terminar",
+   "fr": "Terminer",
+   "de": "Fertigstellen",
+   "it": "Fine",
+   "pl": "Zakończ",
+   "nl": "Voltooien"
+  },
+  "Configuração deste servidor": {
+   "en": "This server's setup",
+   "es": "Configuración de este servidor",
+   "fr": "Configuration de ce serveur",
+   "de": "Einrichtung dieses Servers",
+   "it": "Configurazione di questo server",
+   "pl": "Konfiguracja tego serwera",
+   "nl": "Instellingen van deze server"
+  },
+  "Configuração: passo {0} de {1}": {
+   "en": "Setup: step {0} of {1}",
+   "es": "Configuración: paso {0} de {1}",
+   "fr": "Configuration : étape {0} sur {1}",
+   "de": "Einrichtung: Schritt {0} von {1}",
+   "it": "Configurazione: passo {0} di {1}",
+   "pl": "Konfiguracja: krok {0} z {1}",
+   "nl": "Instellen: stap {0} van {1}"
+  },
+  "Cria as tuas métricas com uma fórmula e vê rankings e gráficos": {
+   "en": "Build your own metrics with a formula and see rankings and charts",
+   "es": "Crea tus métricas con una fórmula y mira rankings y gráficos",
+   "fr": "Crée tes métriques avec une formule, en classements et graphiques",
+   "de": "Eigene Metriken per Formel, mit Ranglisten und Diagrammen",
+   "it": "Crea le tue metriche con una formula e vedi classifiche e grafici",
+   "pl": "Twórz własne metryki wzorem i oglądaj rankingi i wykresy",
+   "nl": "Maak eigen metrieken met een formule, met ranglijsten en grafieken"
+  },
+  "Em que canal escrevo os alertas e o resumo diário?": {
+   "en": "Which channel should I post alerts and the daily summary in?",
+   "es": "¿En qué canal escribo los avisos y el resumen diario?",
+   "fr": "Dans quel salon dois-je écrire les alertes et le résumé quotidien ?",
+   "de": "In welchen Kanal soll ich Meldungen und Tagesübersicht schreiben?",
+   "it": "In quale canale scrivo gli avvisi e il riepilogo giornaliero?",
+   "pl": "Na którym kanale mam pisać powiadomienia i dzienne podsumowanie?",
+   "nl": "In welk kanaal zet ik de meldingen en het dagelijkse overzicht?"
+  },
+  "Enviar mensagem de teste": {
+   "en": "Send a test message",
+   "es": "Enviar mensaje de prueba",
+   "fr": "Envoyer un message de test",
+   "de": "Testnachricht senden",
+   "it": "Invia messaggio di prova",
+   "pl": "Wyślij wiadomość testową",
+   "nl": "Testbericht sturen"
+  },
+  "Enviar mensagens": {
+   "en": "Send Messages",
+   "es": "Enviar mensajes",
+   "fr": "Envoyer des messages",
+   "de": "Nachrichten senden",
+   "it": "Inviare messaggi",
+   "pl": "Wysyłanie wiadomości",
+   "nl": "Berichten verzenden"
+  },
+  "Escolhe a língua, o país e o mundo.": {
+   "en": "Pick the language, the country and the world.",
+   "es": "Elige el idioma, el país y el mundo.",
+   "fr": "Choisis la langue, le pays et le monde.",
+   "de": "Wähle Sprache, Land und Welt.",
+   "it": "Scegli la lingua, il paese e il mondo.",
+   "pl": "Wybierz język, kraj i świat.",
+   "nl": "Kies de taal, het land en de wereld."
+  },
+  "Escolhe o canal": {
+   "en": "Pick the channel",
+   "es": "Elige el canal",
+   "fr": "Choisis le salon",
+   "de": "Kanal wählen",
+   "it": "Scegli il canale",
+   "pl": "Wybierz kanał",
+   "nl": "Kies het kanaal"
+  },
+  "Escolhe o mundo": {
+   "en": "Pick the world",
+   "es": "Elige el mundo",
+   "fr": "Choisis le monde",
+   "de": "Welt wählen",
+   "it": "Scegli il mondo",
+   "pl": "Wybierz świat",
+   "nl": "Kies de wereld"
+  },
+  "Escolhe o país e o mundo. Se mudares de mundo, escolhes outra vez as tribos.": {
+   "en": "Pick the country and the world. If you change world, you pick the tribes again.",
+   "es": "Elige el país y el mundo. Si cambias de mundo, vuelves a elegir las tribus.",
+   "fr": "Choisis le pays et le monde. Si tu changes de monde, tu choisis à nouveau les tribus.",
+   "de": "Wähle Land und Welt. Wechselst du die Welt, wählst du die Stämme neu.",
+   "it": "Scegli il paese e il mondo. Se cambi mondo, scegli di nuovo le tribù.",
+   "pl": "Wybierz kraj i świat. Po zmianie świata wybierzesz plemiona od nowa.",
+   "nl": "Kies het land en de wereld. Wissel je van wereld, dan kies je de stammen opnieuw."
+  },
+  "Escrevi uma mensagem de teste em {0}.": {
+   "en": "I posted a test message in {0}.",
+   "es": "He escrito un mensaje de prueba en {0}.",
+   "fr": "J'ai écrit un message de test dans {0}.",
+   "de": "Ich habe eine Testnachricht in {0} geschrieben.",
+   "it": "Ho scritto un messaggio di prova in {0}.",
+   "pl": "Wiadomość testowa jest na {0}.",
+   "nl": "Ik heb een testbericht gezet in {0}."
+  },
+  "Espadachim": {
+   "en": "Swordsman",
+   "es": "Espadachín",
+   "fr": "Porteur d'épée",
+   "de": "Schwertkämpfer",
+   "it": "Spadaccino",
+   "pl": "Miecznik",
+   "nl": "Zwaardvechter"
+  },
+  "Este canal vai receber as conquistas do {0}: {1}.": {
+   "en": "This channel will get the conquests of {0}: {1}.",
+   "es": "Este canal recibirá las conquistas de {0}: {1}.",
+   "fr": "Ce salon recevra les conquêtes de {0} : {1}.",
+   "de": "Dieser Kanal bekommt die Eroberungen von {0}: {1}.",
+   "it": "Questo canale riceverà le conquiste di {0}: {1}.",
+   "pl": "Ten kanał będzie otrzymywać podboje z {0}: {1}.",
+   "nl": "Dit kanaal krijgt de veroveringen van {0}: {1}."
+  },
+  "Está tudo pronto.": {
+   "en": "All set.",
+   "es": "Todo listo.",
+   "fr": "Tout est prêt.",
+   "de": "Alles bereit.",
+   "it": "Tutto pronto.",
+   "pl": "Wszystko gotowe.",
+   "nl": "Alles is klaar."
+  },
+  "Ficha de um jogador": {
+   "en": "A player's profile",
+   "es": "Ficha de un jugador",
+   "fr": "Fiche d'un joueur",
+   "de": "Steckbrief eines Spielers",
+   "it": "Scheda di un giocatore",
+   "pl": "Karta gracza",
+   "nl": "Profiel van een speler"
+  },
+  "Ficha de uma tribo": {
+   "en": "A tribe's profile",
+   "es": "Ficha de una tribu",
+   "fr": "Fiche d'une tribu",
+   "de": "Steckbrief eines Stammes",
+   "it": "Scheda di una tribù",
+   "pl": "Karta plemienia",
+   "nl": "Profiel van een stam"
+  },
+  "Frente a frente: as aldeias que duas tribos tomam uma à outra": {
+   "en": "Head to head: the villages two tribes take from each other",
+   "es": "Cara a cara: los pueblos que dos tribus se quitan",
+   "fr": "Face à face : les villages que deux tribus se prennent",
+   "de": "Kopf an Kopf: Dörfer, die zwei Stämme einander abnehmen",
+   "it": "Testa a testa: i villaggi che due tribù si prendono",
+   "pl": "Jeden na jednego: wioski, które dwa plemiona sobie odbierają",
+   "nl": "Zij aan zij: dorpen die twee stammen van elkaar afpakken"
+  },
+  "Guardado.": {
+   "en": "Saved.",
+   "es": "Guardado.",
+   "fr": "Enregistré.",
+   "de": "Gespeichert.",
+   "it": "Salvato.",
+   "pl": "Zapisano.",
+   "nl": "Opgeslagen."
+  },
+  "Guardar": {
+   "en": "Save",
+   "es": "Guardar",
+   "fr": "Enregistrer",
+   "de": "Speichern",
+   "it": "Salva",
+   "pl": "Zapisz",
+   "nl": "Opslaan"
+  },
+  "Inserir links": {
+   "en": "Embed Links",
+   "es": "Insertar enlaces",
+   "fr": "Intégrer des liens",
+   "de": "Links einbetten",
+   "it": "Incorporare link",
+   "pl": "Wyświetlanie podglądu linków",
+   "nl": "Links insluiten"
+  },
+  "Isto é só um exemplo.": {
+   "en": "This is just an example.",
+   "es": "Esto es solo un ejemplo.",
+   "fr": "Ceci n'est qu'un exemple.",
+   "de": "Das ist nur ein Beispiel.",
+   "it": "Questo è solo un esempio.",
+   "pl": "To tylko przykład.",
+   "nl": "Dit is maar een voorbeeld."
+  },
+  "Lanceiro": {
+   "en": "Spear fighter",
+   "es": "Lancero",
+   "fr": "Lancier",
+   "de": "Speerträger",
+   "it": "Lanciere",
+   "pl": "Pikinier",
+   "nl": "Speervechter"
+  },
+  "Lista das tribos por pontos": {
+   "en": "Tribes ranked by points",
+   "es": "Lista de tribus por puntos",
+   "fr": "Liste des tribus par points",
+   "de": "Stämme nach Punkten",
+   "it": "Elenco delle tribù per punti",
+   "pl": "Lista plemion według punktów",
+   "nl": "Stammen op punten"
+  },
+  "Língua": {
+   "en": "Language",
+   "es": "Idioma",
+   "fr": "Langue",
+   "de": "Sprache",
+   "it": "Lingua",
+   "pl": "Język",
+   "nl": "Taal"
+  },
+  "Maiores subidas, saldo das tribos e horas das conquistas": {
+   "en": "Biggest gains, tribe balance and conquest hours",
+   "es": "Mayores subidas, saldo de las tribus y horas de las conquistas",
+   "fr": "Plus fortes hausses, solde des tribus et heures des conquêtes",
+   "de": "Größte Zuwächse, Stammessaldo und Uhrzeiten der Eroberungen",
+   "it": "Maggiori aumenti, saldo delle tribù e ore delle conquiste",
+   "pl": "Największe przyrosty, bilans plemion i godziny podbojów",
+   "nl": "Grootste stijgingen, stamsaldo en uren van de veroveringen"
+  },
+  "Mostra um relatório público do jogo": {
+   "en": "Shows a public report from the game",
+   "es": "Muestra un informe público del juego",
+   "fr": "Affiche un rapport public du jeu",
+   "de": "Zeigt einen öffentlichen Bericht aus dem Spiel",
+   "it": "Mostra un rapporto pubblico del gioco",
+   "pl": "Pokazuje publiczny raport z gry",
+   "nl": "Toont een openbaar rapport uit het spel"
+  },
+  "Mundo": {
+   "en": "World",
+   "es": "Mundo",
+   "fr": "Monde",
+   "de": "Welt",
+   "it": "Mondo",
+   "pl": "Świat",
+   "nl": "Wereld"
+  },
+  "Nobre": {
+   "en": "Nobleman",
+   "es": "Noble",
+   "fr": "Noble",
+   "de": "Adelsgeschlecht",
+   "it": "Nobile",
+   "pl": "Szlachcic",
+   "nl": "Edelman"
+  },
+  "Não enviar": {
+   "en": "Don't send",
+   "es": "No enviar",
+   "fr": "Ne pas envoyer",
+   "de": "Nicht senden",
+   "it": "Non inviare",
+   "pl": "Nie wysyłaj",
+   "nl": "Niet sturen"
+  },
+  "O que queres mudar?": {
+   "en": "What do you want to change?",
+   "es": "¿Qué quieres cambiar?",
+   "fr": "Que veux-tu changer ?",
+   "de": "Was möchtest du ändern?",
+   "it": "Cosa vuoi cambiare?",
+   "pl": "Co chcesz zmienić?",
+   "nl": "Wat wil je wijzigen?"
+  },
+  "Olá! Eu sou o TwStats.": {
+   "en": "Hi! I'm TwStats.",
+   "es": "¡Hola! Soy TwStats.",
+   "fr": "Salut ! Je suis TwStats.",
+   "de": "Hallo! Ich bin TwStats.",
+   "it": "Ciao! Sono TwStats.",
+   "pl": "Cześć! Jestem TwStats.",
+   "nl": "Hoi! Ik ben TwStats."
+  },
+  "Onde estão as aldeias": {
+   "en": "Where the villages are",
+   "es": "Dónde están las aldeas",
+   "fr": "Où sont les villages",
+   "de": "Wo die Dörfer liegen",
+   "it": "Dove sono i villaggi",
+   "pl": "Gdzie są wioski",
+   "nl": "Waar de dorpen liggen"
+  },
+  "Os 10 melhores jogadores": {
+   "en": "The top 10 players",
+   "es": "Los 10 mejores jugadores",
+   "fr": "Les 10 meilleurs joueurs",
+   "de": "Die 10 besten Spieler",
+   "it": "I 10 migliori giocatori",
+   "pl": "10 najlepszych graczy",
+   "nl": "De 10 beste spelers"
+  },
+  "Os membros de tribos, prontos a colar no correio do jogo": {
+   "en": "Tribe members, ready to paste into in-game mail",
+   "es": "Los miembros de tribus, listos para pegar en el correo del juego",
+   "fr": "Les membres de tribus, prêts à coller dans le courrier du jeu",
+   "de": "Stammesmitglieder, fertig zum Einfügen in eine IGM",
+   "it": "I membri delle tribù, pronti da incollare nella posta del gioco",
+   "pl": "Członkowie plemion, gotowi do wklejenia w poczcie gry",
+   "nl": "Stamleden, klaar om in een spelbericht te plakken"
+  },
+  "Paladino": {
+   "en": "Paladin",
+   "es": "Paladín",
+   "fr": "Paladin",
+   "de": "Paladin",
+   "it": "Paladino",
+   "pl": "Rycerz",
+   "nl": "Ridder"
+  },
+  "Pontos": {
+   "en": "Points",
+   "es": "Puntos",
+   "fr": "Points",
+   "de": "Punkte",
+   "it": "Punti",
+   "pl": "Punkty",
+   "nl": "Punten"
+  },
+  "Pontos, aldeias ou OD ao longo do tempo": {
+   "en": "Points, villages or OD over time",
+   "es": "Puntos, aldeas u OD a lo largo del tiempo",
+   "fr": "Points, villages ou OD au fil du temps",
+   "de": "Punkte, Dörfer oder OD im Zeitverlauf",
+   "it": "Punti, villaggi o OD nel tempo",
+   "pl": "Punkty, wioski lub OD w czasie",
+   "nl": "Punten, dorpen of OD door de tijd"
+  },
+  "Que conquistas avisar": {
+   "en": "Which conquests to report",
+   "es": "Qué conquistas avisar",
+   "fr": "Conquêtes à signaler",
+   "de": "Welche Eroberungen melden",
+   "it": "Quali conquiste segnalare",
+   "pl": "O których podbojach powiadamiać",
+   "nl": "Welke veroveringen melden"
+  },
+  "Que tribos te interessam? Se escolheres, separo o que ganham do que perdem. Sem nenhuma, aviso de todas as conquistas.": {
+   "en": "Which tribes do you care about? If you pick some, I separate what they win from what they lose. With none, I report every conquest.",
+   "es": "¿Qué tribus te interesan? Si eliges, separo lo que ganan de lo que pierden. Sin ninguna, aviso de todas las conquistas.",
+   "fr": "Quelles tribus t'intéressent ? Si tu en choisis, je sépare leurs gains de leurs pertes. Sans choix, je signale toutes les conquêtes.",
+   "de": "Welche Stämme interessieren dich? Wählst du welche, trenne ich Gewinne und Verluste. Ohne Auswahl melde ich alle Eroberungen.",
+   "it": "Quali tribù ti interessano? Se ne scegli, separo ciò che guadagnano da ciò che perdono. Senza scelta, segnalo tutte le conquiste.",
+   "pl": "Które plemiona cię interesują? Jeśli wybierzesz, oddzielę zdobycze od strat. Bez wyboru powiadamiam o wszystkich podbojach.",
+   "nl": "Welke stammen interesseren je? Kies je er, dan scheid ik winst van verlies. Zonder keuze meld ik alle veroveringen."
+  },
+  "Quem chamar nas perdas": {
+   "en": "Who to ping on losses",
+   "es": "A quién llamar en las pérdidas",
+   "fr": "Qui appeler lors des pertes",
+   "de": "Wen bei Verlusten rufen",
+   "it": "Chi chiamare nelle perdite",
+   "pl": "Kogo wezwać przy stratach",
+   "nl": "Wie oproepen bij verlies"
+  },
+  "Quem está a ser atacado, quem ataca e quem perde aldeias": {
+   "en": "Who is under attack, who attacks and who loses villages",
+   "es": "Quién está siendo atacado, quién ataca y quién pierde aldeas",
+   "fr": "Qui est attaqué, qui attaque et qui perd des villages",
+   "de": "Wer angegriffen wird, wer angreift und wer Dörfer verliert",
+   "it": "Chi è sotto attacco, chi attacca e chi perde villaggi",
+   "pl": "Kto jest atakowany, kto atakuje i kto traci wioski",
+   "nl": "Wie wordt aangevallen, wie aanvalt en wie dorpen verliest"
+  },
+  "Quem manda em cada continente": {
+   "en": "Who rules each continent",
+   "es": "Quién manda en cada continente",
+   "fr": "Qui domine chaque continent",
+   "de": "Wer auf welchem Kontinent führt",
+   "it": "Chi comanda in ogni continente",
+   "pl": "Kto rządzi na kontynentach",
+   "nl": "Wie de baas is per continent"
+  },
+  "Quem é o dono de uma aldeia e quem a conquistou": {
+   "en": "Who owns a village and who conquered it",
+   "es": "Quién es el dueño de una aldea y quién la conquistó",
+   "fr": "À qui est un village et qui l'a conquis",
+   "de": "Wem ein Dorf gehört und wer es erobert hat",
+   "it": "Di chi è un villaggio e chi l'ha conquistato",
+   "pl": "Do kogo należy wioska i kto ją podbił",
+   "nl": "Van wie een dorp is en wie het veroverde"
+  },
+  "Resumo diário": {
+   "en": "Daily summary",
+   "es": "Resumen diario",
+   "fr": "Résumé quotidien",
+   "de": "Tagesübersicht",
+   "it": "Riepilogo giornaliero",
+   "pl": "Dzienne podsumowanie",
+   "nl": "Dagelijks overzicht"
+  },
+  "Resumo diário: {0}": {
+   "en": "Daily summary: {0}",
+   "es": "Resumen diario: {0}",
+   "fr": "Résumé quotidien : {0}",
+   "de": "Tagesübersicht: {0}",
+   "it": "Riepilogo giornaliero: {0}",
+   "pl": "Dzienne podsumowanie: {0}",
+   "nl": "Dagelijks overzicht: {0}"
+  },
+  "Segue tribos e jogadores neste canal": {
+   "en": "Watch tribes and players in this channel",
+   "es": "Vigila tribus y jugadores en este canal",
+   "fr": "Surveille des tribus et des joueurs dans ce salon",
+   "de": "Beobachtet Stämme und Spieler in diesem Kanal",
+   "it": "Sorveglia tribù e giocatori in questo canale",
+   "pl": "Obserwuj plemiona i graczy na tym kanale",
+   "nl": "Volgt stammen en spelers in dit kanaal"
+  },
+  "Seguinte": {
+   "en": "Next",
+   "es": "Siguiente",
+   "fr": "Suivant",
+   "de": "Weiter",
+   "it": "Avanti",
+   "pl": "Dalej",
+   "nl": "Volgende"
+  },
+  "Tempo de viagem de cada unidade e que ataque pode ser": {
+   "en": "Travel time of each unit and which attack it could be",
+   "es": "Tiempo de viaje de cada unidad y qué ataque puede ser",
+   "fr": "Temps de trajet de chaque unité et quelle attaque ça peut être",
+   "de": "Laufzeit jeder Einheit und welcher Angriff es sein kann",
+   "it": "Tempo di viaggio di ogni unità e quale attacco può essere",
+   "pl": "Czas marszu każdej jednostki i jaki to może być atak",
+   "nl": "Looptijd van elke eenheid en welke aanval het kan zijn"
+  },
+  "Todos os comandos e o que significam ODA, ODD e ODS": {
+   "en": "All commands and what ODA, ODD and ODS mean",
+   "es": "Todos los comandos y qué significan ODA, ODD y ODS",
+   "fr": "Toutes les commandes et le sens de ODA, ODD et ODS",
+   "de": "Alle Befehle und was ODA, ODD und ODS bedeuten",
+   "it": "Tutti i comandi e cosa significano ODA, ODD e ODS",
+   "pl": "Wszystkie polecenia oraz co znaczą ODA, ODD i ODS",
+   "nl": "Alle opdrachten en wat ODA, ODD en ODS betekenen"
+  },
+  "Tribos": {
+   "en": "Tribes",
+   "es": "Tribus",
+   "fr": "Tribus",
+   "de": "Stämme",
+   "it": "Tribù",
+   "pl": "Plemiona",
+   "nl": "Stammen"
+  },
+  "Uma vez por dia escrevo no canal quem mais subiu e o saldo das tribos. A que horas?": {
+   "en": "Once a day I post who grew the most and each tribe's net villages. At what time?",
+   "es": "Una vez al día escribo en el canal quién subió más y el saldo de las tribus. ¿A qué hora?",
+   "fr": "Une fois par jour, j'écris dans le salon qui a le plus progressé et le solde des tribus. À quelle heure ?",
+   "de": "Einmal am Tag schreibe ich, wer am stärksten gewachsen ist, und die Bilanz der Stämme. Um wie viel Uhr?",
+   "it": "Una volta al giorno scrivo nel canale chi è cresciuto di più e il saldo delle tribù. A che ora?",
+   "pl": "Raz dziennie piszę na kanale, kto najbardziej urósł, i bilans plemion. O której?",
+   "nl": "Eén keer per dag schrijf ik wie het meest is gegroeid en het saldo van de stammen. Hoe laat?"
+  },
+  "Usa outro mundo nos comandos deste canal": {
+   "en": "Use another world for commands in this channel",
+   "es": "Usa otro mundo en los comandos de este canal",
+   "fr": "Utilise un autre monde pour les commandes de ce salon",
+   "de": "Andere Welt für die Befehle in diesem Kanal",
+   "it": "Usa un altro mondo per i comandi di questo canale",
+   "pl": "Inny świat dla poleceń na tym kanale",
+   "nl": "Gebruikt een andere wereld voor opdrachten in dit kanaal"
+  },
+  "Ver o canal": {
+   "en": "View Channel",
+   "es": "Ver canal",
+   "fr": "Voir le salon",
+   "de": "Kanal ansehen",
+   "it": "Vedere il canale",
+   "pl": "Wyświetlanie kanału",
+   "nl": "Kanaal bekijken"
+  },
   "Versão do bot e o que há de novo": {
    "en": "Bot version and what's new",
    "es": "Versión del bot y novedades",
@@ -500,6 +1000,24 @@
    "pl": "Wersja bota i nowości",
    "nl": "Botversie en wat er nieuw is"
   },
+  "Viking": {
+   "en": "Axeman",
+   "es": "Soldado con hacha",
+   "fr": "Guerrier à la hache",
+   "de": "Axtkämpfer",
+   "it": "Guerriero con ascia",
+   "pl": "Topornik",
+   "nl": "Bijlvechter"
+  },
+  "Voltar sem guardar": {
+   "en": "Back without saving",
+   "es": "Volver sin guardar",
+   "fr": "Retour sans enregistrer",
+   "de": "Zurück ohne Speichern",
+   "it": "Indietro senza salvare",
+   "pl": "Wróć bez zapisywania",
+   "nl": "Terug zonder opslaan"
+  },
   "Vê e muda tudo o que é deste servidor: mundo, canal, tribos, resumo e língua": {
    "en": "See and change this server's setup: world, channel, tribes, summary, language",
    "es": "Ve y cambia todo lo de este servidor: mundo, canal, tribus, resumen e idioma",
@@ -508,6 +1026,105 @@
    "it": "Vedi e cambia tutto di questo server: mondo, canale, tribù, riepilogo e lingua",
    "pl": "Zobacz i zmień ustawienia serwera: świat, kanał, plemiona, podsumowanie, język",
    "nl": "Bekijk en wijzig alles van deze server: wereld, kanaal, stammen, overzicht, taal"
+  },
+  "Vê se está tudo pronto num canal": {
+   "en": "Check that everything is ready in a channel",
+   "es": "Comprueba si todo está listo en un canal",
+   "fr": "Vérifie que tout est prêt dans un salon",
+   "de": "Prüft, ob in einem Kanal alles bereit ist",
+   "it": "Controlla che in un canale sia tutto pronto",
+   "pl": "Sprawdza, czy na kanale wszystko gotowe",
+   "nl": "Controleert of alles klaar is in een kanaal"
+  },
+  "bárbaras": {
+   "en": "barbarians",
+   "es": "bárbaras",
+   "fr": "barbares",
+   "de": "Barbaren",
+   "it": "barbari",
+   "pl": "barbarzyńskie",
+   "nl": "barbaren"
+  },
+  "desligado": {
+   "en": "off",
+   "es": "desactivado",
+   "fr": "désactivé",
+   "de": "aus",
+   "it": "disattivato",
+   "pl": "wyłączone",
+   "nl": "uit"
+  },
+  "entre jogadores": {
+   "en": "between players",
+   "es": "entre jugadores",
+   "fr": "entre joueurs",
+   "de": "zwischen Spielern",
+   "it": "tra giocatori",
+   "pl": "między graczami",
+   "nl": "tussen spelers"
+  },
+  "internas": {
+   "en": "internal",
+   "es": "internas",
+   "fr": "internes",
+   "de": "interne",
+   "it": "interne",
+   "pl": "wewnętrzne",
+   "nl": "interne"
+  },
+  "ninguém": {
+   "en": "nobody",
+   "es": "nadie",
+   "fr": "personne",
+   "de": "niemand",
+   "it": "nessuno",
+   "pl": "nikt",
+   "nl": "niemand"
+  },
+  "todas as tribos": {
+   "en": "all tribes",
+   "es": "todas las tribus",
+   "fr": "toutes les tribus",
+   "de": "alle Stämme",
+   "it": "tutte le tribù",
+   "pl": "wszystkie plemiona",
+   "nl": "alle stammen"
+  },
+  "todos os dias às {0}": {
+   "en": "every day at {0}",
+   "es": "todos los días a las {0}",
+   "fr": "tous les jours à {0}",
+   "de": "täglich um {0}",
+   "it": "ogni giorno alle {0}",
+   "pl": "codziennie o {0}",
+   "nl": "elke dag om {0}"
+  },
+  "É assim que um aviso aparece": {
+   "en": "This is what an alert looks like",
+   "es": "Así se ve un aviso",
+   "fr": "Voici à quoi ressemble une alerte",
+   "de": "So sieht eine Meldung aus",
+   "it": "Ecco come appare un avviso",
+   "pl": "Tak wygląda powiadomienie",
+   "nl": "Zo ziet een melding eruit"
+  },
+  "🔴 Perdas": {
+   "en": "🔴 Losses",
+   "es": "🔴 Pérdidas",
+   "fr": "🔴 Pertes",
+   "de": "🔴 Verluste",
+   "it": "🔴 Perdite",
+   "pl": "🔴 Straty",
+   "nl": "🔴 Verloren"
+  },
+  "🟢 Ganhos": {
+   "en": "🟢 Gains",
+   "es": "🟢 Ganancias",
+   "fr": "🟢 Gains",
+   "de": "🟢 Gewinne",
+   "it": "🟢 Guadagni",
+   "pl": "🟢 Zdobycze",
+   "nl": "🟢 Gewonnen"
   }
  }
 }
