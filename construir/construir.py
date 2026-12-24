@@ -2,7 +2,7 @@
 
     python construir/construir.py
 """
-import html, json, pathlib, re
+import html, json, pathlib, re, zlib
 
 AQUI = pathlib.Path(__file__).parent
 SITE = 'https://marcelogdomingues.github.io/tw-stats/'
@@ -50,6 +50,8 @@ PREFIXOS = '''"tribalwars.com.pt": "pt" "tribalwars.com.br": "br" "tribalwars.ne
 
 bot = json.loads((AQUI / 'bot.json').read_text('utf8'))
 modelo = (AQUI / 'modelo.html').read_text('utf8')
+# A versão no endereço evita que uma página nova apanhe o estilo ou o código antigos guardados no navegador.
+modelo = re.sub(r'(?<=\{\{raiz\}\})(\w+\.(?:js|css))(?=")', lambda m: f'{m[1]}?v={zlib.crc32((AQUI.parent / m[1]).read_bytes().replace(bytes([13]), b"")):08x}', modelo)
 textos = {}
 for linha in (AQUI / 'textos.txt').read_text('utf8').splitlines():
     chave, *resto = linha.split('¦')
