@@ -1,8 +1,7 @@
 {
  "descricoes": {
   "ajuda": "Todos os comandos e o que significam ODA, ODD e ODS",
-  "configurar": "Escolhe o mundo e o canal dos alertas e do resumo diário",
-  "opcoes": "Língua, resumo diário, menção nas perdas e outros ajustes",
+  "configurar": "Vê e muda tudo o que é deste servidor: mundo, canal, tribos, resumo e língua",
   "tribos": "Lista das tribos por pontos",
   "tribo": "Ficha de uma tribo",
   "jogador": "Ficha de um jogador",
@@ -41,15 +40,6 @@
    "it": "/configura",
    "pl": "/konfiguruj",
    "nl": "/instellen"
-  },
-  "/opcoes": {
-   "en": "/options",
-   "es": "/opciones",
-   "fr": "/options",
-   "de": "/optionen",
-   "it": "/opzioni",
-   "pl": "/opcje",
-   "nl": "/opties"
   },
   "/tribos": {
    "en": "/tribes",
@@ -221,24 +211,6 @@
    "it": "Tutti i comandi e cosa significano ODA, ODD e ODS",
    "pl": "Wszystkie polecenia oraz co znaczą ODA, ODD i ODS",
    "nl": "Alle opdrachten en wat ODA, ODD en ODS betekenen"
-  },
-  "Escolhe o mundo e o canal dos alertas e do resumo diário": {
-   "en": "Choose the world and the channel for alerts and the daily summary",
-   "es": "Elige el mundo y el canal de los avisos y del resumen diario",
-   "fr": "Choisis le monde et le salon des alertes et du résumé quotidien",
-   "de": "Welt und Kanal für Meldungen und Tagesübersicht wählen",
-   "it": "Scegli il mondo e il canale di avvisi e riepilogo giornaliero",
-   "pl": "Wybierz świat i kanał powiadomień oraz dziennego podsumowania",
-   "nl": "Kies de wereld en het kanaal voor meldingen en het dagelijkse overzicht"
-  },
-  "Língua, resumo diário, menção nas perdas e outros ajustes": {
-   "en": "Language, daily summary, mention on losses and other settings",
-   "es": "Idioma, resumen diario, mención en las pérdidas y otros ajustes",
-   "fr": "Langue, résumé quotidien, mention en cas de perte et autres réglages",
-   "de": "Sprache, Tagesübersicht, Erwähnung bei Verlusten und mehr",
-   "it": "Lingua, riepilogo giornaliero, menzione sulle perdite e altro",
-   "pl": "Język, dzienne podsumowanie, wzmianki o stratach i inne ustawienia",
-   "nl": "Taal, dagelijks overzicht, vermelding bij verlies en meer"
   },
   "Lista das tribos por pontos": {
    "en": "Tribes ranked by points",
@@ -527,6 +499,15 @@
    "it": "Versione del bot e novità",
    "pl": "Wersja bota i nowości",
    "nl": "Botversie en wat er nieuw is"
+  },
+  "Vê e muda tudo o que é deste servidor: mundo, canal, tribos, resumo e língua": {
+   "en": "See and change this server's setup: world, channel, tribes, summary, language",
+   "es": "Ve y cambia todo lo de este servidor: mundo, canal, tribus, resumen e idioma",
+   "fr": "Voir et changer les réglages du serveur : monde, salon, tribus, résumé, langue",
+   "de": "Alles für diesen Server ansehen und ändern: Welt, Kanal, Stämme, Übersicht, Sprache",
+   "it": "Vedi e cambia tutto di questo server: mondo, canale, tribù, riepilogo e lingua",
+   "pl": "Zobacz i zmień ustawienia serwera: świat, kanał, plemiona, podsumowanie, język",
+   "nl": "Bekijk en wijzig alles van deze server: wereld, kanaal, stammen, overzicht, taal"
   }
  }
 }
