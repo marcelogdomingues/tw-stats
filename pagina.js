@@ -1,13 +1,12 @@
 'use strict';
 
-/* ---- Dia e noite: segue o sistema até alguém escolher ---- */
+/* ---- Dia e noite: de noite, até alguém escolher ---- */
 {
   const botao = document.querySelector('.tema');
   const raiz = document.documentElement;
   const marcar = () => { botao.dataset.agora = noite() ? 'noite' : 'dia'; };
   botao.hidden = false;
   marcar();
-  escuro.addEventListener('change', marcar);
   botao.addEventListener('click', () => {
     raiz.dataset.tema = noite() ? 'dia' : 'noite';
     try { localStorage.setItem('tema', raiz.dataset.tema); } catch { /* vale só para esta visita */ }
@@ -75,11 +74,14 @@
 {
   const grupo = document.querySelector('.escolhas');
   const separadores = [...grupo.children];
-  const escolher = (s) => separadores.forEach((o) => {
+  // A gota de vidro atrás do comando escolhido escorre de um para o outro.
+  const gota = (s) => { for (const [k, v] of Object.entries({ x: s.offsetLeft, y: s.offsetTop, l: s.offsetWidth, a: s.offsetHeight })) grupo.style.setProperty(`--${k}`, `${v}px`); };
+  new ResizeObserver(() => gota(grupo.querySelector('[aria-selected=true]'))).observe(grupo);
+  const escolher = (s) => { gota(s); separadores.forEach((o) => {
     o.setAttribute('aria-selected', o === s);
     o.tabIndex = o === s ? 0 : -1;
     document.getElementById(o.getAttribute('aria-controls')).hidden = o !== s;
-  });
+  }); };
   separadores.forEach((s, i) => {
     const painel = document.getElementById(s.getAttribute('aria-controls'));
     painel.setAttribute('role', 'tabpanel');
@@ -113,4 +115,96 @@
     }
     document.querySelector('.nada').hidden = algum;
   });
+}
+
+/* ---- Refração nas margens do vidro. Só o Chromium aceita filtros SVG em backdrop-filter. ---- */
+if (navigator.userAgentData && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('filtros');
+  const MARGEM = 30; // largura da zona curva, em px
+  const FORCA = 120;
+
+  const desenharMapa = (l, a, raio) => {
+    const c = document.createElement('canvas');
+    c.width = l; c.height = a;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(l, a);
+    const d = img.data;
+    for (let y = 0, i = 0; y < a; y++) {
+      for (let x = 0; x < l; x++, i += 4) {
+        const px = x + 0.5 - l / 2, py = y + 0.5 - a / 2;
+        const qx = Math.abs(px) - (l / 2 - raio), qy = Math.abs(py) - (a / 2 - raio);
+        let nx = 0, ny = 0, dentro;
+        if (qx > 0 && qy > 0) {
+          const h = Math.hypot(qx, qy) || 1;
+          dentro = raio - h; nx = qx / h; ny = qy / h;
+        } else if (qx > qy) { dentro = raio - qx; nx = 1; } else { dentro = raio - qy; ny = 1; }
+        const t = Math.min(1, Math.max(0, 1 - dentro / MARGEM));
+        const m = t * t * 127;
+        d[i] = 128 - Math.sign(px) * nx * m;
+        d[i + 1] = 128 - Math.sign(py) * ny * m;
+        d[i + 2] = 128; d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL();
+  };
+
+  const criar = (nome, atributos, pai) => {
+    const e = document.createElementNS(NS, nome);
+    for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+    pai.append(e);
+    return e;
+  };
+
+  const atualizar = (el, n) => {
+    const l = Math.round(el.offsetWidth), a = Math.round(el.offsetHeight);
+    if (!l || !a || el.dataset.medida === `${l}x${a}`) return;
+    el.dataset.medida = `${l}x${a}`;
+    const raio = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, l / 2, a / 2);
+    document.getElementById(`vidro${n}`)?.remove();
+    const f = criar('filter', { id: `vidro${n}`, x: 0, y: 0, width: l, height: a, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, svg);
+    criar('feImage', { href: desenharMapa(l, a, raio), x: 0, y: 0, width: l, height: a, result: 'mapa' }, f);
+    criar('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 2.6, result: 'suave' }, f);
+    // Cada cor dobra um pouco mais do que a anterior, como num vidro grosso.
+    [['r', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 1], ['g', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 1.09], ['b', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 1.18]].forEach(([c, values, k]) => {
+      criar('feDisplacementMap', { in: 'suave', in2: 'mapa', scale: FORCA * k, xChannelSelector: 'R', yChannelSelector: 'G', result: `d${c}` }, f);
+      criar('feColorMatrix', { in: `d${c}`, type: 'matrix', values, result: c }, f);
+    });
+    criar('feBlend', { in: 'r', in2: 'g', mode: 'screen', result: 'rg' }, f);
+    criar('feBlend', { in: 'rg', in2: 'b', mode: 'screen' }, f);
+    el.style.setProperty('--refracao', `url(#vidro${n})`);
+  };
+
+  const vidros = [...document.querySelectorAll('.liquido')];
+  const medidor = new ResizeObserver((es) => es.forEach((e) => atualizar(e.target, vidros.indexOf(e.target))));
+  vidros.forEach((v) => medidor.observe(v));
+}
+
+/* ---- A luz do vidro acompanha o rato ---- */
+if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => {
+  for (let v = e.target.closest?.('.vidro, .botao'); v; v = v.parentElement?.closest('.vidro, .botao')) {
+    const r = v.getBoundingClientRect();
+    v.style.setProperty('--mx', `${e.clientX - r.left}px`); v.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }
+}, { passive: true });
+
+/* ---- O título entra palavra a palavra, com a onda de luz no mapa ---- */
+{
+  const h1 = document.querySelector('h1');
+  h1.replaceChildren(...h1.textContent.split(/(\s+)/).map((p, i) => {
+    if (!p.trim()) return p;
+    const s = document.createElement('span'); s.textContent = p; s.style.setProperty('--i', i / 2); return s;
+  }));
+}
+
+/* ---- A secção onde se está, no menu ---- */
+{
+  const links = new Map([...document.querySelectorAll('.topo nav a')].map((a) => [a.hash.slice(1), a]));
+  const o = new IntersectionObserver((es) => es.forEach((e) => {
+    const a = links.get(e.target.id);
+    if (!a) return;
+    if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('main > section[id]').forEach((s) => o.observe(s));
 }

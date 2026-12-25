@@ -65,7 +65,7 @@
       TAGS.forEach((t) => g.append(el('label', {}, el('input', { type: 'checkbox', checked: s.tribos.includes(t),
         onchange: (e) => { s.tribos = TAGS.filter((x) => x === t ? e.target.checked : s.tribos.includes(x)); } }), t)));
       return cartao(s.painel ? B['Tribos'] : f('Configuração: passo {0} de {1}', 3, 3), p(B[TEXTO_TRIBOS]), [[g],
-        fim(botao(B['Concluir'], () => { s.painel = true; s.testes = 1; s.gravado = { ...s }; ir('painel', '✅ ' + B['Está tudo pronto.']); }, 'bom'))]);
+        fim(botao(B['Concluir'], () => { s.painel = true; s.testes = 1; s.gravado = { ...s }; ir('painel', '✅ ' + B['Está tudo pronto.']); celebrar(); }, 'bom'))]);
     },
     resumo: () => cartao(B['Resumo diário'], p(B['Uma vez por dia escrevo no canal quem mais subiu e o saldo das tribos. A que horas?']), [
       [menu(B['Resumo diário'], [['', B['Não enviar']], ...Array.from({ length: 24 }, (_, h) => [String(h), `${String(h).padStart(2, '0')}:00`])], s.hora, (v) => { s.hora = v; })], fim()]),
@@ -126,6 +126,7 @@
     ['Teresa', 96400, 12, 71200, 402600, 88300, 13, 1, 5200, 0, 3100, 121700, 14200, 0, 0],
     ['Sancho', 61200, 8, 254800, 31900, 5200, 14, 6, 11900, 2, 96400, 2200, 100, 2, 0],
     ['Mafalda', 38700, 5, 18300, 121500, 47800, 5, 0, -2100, -1, 1200, 44600, 6300, 0, 1]];
+  const linhasFeitas = new Map();
   const nomes = {};
   for (const [base, lista] of Object.entries(T.valores)) lista.forEach((n) => { nomes[n] = base; });
 
@@ -164,14 +165,20 @@
     const linhas = JOGADORES.map((j) => [j[0], conta(j)]).filter((l) => Number.isFinite(l[1])).sort((a, b) => b[1] - a[1]);
     const maior = Math.max(...linhas.map((l) => Math.abs(l[1])), 1e-9);
     const numero = new Intl.NumberFormat(lingua, { maximumFractionDigits: maior >= 1000 ? 0 : maior >= 100 ? 1 : 2 });
-    while (barras.children.length > linhas.length) barras.lastChild.remove();
-    linhas.forEach(([nome, v], i) => {
-      let b = barras.children[i];
-      if (!b) { b = document.createElement('div'); b.className = 'barra'; b.append(document.createElement('span'), document.createElement('span')); b.lastChild.className = 'trilho'; barras.append(b); }
+    const antes = new Map([...linhasFeitas].map(([n, b]) => [n, b.offsetTop]));
+    barras.replaceChildren(...linhas.map(([nome, v]) => {
+      let b = linhasFeitas.get(nome);
+      if (!b) { b = document.createElement('div'); b.className = 'barra'; b.append(document.createElement('span'), document.createElement('span')); b.lastChild.className = 'trilho'; b.firstChild.textContent = nome; linhasFeitas.set(nome, b); }
       b.classList.toggle('menos', v < 0);
-      b.firstChild.textContent = nome; b.lastChild.textContent = numero.format(v);
-      b.lastChild.style.setProperty('--w', Math.abs(v) / maior);
-    });
+      b.lastChild.textContent = numero.format(v);
+      b.style.setProperty('--w', Math.abs(v) / maior);
+      return b;
+    }));
+    // Quem sobe ou desce no ranking desliza para o lugar novo.
+    if (!semMovimento.matches) for (const b of barras.children) {
+      const d = antes.get(b.firstChild.textContent) - b.offsetTop;
+      if (d) b.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.2, .9, .25, 1)' });
+    }
     barras.setAttribute('aria-label', linhas.map(([n, v]) => `${n}: ${numero.format(v)}`).join('; '));
     comando.textContent = `${comando.dataset.comando} ${campo.value.trim()}`;
   }
