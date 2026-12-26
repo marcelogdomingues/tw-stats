@@ -30,11 +30,13 @@
 <header class="topo vidro liquido">
   <a class="marca" href="#conteudo"><img src="{{raiz}}img/avatar.png" width="36" height="36" alt="">TwStats</a>
   <nav aria-label="{{principal}}">
+    <a href="#aovivo">{{m_vivo}}</a>
     <a href="#configurar">{{m_demo}}</a>
     <a href="#comandos">{{m_comandos}}</a>
     <a href="#metricas">{{m_metricas}}</a>
     <a href="#ataques">{{m_guerra}}</a>
     <a href="#guia">{{m_guia}}</a>
+    <a href="#comparar">{{m_comparar}}</a>
   </nav>
   <details class="linguas">
     <summary aria-label="{{lingua}}: {{lingua_atual}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{l}}</span></summary>
@@ -62,6 +64,29 @@
       <h2>{{feed}}</h2>
       <ol aria-hidden="true"></ol>
       <p class="nota">{{inventado}} <button class="explorar" type="button" hidden>{{explorar}}</button></p>
+    </div>
+  </section>
+
+  <section id="aovivo" class="faixa" data-camara="20,-30,150,.5,-.25,.7">
+    <h2>{{vivo_h}}</h2>
+    <p>{{vivo_1}}</p>
+    <div class="demo-vivo">
+      <div class="moldura vidro" id="direto" hidden>
+        <div class="regras">
+          <label>{{vivo_seguir}} <select></select></label>
+          <fieldset class="fichas"><legend>{{vivo_ver}}</legend></fieldset>
+        </div>
+        <div class="discord">
+          <div class="canal"><b></b><button type="button" class="recomecar"></button></div>
+          <div class="mensagens"></div>
+        </div>
+      </div>
+      <div class="armas">
+        <h3>{{v1_h}}</h3><p>{{v1}}</p>
+        <h3>{{v2_h}}</h3><p>{{v2}}</p>
+        <h3>{{v3_h}}</h3><p>{{v3}}</p>
+        <h3>{{v4_h}}</h3><p>{{v4}}</p>
+      </div>
     </div>
   </section>
 
@@ -150,6 +175,13 @@
       <div class="grupos vidro">{{comandos}}</div>
       <p class="nada" role="status" hidden>{{nada}}</p>
     </div>
+  </section>
+
+  <section id="comparar" class="faixa" data-camara="-40,-60,260,.7,-.5,.35">
+    <h2>{{cmp_h}}</h2>
+    <p>{{cmp_1}}</p>
+    <div class="lado-a-lado vidro">{{comparacao}}</div>
+    <p class="nota">{{cmp_nota}} <a href="https://zyiks.github.io/twiz/">TWiz</a>, <a href="https://tw-tools.pl/en/discord-bot">TW Tools</a>, <a href="https://twactics.com/discord-bot">Twactics</a>.</p>
   </section>
 
   <section id="perguntas" class="faixa dividida" data-camara="60,20,340,.8,-.2,.4">

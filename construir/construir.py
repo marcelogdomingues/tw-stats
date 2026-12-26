@@ -17,7 +17,13 @@ COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'corre
             ('c_mundo', ['resumo', 'grafico', 'mapa', 'continentes', 'aldeia']),
             ('c_analise', ['metrica', 'dispersao', 'guerra', 'atividade']),
             ('c_guerra', ['ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
-            ('c_admin', ['configurar', 'vigiar', 'canal', 'diagnostico', 'versao'])]
+            ('c_admin', ['configurar', 'vigiar', 'canal', 'diagnostico', 'versao', 'ajuda'])]
+# o que acontece sem comando: nome ('=' é um texto do bot) e explicação
+AUTOMATICO = [('a_conquistas', 'a1'), ('=🛡️ Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
+# TwStats, TWiz, TW Tools, Twactics, segundo a documentação pública em 2026-12-26: s sim, - não encontrado, w só no site, c com um clique
+COMPARACAO = [('cg1', ['ssss', 'ss-w', 's-s-', 'ss-w', 'sssw', 'sss-', 'ss--', '818-', 'sss-']),
+              ('cg2', ['s---', 's---', 's---', 's---', 's-ww', 's---']),
+              ('cg3', ['css-', '-s--', '--ss', '--ss', '--ss'])]
 # minutos por campo num mundo de velocidade 1
 UNIDADES = [(9, ['Batedor']), (10, ['Cavalaria leve', 'Arqueiro a cavalo', 'Paladino']), (11, ['Cavalaria pesada']),
             (18, ['Lanceiro', 'Viking', 'Arqueiro']), (22, ['Espadachim']), (30, ['Aríete', 'Catapulta']), (35, ['Nobre'])]
@@ -59,6 +65,24 @@ for linha in (AQUI / 'textos.txt').read_text('utf8').splitlines():
     textos[chave] = dict(zip(LINGUAS, resto))
 
 
+def comparacao(t):
+    # com display: grid nos telemóveis, os papéis têm de estar escritos para continuar a ser uma tabela
+    valor = {'s': lambda: f'<span class="sim" role="img" aria-label="{t("cmp_sim")}"></span>',
+             '-': lambda: f'<span class="nao" role="img" aria-label="{t("cmp_nao")}"></span>',
+             'w': lambda: t('cmp_site'), 'c': lambda: t('cmp_clique')}
+    s = (f'<table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{t("cmp_func")}</th>'
+         + ''.join(f'<th role="columnheader" scope="col">{n}</th>' for n in ('TwStats', 'TWiz', 'TW Tools', 'Twactics')) + '</tr></thead>')
+    n = 0
+    for g, linhas in COMPARACAO:
+        s += f'<tbody role="rowgroup"><tr class="grupo" role="row"><th role="rowheader" scope="rowgroup" colspan="5">{t(g)}</th></tr>'
+        for linha in linhas:
+            n += 1
+            s += f'<tr role="row"><th role="rowheader" scope="row">{t(f"k{n}")}</th>' + ''.join(
+                f'<td role="cell">{valor[v]() if v in valor else v}</td>' for v in linha) + '</tr>'
+        s += '</tbody>'
+    return s + '</table>'
+
+
 def pagina(l):
     def do_bot(texto):
         return texto if l == 'pt' else bot['textos'][texto][l]
@@ -98,7 +122,10 @@ def pagina(l):
         'comandos': ''.join(
             f'<div><h3>{t(g)}</h3><dl>' + ''.join(
                 f'<div><dt>{comando(c)}</dt><dd>{html.escape(do_bot(bot["descricoes"][c]))}</dd></div>' for c in cs)
-            + '</dl></div>' for g, cs in COMANDOS),
+            + '</dl></div>' for g, cs in COMANDOS)
+        + f'<div><h3>{t("c_auto")}</h3><dl>' + ''.join(
+            f'<div><dt>{do_bot(n[1:]) if n[0] == "=" else t(n)}</dt><dd>{t(x)}</dd></div>' for n, x in AUTOMATICO) + '</dl></div>',
+        'comparacao': comparacao(t),
         'separadores': ''.join(
             f'<button role="tab" id="s{i}" aria-controls="g{i}" aria-selected="{str(i == 0).lower()}"'
             f'{"" if i == 0 else " tabindex=-1"}>{inteiro(c)}</button>' for i, (_, _, c, _) in enumerate(GRAFICOS)),
@@ -119,7 +146,7 @@ def pagina(l):
         'unidades': ''.join(f'<tr data-minutos="{m}"><th scope="row">{", ".join(do_bot(u) for u in us)}</th><td></td><td></td></tr>'
                             for m, us in UNIDADES),
         'json': json.dumps(
-            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado')}
+            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado', 'pausar', 'continuar', 'vivo_vazio')}
             | {'valores': {k: v.split() for k, v in VALORES.items()},
                'configurar': comando('configurar'),
                'mundos': [[d, re.search(r'"' + re.escape(d) + r'": "(\w+)"', PREFIXOS)[1], n] for d, n in MERCADOS],
@@ -138,8 +165,8 @@ def pagina(l):
 
 for l in LINGUAS:
     pagina(l)
-usadas = set(re.findall(r'\{\{(\w+)\}\}', modelo)) | set(re.findall(r"'(\w+)'", pathlib.Path(__file__).read_text('utf8')))
-sobram = [k for k in textos if k not in usadas and not re.fullmatch(r'(esta|f_\w+|e\d|e\dt|t\d|t\dp)', k)]
+usadas = set(re.findall(r'\{\{(\w+)\}\}', modelo)) | set(re.findall(r"""['"](\w+)['"]""", pathlib.Path(__file__).read_text('utf8')))
+sobram = [k for k in textos if k not in usadas and not re.fullmatch(r'(esta|f_\w+|k\d+|e\d|e\dt|t\d|t\dp)', k)]
 if sobram:
     print('textos sem uso:', ', '.join(sobram))
 print(len(LINGUAS), 'páginas;', sum(n for _, n in MERCADOS), 'mundos')

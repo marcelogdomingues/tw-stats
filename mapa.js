@@ -273,7 +273,7 @@ function animarAtaques(agora) {
       const antiga = mapa[q.j] & 15;
       ataques.splice(n, 1);
       clarões.push({ x: q.b[0], z: q.b[1], c, inicio: agora, r: 15 });
-      if (antiga !== q.tribo) { mudarDono(q.j, q.tribo); avisar(q.tribo, q.j, antiga, Date.now()); }
+      if (antiga !== q.tribo) { mudarDono(q.j, q.tribo); avisar(q.tribo, q.j, antiga, Date.now()); dispatchEvent(new CustomEvent('conquista', { detail: { i: q.j, nova: q.tribo, antiga } })); }
       continue;
     }
     for (let k = 0; k < 130; k++) { // a cauda, mais fina e apagada para trás

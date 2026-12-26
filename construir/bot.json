@@ -1125,6 +1125,96 @@
    "it": "🟢 Guadagni",
    "pl": "🟢 Zdobycze",
    "nl": "🟢 Gewonnen"
+  },
+  "⚪ Bárbaras e internas": {
+   "en": "⚪ Barbarian and internal",
+   "es": "⚪ Bárbaras e internas",
+   "fr": "⚪ Barbares et internes",
+   "de": "⚪ Barbaren und interne",
+   "it": "⚪ Barbari e interne",
+   "pl": "⚪ Barbarzyńskie i wewnętrzne",
+   "nl": "⚪ Barbaren en interne"
+  },
+  "{0} conquistou {1} a {2}": {
+   "en": "{0} conquered {1} from {2}",
+   "es": "{0} ha conquistado {1} a {2}",
+   "fr": "{0} a conquis {1} à {2}",
+   "de": "{0} hat {1} von {2} erobert",
+   "it": "{0} ha conquistato {1} a {2}",
+   "pl": "{0} podbija {1}, poprzednio: {2}",
+   "nl": "{0} heeft {1} veroverd van {2}"
+  },
+  "bárbaros": {
+   "en": "barbarians",
+   "es": "bárbaros",
+   "fr": "barbares",
+   "de": "Barbaren",
+   "it": "barbari",
+   "pl": "barbarzyńcy",
+   "nl": "barbaren"
+  },
+  "🔥 {0}.ª em 24 h": {
+   "en": "🔥 no. {0} in 24 h",
+   "es": "🔥 {0}.ª en 24 h",
+   "fr": "🔥 {0}e en 24 h",
+   "de": "🔥 {0}. in 24 h",
+   "it": "🔥 {0}ª in 24 h",
+   "pl": "🔥 {0}. w 24 h",
+   "nl": "🔥 {0}e in 24 uur"
+  },
+  "de": {
+   "en": "of",
+   "es": "de",
+   "fr": "de",
+   "de": "von",
+   "it": "di",
+   "pl": "z",
+   "nl": "van"
+  },
+  "🛡️ Sob ataque": {
+   "en": "🛡️ Under attack",
+   "es": "🛡️ Bajo ataque",
+   "fr": "🛡️ Attaqué",
+   "de": "🛡️ Unter Beschuss",
+   "it": "🛡️ Sotto attacco",
+   "pl": "🛡️ Pod atakiem",
+   "nl": "🛡️ Onder vuur"
+  },
+  "Ver aldeias": {
+   "en": "Show villages",
+   "es": "Ver aldeas",
+   "fr": "Voir les villages",
+   "de": "Dörfer anzeigen",
+   "it": "Mostra villaggi",
+   "pl": "Pokaż wioski",
+   "nl": "Dorpen tonen"
+  },
+  "Ver relatório": {
+   "en": "Show report",
+   "es": "Ver informe",
+   "fr": "Voir le rapport",
+   "de": "Bericht anzeigen",
+   "it": "Mostra rapporto",
+   "pl": "Pokaż raport",
+   "nl": "Rapport tonen"
+  },
+  "ganhos": {
+   "en": "gains",
+   "es": "ganadas",
+   "fr": "gains",
+   "de": "Gewinne",
+   "it": "guadagni",
+   "pl": "zdobyte",
+   "nl": "gewonnen"
+  },
+  "perdas": {
+   "en": "losses",
+   "es": "perdidas",
+   "fr": "pertes",
+   "de": "Verluste",
+   "it": "perdite",
+   "pl": "stracone",
+   "nl": "verloren"
   }
  }
 }

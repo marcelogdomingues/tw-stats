@@ -199,3 +199,79 @@
   });
   mostrar();
 }
+
+/* ---- Conquistas em direto: as que acontecem no mapa aqui atrás, no formato dos alertas do bot ---- */
+{
+  const B = T.bot, caixa = document.getElementById('direto'), lingua = document.documentElement.lang;
+  const canal = caixa.querySelector('.mensagens'), tribo = caixa.querySelector('select'), regras = caixa.querySelector('fieldset');
+  const pausa = caixa.querySelector('.recomecar');
+  const GENTE = { 3: ['Viriato', 'Dona Urraca', 'Brites'], 4: ['Conde Negro', 'Fuas', 'Geraldo'], 5: ['Mécia', 'Teresa', 'Gualdim'], 6: ['Sancho', 'Mafalda', 'Egas'], 7: ['Martim', 'Aldonça', 'Soeiro'], 8: ['Ordonho', 'Elvira', 'Lopo'] };
+  const TIPOS = { ganhos: ['🟢 Ganhos', '#0aac23'], perdas: ['🔴 Perdas', '#eb6263'], bárbaras: ['⚪ Bárbaras e internas', '#9c9c9c'], internas: ['⚪ Bárbaras e internas', '#9c9c9c'] };
+  const LIMITE = 5, RITMO = 2600;
+  const ha = new Intl.RelativeTimeFormat(lingua, { numeric: 'auto' }), numero = new Intl.NumberFormat(lingua, { useGrouping: 'always' });
+  const um = (l) => l[Math.floor(Math.random() * l.length)];
+  const ligados = new Set(Object.keys(TIPOS)), series = new Map();
+  let feitas = [], doMapa = null, parado = semMovimento.matches, aVista = false;
+
+  const forte = (t) => Object.assign(document.createElement('strong'), { textContent: t });
+  const pessoa = (q) => q ? [forte(q.nome), ` ${B['de']} `, forte(TRIBOS[q.tribo])] : [B['bárbaros']];
+
+  /** Uma conquista de um tipo que está ligado; de preferência a última que se viu no mapa. */
+  function inventar(em) {
+    const minha = Number(tribo.value), outras = Object.keys(GENTE).map(Number).filter((n) => n !== minha);
+    let tipo, outra, sitio;
+    if (doMapa) { tipo = doMapa.nova === minha ? 'ganhos' : 'perdas'; outra = tipo === 'ganhos' ? doMapa.antiga : doMapa.nova; sitio = [doMapa.i % CAMPOS + MINIMO, Math.floor(doMapa.i / CAMPOS) + MINIMO]; }
+    doMapa = null;
+    if (!ligados.has(tipo)) {
+      tipo = um([...ligados].flatMap((t) => t === 'ganhos' || t === 'perdas' ? [t, t] : [t]));
+      outra = um(outras); sitio = [350 + Math.floor(Math.random() * 300), 350 + Math.floor(Math.random() * 300)];
+    }
+    const nome = um(GENTE[minha]), meu = { nome, tribo: minha };
+    const novo = tipo === 'perdas' ? { nome: um(GENTE[outra]), tribo: outra } : meu;
+    const antigo = { ganhos: { nome: um(GENTE[outra]), tribo: outra }, perdas: meu, bárbaras: null, internas: { nome: um(GENTE[minha].filter((n) => n !== nome)), tribo: minha } }[tipo];
+    const serie = (series.get(novo.nome) || 0) % 6 + 1;
+    series.set(novo.nome, serie);
+    return { em, tipo, novo, antigo, serie, aldeia: `${sitio.join('|')} (${numero.format(tipo === 'bárbaras' ? 400 + Math.floor(Math.random() * 2600) : 3000 + Math.floor(Math.random() * 8500))} p.)` };
+  }
+
+  function cartao(c) {
+    const m = document.createElement('div'), e = document.createElement('div'), t = document.createElement('h4'), p = document.createElement('p'), h = document.createElement('time');
+    m.className = 'msg'; e.className = 'embed'; e.style.setProperty('--c', TIPOS[c.tipo][1]);
+    t.textContent = B[TIPOS[c.tipo][0]];
+    const partes = [pessoa(c.novo), [forte(c.aldeia)], pessoa(c.antigo)];
+    p.append(...(c.tipo === 'internas' ? [forte('[INT] ')] : []), ...B['{0} conquistou {1} a {2}'].split(/(\{\d\})/).flatMap((x) => /^\{\d\}$/.test(x) ? partes[x[1]] : [x]));
+    if (c.serie >= 3) p.append(' · ', B['🔥 {0}.ª em 24 h'].replace('{0}', c.serie));
+    e.append(t, p, h); m.append(e);
+    c.hora = h;
+    return m;
+  }
+
+  const horas = () => feitas.forEach((c) => { const s = Math.round((Date.now() - c.em) / 1000); c.hora.textContent = s < 60 ? ha.format(-s, 'second') : ha.format(-Math.round(s / 60), 'minute'); });
+  function juntar(em = Date.now()) {
+    const c = inventar(em);
+    feitas.push(c); canal.append(cartao(c));
+    while (feitas.length > LIMITE) { feitas.shift(); canal.firstElementChild.remove(); }
+    horas();
+  }
+  function recomecar() {
+    feitas = []; doMapa = null; series.clear(); canal.replaceChildren();
+    if (!ligados.size) { canal.append(Object.assign(document.createElement('p'), { textContent: T.vivo_vazio, className: 'silencio' })); return; }
+    for (let n = LIMITE; n > 0; n--) juntar(Date.now() - n * 47_000);
+  }
+  const rotulo = () => { pausa.textContent = parado ? T.continuar : T.pausar; };
+
+  Object.keys(GENTE).forEach((n) => tribo.append(new Option(TRIBOS[n], n)));
+  Object.keys(TIPOS).forEach((t) => {
+    const l = document.createElement('label'), i = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true });
+    i.addEventListener('change', () => { if (i.checked) ligados.add(t); else ligados.delete(t); recomecar(); });
+    l.append(i, B[t]); regras.append(l);
+  });
+  tribo.addEventListener('change', recomecar);
+  pausa.addEventListener('click', () => { parado = !parado; rotulo(); });
+  addEventListener('conquista', ({ detail: d }) => { const minha = Number(tribo.value); if (d.nova === minha || d.antiga === minha) doMapa = d; });
+  new IntersectionObserver(([e]) => { aVista = e.isIntersecting; }).observe(caixa);
+  setInterval(() => { if (aVista && !parado && !document.hidden && ligados.size) juntar(); }, RITMO);
+  caixa.querySelector('.canal b').textContent = T.canais.split(',')[1];
+  caixa.hidden = false;
+  rotulo(); recomecar();
+}
