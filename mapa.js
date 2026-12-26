@@ -207,12 +207,25 @@ function desenhar(agora) {
 const letras = document.getElementById('letras');
 const caneta = letras.getContext('2d');
 let explorando = false, escolhida = -1, letrasSujas = false;
+/** Os ataques colados na página: { a, b, tribo, chegada, viagem }, em campos do mapa e milissegundos. */
+let apontados = [], apontar = false;
 function legendar() {
-  if (!explorando) { if (letrasSujas) { caneta.setTransform(1, 0, 0, 1, 0, 0); caneta.clearRect(0, 0, letras.width, letras.height); letrasSujas = false; } return; }
+  const alvos = apontar && !explorando ? new Map(apontados.map((q) => [q.nome, q.b])) : new Map();
+  if (!explorando && !alvos.size) { if (letrasSujas) { caneta.setTransform(1, 0, 0, 1, 0, 0); caneta.clearRect(0, 0, letras.width, letras.height); letrasSujas = false; } return; }
   const ppp = Math.min(devicePixelRatio || 1, 2);
   if (letras.width !== Math.round(largo * ppp) || letras.height !== Math.round(alto * ppp)) { letras.width = Math.round(largo * ppp); letras.height = Math.round(alto * ppp); }
   caneta.setTransform(ppp, 0, 0, ppp, 0, 0); caneta.clearRect(0, 0, largo, alto); letrasSujas = true;
   caneta.font = '600 13px Archivo, sans-serif'; caneta.fillStyle = noite() ? 'rgba(214,232,244,.7)' : 'rgba(18,34,44,.75)';
+  for (const [nome, [x, z]] of alvos) {
+    const p = noEcra(x, 0, z);
+    if (!p) continue;
+    caneta.strokeStyle = noite() ? '#ff8d93' : '#a3212a'; caneta.lineWidth = 2;
+    caneta.beginPath(); caneta.arc(p[0], p[1], 13, 0, 7); caneta.stroke();
+    caneta.font = '650 15px Archivo, sans-serif'; caneta.lineWidth = 5; caneta.lineJoin = 'round';
+    caneta.strokeStyle = noite() ? 'rgba(8,22,32,.85)' : 'rgba(244,248,249,.9)'; caneta.strokeText(nome, p[0] + 20, p[1] + 5);
+    caneta.fillStyle = noite() ? '#fff' : '#10212b'; caneta.fillText(nome, p[0] + 20, p[1] + 5);
+  }
+  if (!explorando) return;
   for (let x = 2; x < 8; x++) for (let y = 2; y < 8; y++) {
     const p = noEcra(x * 100 - 500, 0, y * 100 - 500);
     if (p) caneta.fillText(`K${y}${x}`, p[0] + 7, p[1] + 17);
@@ -283,6 +296,18 @@ function animarAtaques(agora) {
       faisca(...em(t), .5 + 1.1 * f, c, f * f * .8 * luz);
     }
     faisca(...em(p), 5, noite() ? [1, 1, 1] : c, luz);
+  }
+  // Os colados ficam no ar até à hora deles: o caminho todo, a cabeça onde o ataque vai e uma luz a correr por ele.
+  if (apontar) for (const q of apontados) {
+    const falta = q.chegada - Date.now(), c = rgb(cores[q.tribo] || cores[2]), d = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]);
+    if (falta <= 0) { if (!q.caiu && !semMovimento.matches) clarões.push({ x: q.b[0], z: q.b[1], c, inicio: agora, r: 22 }); q.caiu = true; continue; }
+    const p = Math.max(.04, 1 - falta / q.viagem), pontos = Math.min(90, Math.round(d * 2)), corre = semMovimento.matches ? -1 : agora / 2600 % 1;
+    const em = (k) => [q.a[0] + (q.b[0] - q.a[0]) * k, d * 1.1 * k * (1 - k), q.a[1] + (q.b[1] - q.a[1]) * k];
+    for (let k = 0; k <= pontos; k++) {
+      const t = k / pontos, luz = Math.exp(-(((t - corre) * 9) ** 2));
+      faisca(...em(t), t < p ? .75 : .45, c, (t < p ? .75 : .2) + luz * .5);
+    }
+    faisca(...em(p), 3.4, noite() ? [1, 1, 1] : c, 1);
   }
   for (let n = clarões.length - 1; n >= 0; n--) {
     const o = clarões[n], p = (agora - o.inicio) / 1300;

@@ -275,3 +275,183 @@
   caixa.hidden = false;
   rotulo(); recomecar();
 }
+
+/* ---- O que se copia do jogo e se cola no bot: a mesma leitura do Colado.java, sem sair daqui ---- */
+{
+  const B = T.bot, lingua = document.documentElement.lang, seccao = document.getElementById('chegadas');
+  const pagina = document.getElementById('pagina'), quadro = document.getElementById('quadro'), dito = document.getElementById('colado');
+  const escolhas = [...seccao.querySelectorAll('[name=que]')], colar = document.getElementById('colar');
+  const numero = new Intl.NumberFormat(lingua, { useGrouping: 'always' });
+  const dois = (n) => String(Math.floor(n)).padStart(2, '0');
+  const duracao = (s) => `${Math.floor(s / 3600)}:${dois(s / 60 % 60)}:${dois(s % 60)}`;
+  const relogio = (d) => `${dois(d.getHours())}:${dois(d.getMinutes())}:${dois(d.getSeconds())}`;
+  const hoje = new Intl.RelativeTimeFormat(lingua, { numeric: 'auto' });
+  const [ATAQUE, APOIO] = T.ch_ataque.split(',');
+  // nome do comando, para onde, de onde, quem, tribo no mapa, daqui a quantos segundos
+  const EXEMPLO = [[ATAQUE, 0, [554, 487], 'Martim', 6, 38], [ATAQUE, 0, [565, 470], 'Aldonça', 6, 97], [`${ATAQUE} 2`, 1, [569, 473], 'Aldonça', 6, 98],
+    [APOIO, 1, [548, 513], 'Viriato', 3, 1500], [ATAQUE, 1, [507, 549], 'Mécia', 5, 60_300], [B['Nobre'], 0, [554, 460], 'Soeiro', 6, 91_300], [`${B['Nobre']} 2`, 0, [554, 460], 'Soeiro', 6, 91_301]];
+  const ALVOS = [[541, 507], [551, 519]];
+  const UNIDADES = ['spear', 'sword', 'axe', 'spy', 'light', 'heavy', 'ram', 'catapult', 'knight', 'snob'];
+  const COM_ARCOS = ['spear', 'sword', 'axe', 'archer', 'spy', 'light', 'marcher', 'heavy', 'ram', 'catapult', 'knight', 'snob'];
+  const NOMES = { spear: 'Lanceiro', sword: 'Espadachim', axe: 'Viking', archer: 'Arqueiro', spy: 'Batedor', light: 'Cavalaria leve', marcher: 'Arqueiro a cavalo', heavy: 'Cavalaria pesada', ram: 'Aríete', catapult: 'Catapulta', knight: 'Paladino', snob: 'Nobre' };
+  const POVO = { spear: 1, sword: 1, axe: 1, archer: 1, light: 4, marcher: 5, heavy: 6, ram: 5, catapult: 8 };
+  const OFENSIVAS = ['axe', 'light', 'marcher', 'ram', 'catapult'], DEFENSIVAS = ['spear', 'sword', 'archer', 'heavy'];
+  const VELOCIDADES = [...document.querySelectorAll('#tempos tbody tr')].map((l) => [Number(l.dataset.minutos), l.cells[0].textContent.replaceAll(', ', '/')]);
+  // próprias, fora e em trânsito; as outras duas linhas são contas
+  const TROPAS = [[[0, 0, 6120, 180, 0, 0, 240, 0, 1, 2], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 2640, 0, 0, 0, 0, 0]],
+    [[5400, 5100, 0, 220, 0, 640, 0, 60, 0, 0], [1200, 900, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+    [[400, 0, 2100, 90, 910, 0, 210, 0, 0, 1], [2800, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 3400, 0, 0, 0, 0, 0, 0, 0]]];
+
+  const el = (nome, atributos = {}, ...filhos) => { const e = Object.assign(document.createElement(nome), atributos); e.append(...filhos); return e; };
+  const campos = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const sitio = (p) => `${p[0]}|${p[1]}`;
+  const inteira = (nome, p) => `${nome} (${sitio(p)}) K${Math.floor(p[1] / 100)}${Math.floor(p[0] / 100)}`;
+
+  function exemplo() {
+    if (escolhas[1].checked) {
+      const nomes = T.ch_linhas.split(',');
+      return TROPAS.map(([casa, fora, vai], n) => [casa, casa, fora, vai, casa.map((x, u) => x + fora[u] + vai[u])].map((l, i) =>
+        [...(i ? [] : [inteira(`00${n + 1}`, [[541, 507], [551, 519], [548, 513]][n])]), nomes[i], ...l.map((x) => numero.format(x).replace(/\s/g, '.'))].join('\t')).join('\n')).join('\n');
+    }
+    const agora = Date.now();
+    return [T.ch_cab.split(',').join('\t'), ...EXEMPLO.map(([nome, para, de, quem, , falta], n) => {
+      const quando = new Date(agora + falta * 1000), dias = Math.round((new Date(quando).setHours(12, 0, 0, 0) - new Date(agora).setHours(12, 0, 0, 0)) / 864e5);
+      return [nome, inteira(`00${para + 1}`, ALVOS[para]), inteira(quem, de), quem, numero.format(Math.round(campos(de, ALVOS[para]) * 10) / 10),
+        `${hoje.format(dias, 'day')} ${relogio(quando)}:${String((n * 217 + 41) % 1000).padStart(3, '0')}`, duracao(falta)].join('\t');
+    })].join('\n');
+  }
+
+  function lerAtaques(texto) {
+    const aldeias = [...texto.matchAll(/\((\d{1,3})\|(\d{1,3})\)/g)], lista = [], agora = Date.now();
+    let apoios = 0;
+    for (let n = 1; n < aldeias.length && lista.length < 300; n++) {
+      const para = aldeias[n - 1], de = aldeias[n], fim = de.index + de[0].length, HORA = /(?<![\d:.])(\d{1,4}):([0-5]\d):([0-5]\d)(?:[:.](\d{1,3}))?(?![\d:])/g;
+      if (texto.slice(para.index, de.index).search(HORA) >= 0) continue;
+      const bocado = texto.slice(fim, Math.min(aldeias[n + 1]?.index ?? texto.length, fim + 400));
+      const [chega, falta] = [...bocado.matchAll(HORA)];
+      if (!falta || chega[1] > 23) continue;
+      const segundos = falta[1] * 3600 + falta[2] * 60 + Number(falta[3]);
+      const celulas = texto.slice(Math.max(0, para.index - 400), para.index).split('\n').at(-1).split('\t');
+      const nome = (celulas.length > 1 ? celulas.at(-2) : '').trim().slice(0, 40);
+      if (/^(apoio|apoyo|support|soutien|unterst|supporto|wsparcie|pomoc|ondersteuning)/i.test(nome)) { apoios++; continue; }
+      // a hora certa é a que está escrita; o que falta diz só o dia
+      const previsto = new Date(agora + segundos * 1000), certa = new Date(previsto);
+      certa.setMinutes(Number(chega[2]), Number(chega[3]), 0);
+      const desvio = Math.round((previsto - certa) / 36e5) * 36e5;
+      lista.push({ para: [Number(para[1]), Number(para[2])], de: [Number(de[1]), Number(de[2])], chegada: certa.getTime() + desvio, visto: agora,
+        nome: /^(ata(que|k)|att(aque|ack|acco)|angriff|aanval)$/i.test(nome) ? '' : nome, quem: bocado.split('\t')[1]?.trim().slice(0, 30) || '' });
+    }
+    return { lista: lista.filter((a) => a.chegada > agora).sort((a, b) => a.chegada - b.chegada), apoios };
+  }
+
+  function lerTropas(texto) {
+    const aldeias = [];
+    let unidades;
+    for (const linha of texto.split('\n')) {
+      const a = linha.match(/\(\d{1,3}\|\d{1,3}\)/), resto = a ? linha.slice(a.index + a[0].length) : linha;
+      let seguidos = [], certos;
+      for (const p of `${resto} fim`.trim().split(/\s+/)) {
+        if (/^(\d{1,3}([.,]\d{3})+|\d+)$/.test(p)) { seguidos.push(Number(p.replace(/[.,]/g, ''))); continue; }
+        if (seguidos.length >= 10 && seguidos.length <= 13) certos = seguidos;
+        seguidos = [];
+      }
+      if (!certos) continue;
+      unidades ||= certos.length < 12 ? UNIDADES : COM_ARCOS;
+      if (a) aldeias.push([]);
+      aldeias.at(-1)?.push(certos.slice(0, unidades.length));
+    }
+    const n = aldeias[0]?.length;
+    if ((n !== 1 && n !== 5) || aldeias.some((a) => a.length !== n || (n === 5 && a[4].some((t, u) => a[0][u] + a[2][u] + a[3][u] !== t)))) return null;
+    const soma = (linha) => Object.fromEntries(unidades.map((u, i) => [u, aldeias.reduce((s, a) => s + a[linha][i], 0)]));
+    return { aldeias: aldeias.length, total: soma(n - 1), casa: n === 5 ? soma(0) : null };
+  }
+
+  const resposta = (titulo, cor, ...conteudo) => {
+    const e = el('div', { className: 'embed' }, el('h4', { textContent: titulo }), ...conteudo);
+    e.style.setProperty('--c', cor);
+    return el('div', { className: 'msg' }, el('img', { src: `${RAIZ}img/avatar.png`, width: 40, height: 40, alt: '', className: 'cara' }),
+      el('div', {}, el('p', { className: 'quem' }, el('b', { textContent: 'TwStats' }), ' ', el('span', { className: 'app', textContent: 'APP' })), e));
+  };
+
+  let abertos = [], original = '', relogios = 0;
+  const vazio = () => { quadro.replaceChildren(el('p', { className: 'silencio', textContent: T.ch_vazio })); };
+
+  function mostrarAtaques({ lista, apoios }, inventados) {
+    const grupos = Map.groupBy ? Map.groupBy(lista, (a) => sitio(a.para)) : lista.reduce((m, a) => m.set(sitio(a.para), [...(m.get(sitio(a.para)) || []), a]), new Map());
+    let n = 0;
+    const caixas = [...grupos].map(([para, ataques]) => el('div', { className: 'alvo' }, el('p', { textContent: `🎯 ${para}` }), el('ul', {}, ...ataques.slice(0, 40).map((a) => {
+      const segundos = campos(a.de, a.para) * 60, falta = (a.chegada - a.visto) / 1000;
+      const unidade = inventados && VELOCIDADES.find(([m]) => segundos * m >= falta - 2);
+      a.linha = el('li', {}, a.conta = el('b', { className: 'conta-regressiva' }), el('span', {}, el('strong', { textContent: a.quem || sitio(a.de) }), a.quem ? ` ${sitio(a.de)}` : '',
+        ...(unidade ? [el('i', { textContent: unidade === VELOCIDADES.at(-1) ? unidade[1] : B['{0} ou mais lenta'].replace('{0}', unidade[1]) })] : []),
+        ...(a.nome ? [el('em', { textContent: a.nome })] : [])));
+      a.linha.style.setProperty('--i', n++);
+      return a.linha;
+    }))));
+    abertos = lista.slice();
+    const titulo = resposta('', '#eb6263', ...caixas);
+    quadro.replaceChildren(titulo);
+    apontados = lista.filter((a) => inventados && campos(a.de, a.para) > 0).map((a) => ({ nome: sitio(a.para), a: a.de.map((v) => v - MINIMO + .5 - MEIO), b: a.para.map((v) => v - MINIMO + .5 - MEIO),
+      tribo: EXEMPLO.find((x) => sitio(x[2]) === sitio(a.de))?.[4], chegada: a.chegada, viagem: campos(a.de, a.para) * 35 * 60_000 }));
+    dito.textContent = `${B['Ataques lidos: {0}. Novos neste canal: {1}.'].replace(/\{\d\}/g, lista.length)}${apoios ? ` ${B['Deixei de fora {0} apoios.'].replace('{0}', apoios)}` : ''}`;
+    contar(); redesenhar();
+    clearInterval(relogios); relogios = setInterval(contar, 1000);
+  }
+
+  function contar() {
+    const agora = Date.now();
+    abertos = abertos.filter((a) => {
+      const falta = Math.round((a.chegada - agora) / 1000);
+      if (falta > 0) { if (a.conta) { a.conta.textContent = duracao(falta); a.linha.classList.toggle('quase', falta < 900); } return true; }
+      if (a.linha) { const grupo = a.linha.closest('.alvo'); a.linha.remove(); if (!grupo.querySelector('li')) grupo.remove(); }
+      return false;
+    });
+    apontados = apontados.filter((q) => q.chegada > agora - 1500);
+    const h = quadro.querySelector('h4');
+    if (h) h.textContent = `${B['⚔️ Ataques a chegar']} (${abertos.length})`;
+    if (!abertos.length) { clearInterval(relogios); quadro.replaceChildren(resposta(B['⚔️ Ataques a chegar'], '#0aac23', el('p', { textContent: B['✅ Já não há ataques a chegar.'] }))); }
+    if (semMovimento.matches) redesenhar();
+  }
+
+  function mostrarTropas(t) {
+    const povo = (x, us) => us.reduce((s, u) => s + (x[u] || 0) * POVO[u], 0), of = povo(t.total, OFENSIVAS), def = povo(t.total, DEFENSIVAS);
+    const barras = [['Ofensiva', of, of + def], ['Defesa', def, of + def], ...(t.casa ? [['Defesa em casa', povo(t.casa, DEFENSIVAS), def]] : [])].map(([nome, v, de]) => {
+      const b = el('div', { className: 'medidor' }, el('span', { textContent: B[nome] }), el('i'), el('b', { textContent: numero.format(v) }));
+      b.style.setProperty('--w', de ? v / de : 0);
+      return b;
+    });
+    const linhas = Object.keys(t.total).filter((u) => t.total[u]).map((u) => el('tr', {}, el('th', { scope: 'row', textContent: B[NOMES[u]] }), el('td', { textContent: numero.format(t.total[u]) }), ...(t.casa ? [el('td', { textContent: numero.format(t.casa[u]) })] : [])));
+    quadro.replaceChildren(resposta(B['As tuas tropas'], '#338ced', el('p', { textContent: `${B['Aldeias: {0}'].replace('{0}', t.aldeias)}, ${B['Nobres: {0}'].replace('{0}', t.total.snob)}` }), ...barras,
+      el('table', {}, el('thead', {}, el('tr', {}, el('td'), el('th', { scope: 'col', textContent: B['Total'] }), ...(t.casa ? [el('th', { scope: 'col', textContent: B['Em casa'] })] : []))), el('tbody', {}, ...linhas)),
+      el('p', { className: 'rodape-embed', textContent: B['Só tu vês isto e nada ficou guardado'] })));
+    dito.textContent = `${B['Ofensiva']}: ${numero.format(of)}. ${B['Defesa']}: ${numero.format(def)}.`;
+  }
+
+  const ERRO = Object.keys(B).filter((k) => k.startsWith('Não encontrei ataques') || k.startsWith('Não percebi esse texto. Abre'));
+  function ler() {
+    clearInterval(relogios); abertos = []; apontados = [];
+    const tropas = escolhas[1].checked, inventados = pagina.value === original;
+    if (inventados) renovar();
+    const r = tropas ? lerTropas(pagina.value) : lerAtaques(pagina.value);
+    if (tropas ? r : r.lista.length) { (tropas ? mostrarTropas : mostrarAtaques)(r, inventados); return; }
+    const texto = B[ERRO.find((k) => k.startsWith(tropas ? 'Não percebi' : 'Não encontrei'))].replace('{0}', T.mundos.find((m) => m[0].endsWith(lingua.startsWith('pt') ? 'com.pt' : ''))[1] + '1').replace('{1}', T.ficheiro);
+    quadro.replaceChildren(resposta('TwStats', '#9c9c9c', el('p', { textContent: texto })));
+    dito.textContent = texto; redesenhar();
+  }
+  function renovar() { pagina.classList.toggle('numeros', escolhas[1].checked); pagina.value = exemplo(); original = pagina.value; }
+
+  colar.addEventListener('click', () => {
+    if (pagina.value === original) renovar();
+    pagina.focus({ preventScroll: true }); pagina.select(); // vê-se tudo escolhido, como no Ctrl+A
+    colar.disabled = true;
+    // os ataques voam no mapa por cima dos painéis: põe-no à vista
+    if (!escolhas[1].checked) seccao.scrollIntoView({ behavior: semMovimento.matches ? 'instant' : 'smooth' });
+    setTimeout(() => { colar.disabled = false; ler(); colar.focus({ preventScroll: true }); }, semMovimento.matches ? 0 : 520);
+  });
+  pagina.addEventListener('paste', () => setTimeout(ler));
+  escolhas.forEach((e) => e.addEventListener('change', () => { clearInterval(relogios); abertos = []; apontados = []; dito.textContent = ''; renovar(); vazio(); redesenhar(); }));
+  new IntersectionObserver(([e]) => { apontar = e.isIntersecting; if (apontar && !abertos.length && pagina.value === original && document.activeElement !== pagina) renovar(); redesenhar(); }, { rootMargin: '-25% 0px' }).observe(seccao);
+  seccao.querySelector('.canal b').textContent = T.canais.split(',')[1];
+  renovar(); vazio();
+  seccao.querySelector('.demo-colar').hidden = false;
+}

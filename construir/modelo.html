@@ -30,15 +30,13 @@
 <header class="topo vidro liquido">
   <a class="marca" href="#conteudo"><img src="{{raiz}}img/avatar.png" width="36" height="36" alt="">TwStats</a>
   <nav aria-label="{{principal}}">
-    <a href="#aovivo">{{m_vivo}}</a>
-    <a href="#configurar">{{m_demo}}</a>
-    <a href="#comandos">{{m_comandos}}</a>
-    <a href="#metricas">{{m_metricas}}</a>
-    <a href="#ataques">{{m_guerra}}</a>
-    <a href="#guia">{{m_guia}}</a>
-    <a href="#comparar">{{m_comparar}}</a>
+    {{menu_links}}
   </nav>
-  <details class="linguas">
+  <details class="linguas indice">
+    <summary aria-label="{{menu}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+    <nav class="lista-linguas" aria-label="{{menu}}">{{menu_links}}</nav>
+  </details>
+  <details class="linguas escolha-lingua">
     <summary aria-label="{{lingua}}: {{lingua_atual}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{l}}</span></summary>
     <div class="lista-linguas">{{linguas}}</div>
   </details>
@@ -87,6 +85,34 @@
         <h3>{{v3_h}}</h3><p>{{v3}}</p>
         <h3>{{v4_h}}</h3><p>{{v4}}</p>
       </div>
+    </div>
+  </section>
+
+  <section id="chegadas" class="faixa" data-camara="14,22,118,.62,-.12,.85">
+    <h2>{{ch_h}}</h2>
+    <p>{{ch_1}}</p>
+    <div class="demo-colar" hidden>
+      <div class="papel vidro">
+        <fieldset class="fichas"><legend>{{ch_que}}</legend>
+          <label><input type="radio" name="que" value="ataques" checked>{{b_ataques}}</label>
+          <label><input type="radio" name="que" value="tropas">{{b_tropas}}</label>
+        </fieldset>
+        <button type="button" class="botao" id="colar">{{ch_botao}}</button>
+        <label for="pagina">{{b_texto}}</label>
+        <textarea id="pagina" rows="10" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="nota-pagina"></textarea>
+        <p class="nota" id="nota-pagina">{{ch_nota}}</p>
+      </div>
+      <div class="moldura vidro"><div class="discord">
+        <div class="canal"><b></b></div>
+        <div class="mensagens" id="quadro"></div>
+        <p class="fora-do-ecra" id="colado" role="status"></p>
+      </div></div>
+    </div>
+    <div class="quatro armas">
+      <div><h3>{{c1_h}}</h3><p>{{c1}}</p></div>
+      <div><h3>{{c2_h}}</h3><p>{{c2}}</p></div>
+      <div><h3>{{c3_h}}</h3><p>{{c3}}</p></div>
+      <div><h3>{{c4_h}}</h3><p>{{c4}}</p></div>
     </div>
   </section>
 

@@ -16,14 +16,16 @@ MERCADOS = [('tribalwars.com.pt', 9), ('tribalwars.com.br', 11), ('tribalwars.ne
 COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'correio']),
             ('c_mundo', ['resumo', 'grafico', 'mapa', 'continentes', 'aldeia']),
             ('c_analise', ['metrica', 'dispersao', 'guerra', 'atividade']),
-            ('c_guerra', ['ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
+            ('c_guerra', ['chegadas', 'tropas', 'ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
             ('c_admin', ['configurar', 'vigiar', 'canal', 'diagnostico', 'versao', 'ajuda'])]
 # o que acontece sem comando: nome ('=' é um texto do bot) e explicação
+SECCOES = [('aovivo', 'm_vivo'), ('chegadas', 'm_chegadas'), ('configurar', 'm_demo'), ('comandos', 'm_comandos'), ('metricas', 'm_metricas'),
+           ('ataques', 'm_guerra'), ('guia', 'm_guia'), ('comparar', 'm_comparar')]
 AUTOMATICO = [('a_conquistas', 'a1'), ('=🛡️ Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
 # TwStats, TWiz, TW Tools, Twactics, segundo a documentação pública em 2026-12-26: s sim, - não encontrado, w só no site, c com um clique
-COMPARACAO = [('cg1', ['ssss', 'ss-w', 's-s-', 'ss-w', 'sssw', 'sss-', 'ss--', '818-', 'sss-']),
-              ('cg2', ['s---', 's---', 's---', 's---', 's-ww', 's---']),
-              ('cg3', ['css-', '-s--', '--ss', '--ss', '--ss'])]
+COMPARACAO = [('cg1', ['1 ssss', '2 ss-w', '3 s-s-', '4 ss-w', '5 sssw', '6 sss-', '7 ss--', '8 818-', '9 sss-']),
+              ('cg2', ['21 s---', '22 s---', '10 s---', '11 s---', '12 s---', '13 s---', '14 s-ww', '15 s---']),
+              ('cg3', ['16 css-', '17 -s--', '18 --ss', '19 --ss', '20 --ss', '23 ---s'])]
 # minutos por campo num mundo de velocidade 1
 UNIDADES = [(9, ['Batedor']), (10, ['Cavalaria leve', 'Arqueiro a cavalo', 'Paladino']), (11, ['Cavalaria pesada']),
             (18, ['Lanceiro', 'Viking', 'Arqueiro']), (22, ['Espadachim']), (30, ['Aríete', 'Catapulta']), (35, ['Nobre'])]
@@ -72,11 +74,10 @@ def comparacao(t):
              'w': lambda: t('cmp_site'), 'c': lambda: t('cmp_clique')}
     s = (f'<table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{t("cmp_func")}</th>'
          + ''.join(f'<th role="columnheader" scope="col">{n}</th>' for n in ('TwStats', 'TWiz', 'TW Tools', 'Twactics')) + '</tr></thead>')
-    n = 0
     for g, linhas in COMPARACAO:
         s += f'<tbody role="rowgroup"><tr class="grupo" role="row"><th role="rowheader" scope="rowgroup" colspan="5">{t(g)}</th></tr>'
         for linha in linhas:
-            n += 1
+            n, linha = linha.split()
             s += f'<tr role="row"><th role="rowheader" scope="row">{t(f"k{n}")}</th>' + ''.join(
                 f'<td role="cell">{valor[v]() if v in valor else v}</td>' for v in linha) + '</tr>'
         s += '</tbody>'
@@ -113,6 +114,7 @@ def pagina(l):
     endereco = lambda x: SITE + ('' if x == 'pt' else x + '/')
     daqui = lambda x: raiz + ('' if x == 'pt' else x + '/') or './'
     partes = {
+        'menu_links': ''.join(f'<a href="#{s}">{t(k)}</a>' for s, k in SECCOES),
         'lingua_atual': LINGUAS[l], 'codigo': 'pt-PT' if l == 'pt' else l, 'raiz': raiz, 'l': l, 'endereco': endereco(l),
         'alternativas': '\n'.join(f'<link rel="alternate" hreflang="{x}" href="{endereco(x)}">' for x in LINGUAS)
         + f'\n<link rel="alternate" hreflang="x-default" href="{endereco("en")}">',
@@ -125,7 +127,8 @@ def pagina(l):
             + '</dl></div>' for g, cs in COMANDOS)
         + f'<div><h3>{t("c_auto")}</h3><dl>' + ''.join(
             f'<div><dt>{do_bot(n[1:]) if n[0] == "=" else t(n)}</dt><dd>{t(x)}</dd></div>' for n, x in AUTOMATICO) + '</dl></div>',
-        'comparacao': comparacao(t),
+        'comparacao': comparacao(t), 'b_ataques': do_bot('Ataques a chegar'), 'b_tropas': do_bot('As tuas tropas'),
+        'b_texto': do_bot('Texto copiado do jogo'),
         'separadores': ''.join(
             f'<button role="tab" id="s{i}" aria-controls="g{i}" aria-selected="{str(i == 0).lower()}"'
             f'{"" if i == 0 else " tabindex=-1"}>{inteiro(c)}</button>' for i, (_, _, c, _) in enumerate(GRAFICOS)),
@@ -139,16 +142,16 @@ def pagina(l):
         'passos': ''.join(f'<li><h3>{t(f"e{n}")}</h3><p>{t(f"e{n}t")}</p></li>' for n in range(5)),
         'tarefas': ''.join(
             f'<details{" open" if n == 1 else ""}><summary>{t(f"t{n}")}</summary><ol>'
-            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in range(1, 8)),
+            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 8, 2, 3, 4, 5, 6, 7)),
         'valores': ''.join(f'<button type="button">{formula(v)}</button>' for v in VALORES if v != 'membros'),
         'exemplos': ''.join(f'<button type="button">{formula(v)}</button>' for v in EXEMPLOS),
         'formula_1': formula(EXEMPLOS[0]), 'cmd_ranking': f'{inteiro("/metrica ranking")} {opcao("formula")}:',
         'unidades': ''.join(f'<tr data-minutos="{m}"><th scope="row">{", ".join(do_bot(u) for u in us)}</th><td></td><td></td></tr>'
                             for m, us in UNIDADES),
         'json': json.dumps(
-            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado', 'pausar', 'continuar', 'vivo_vazio')}
+            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado', 'pausar', 'continuar', 'vivo_vazio', 'ch_vazio', 'ch_cab', 'ch_ataque', 'ch_linhas')}
             | {'valores': {k: v.split() for k, v in VALORES.items()},
-               'configurar': comando('configurar'),
+               'ficheiro': opcao('ficheiro'),
                'mundos': [[d, re.search(r'"' + re.escape(d) + r'": "(\w+)"', PREFIXOS)[1], n] for d, n in MERCADOS],
                'bot': {k: do_bot(k) for k in bot['textos'] if k[0] != '/' and k not in bot['descricoes'].values()}},
             ensure_ascii=False).replace('<', '\\u003c'),

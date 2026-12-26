@@ -16,7 +16,7 @@
 
 /* ---- Língua: sugere a do browser, sem nunca mudar de página sozinho ---- */
 {
-  const menu = document.querySelector('.linguas');
+  const menu = document.querySelector('.escolha-lingua'), menus = document.querySelectorAll('.linguas');
   const links = [...menu.querySelectorAll('a')];
   const aqui = document.documentElement.lang.slice(0, 2);
   const melhor = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2)).find((l) => links.some((a) => a.lang === l));
@@ -28,13 +28,14 @@
     p.append(a); p.hidden = false;
   }
   addEventListener('click', (e) => {
-    const a = e.target.closest?.('.linguas a, .sugestao a');
+    const a = e.target.closest?.('.escolha-lingua a, .sugestao a');
     if (a) {
       try { localStorage.setItem('lingua', a.lang); } catch { /* sem memória */ }
       a.hash = location.hash;
-    } else if (!menu.contains(e.target)) menu.open = false;
+    }
+    menus.forEach((m) => { if (!m.contains(e.target) || e.target.closest('.indice a')) m.open = false; });
   });
-  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
+  menus.forEach((m) => m.addEventListener('keydown', (e) => { if (e.key === 'Escape') { m.open = false; m.querySelector('summary').focus(); } }));
 }
 
 /* ---- Que ataque vem aí? As mesmas contas do /tempos ---- */
@@ -200,7 +201,7 @@ if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) =>
 
 /* ---- A secção onde se está, no menu ---- */
 {
-  const links = new Map([...document.querySelectorAll('.topo nav a')].map((a) => [a.hash.slice(1), a]));
+  const links = new Map([...document.querySelectorAll('.topo > nav a')].map((a) => [a.hash.slice(1), a]));
   const o = new IntersectionObserver((es) => es.forEach((e) => {
     const a = links.get(e.target.id);
     if (!a) return;

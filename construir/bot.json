@@ -25,7 +25,9 @@
   "vigiar": "Segue tribos e jogadores neste canal",
   "canal": "Usa outro mundo nos comandos deste canal",
   "diagnostico": "Vê se está tudo pronto num canal",
-  "versao": "Versão do bot e o que há de novo"
+  "versao": "Versão do bot e o que há de novo",
+  "chegadas": "Os ataques a caminho, num quadro da tribo: copias a página e colas aqui",
+  "tropas": "Conta as tuas tropas e, se quiseres, soma-as às da tribo"
  },
  "textos": {
   "/ajuda": {
@@ -1215,6 +1217,258 @@
    "it": "perdite",
    "pl": "stracone",
    "nl": "verloren"
+  },
+  "/chegadas": {
+   "en": "/incomings",
+   "es": "/llegadas",
+   "fr": "/arrivees",
+   "de": "/eintreffend",
+   "it": "/arrivi",
+   "pl": "/nadchodzace",
+   "nl": "/inkomend"
+  },
+  "/tropas": {
+   "en": "/troops",
+   "es": "/tropas",
+   "fr": "/troupes",
+   "de": "/truppen",
+   "it": "/truppe",
+   "pl": "/wojska",
+   "nl": "/troepen"
+  },
+  "/colar": {
+   "en": "/paste",
+   "es": "/pegar",
+   "fr": "/coller",
+   "de": "/einfuegen",
+   "it": "/incolla",
+   "pl": "/wklej",
+   "nl": "/plakken"
+  },
+  "/partilhar": {
+   "en": "/share",
+   "es": "/compartir",
+   "fr": "/partager",
+   "de": "/teilen",
+   "it": "/condividi",
+   "pl": "/udostepnij",
+   "nl": "/delen"
+  },
+  "/ficheiro": {
+   "en": "/file",
+   "es": "/archivo",
+   "fr": "/fichier",
+   "de": "/datei",
+   "it": "/file",
+   "pl": "/plik",
+   "nl": "/bestand"
+  },
+  "Os ataques a caminho, num quadro da tribo: copias a página e colas aqui": {
+   "en": "Incoming attacks on one tribe board: copy the page, paste it here",
+   "es": "Ataques en camino en un tablero de la tribu: copia la página y pégala",
+   "fr": "Attaques en approche sur un tableau de tribu : copie la page, colle-la",
+   "de": "Eintreffende Angriffe auf einer Stammestafel: Seite kopieren, einfügen",
+   "it": "Attacchi in arrivo in un quadro della tribù: copia la pagina e incollala",
+   "pl": "Nadchodzące ataki na tablicy plemienia: skopiuj stronę i wklej",
+   "nl": "Inkomende aanvallen op één stambord: kopieer de pagina en plak die"
+  },
+  "Conta as tuas tropas e, se quiseres, soma-as às da tribo": {
+   "en": "Counts your troops and, if you want, adds them to the tribe’s",
+   "es": "Cuenta tus tropas y, si quieres, las suma a las de la tribu",
+   "fr": "Compte tes troupes et, si tu veux, les ajoute à celles de la tribu",
+   "de": "Zählt deine Truppen und rechnet sie auf Wunsch zu denen des Stammes",
+   "it": "Conta le tue truppe e, se vuoi, le somma a quelle della tribù",
+   "pl": "Liczy twoje wojska i, jeśli chcesz, dodaje je do plemiennych",
+   "nl": "Telt je troepen en voegt ze, als je wilt, toe aan die van de stam"
+  },
+  "⚔️ Ataques a chegar": {
+   "en": "⚔️ Incoming attacks",
+   "es": "⚔️ Ataques en camino",
+   "fr": "⚔️ Attaques en approche",
+   "de": "⚔️ Eintreffende Angriffe",
+   "it": "⚔️ Attacchi in arrivo",
+   "pl": "⚔️ Nadchodzące ataki",
+   "nl": "⚔️ Inkomende aanvallen"
+  },
+  "{0} ou mais lenta": {
+   "en": "{0} or slower",
+   "es": "{0} o más lenta",
+   "fr": "{0} ou plus lente",
+   "de": "{0} oder langsamer",
+   "it": "{0} o più lenta",
+   "pl": "{0} lub wolniejsza",
+   "nl": "{0} of trager"
+  },
+  "✅ Já não há ataques a chegar.": {
+   "en": "✅ No more incoming attacks.",
+   "es": "✅ Ya no hay ataques en camino.",
+   "fr": "✅ Plus aucune attaque en approche.",
+   "de": "✅ Keine eintreffenden Angriffe mehr.",
+   "it": "✅ Non ci sono più attacchi in arrivo.",
+   "pl": "✅ Nie ma już nadchodzących ataków.",
+   "nl": "✅ Geen inkomende aanvallen meer."
+  },
+  "As tuas tropas": {
+   "en": "Your troops",
+   "es": "Tus tropas",
+   "fr": "Tes troupes",
+   "de": "Deine Truppen",
+   "it": "Le tue truppe",
+   "pl": "Twoje wojska",
+   "nl": "Jouw troepen"
+  },
+  "Aldeias: {0}": {
+   "en": "Villages: {0}",
+   "es": "Aldeas: {0}",
+   "fr": "Villages : {0}",
+   "de": "Dörfer: {0}",
+   "it": "Villaggi: {0}",
+   "pl": "Wioski: {0}",
+   "nl": "Dorpen: {0}"
+  },
+  "Nobres: {0}": {
+   "en": "Nobles: {0}",
+   "es": "Nobles: {0}",
+   "fr": "Nobles : {0}",
+   "de": "Adelsgeschlechter: {0}",
+   "it": "Nobili: {0}",
+   "pl": "Szlachcice: {0}",
+   "nl": "Edelen: {0}"
+  },
+  "Ofensiva": {
+   "en": "Offence",
+   "es": "Ofensiva",
+   "fr": "Offensive",
+   "de": "Offensive",
+   "it": "Attacco",
+   "pl": "Atak",
+   "nl": "Aanval"
+  },
+  "Defesa": {
+   "en": "Defence",
+   "es": "Defensa",
+   "fr": "Défense",
+   "de": "Defensive",
+   "it": "Difesa",
+   "pl": "Obrona",
+   "nl": "Verdediging"
+  },
+  "Defesa em casa": {
+   "en": "Defence at home",
+   "es": "Defensa en casa",
+   "fr": "Défense à domicile",
+   "de": "Defensive daheim",
+   "it": "Difesa in casa",
+   "pl": "Obrona w domu",
+   "nl": "Verdediging thuis"
+  },
+  "Ofensivas": {
+   "en": "Offensive",
+   "es": "Ofensivas",
+   "fr": "Offensives",
+   "de": "Offensive",
+   "it": "Offensive",
+   "pl": "Ofensywne",
+   "nl": "Aanvallend"
+  },
+  "Defensivas": {
+   "en": "Defensive",
+   "es": "Defensivas",
+   "fr": "Défensives",
+   "de": "Defensive",
+   "it": "Difensive",
+   "pl": "Defensywne",
+   "nl": "Verdedigend"
+  },
+  "Outras unidades": {
+   "en": "Other units",
+   "es": "Otras unidades",
+   "fr": "Autres unités",
+   "de": "Andere Einheiten",
+   "it": "Altre unità",
+   "pl": "Inne jednostki",
+   "nl": "Andere eenheden"
+  },
+  "Total": {
+   "en": "Total",
+   "es": "Total",
+   "fr": "Total",
+   "de": "Gesamt",
+   "it": "Totale",
+   "pl": "Razem",
+   "nl": "Totaal"
+  },
+  "Em casa": {
+   "en": "At home",
+   "es": "En casa",
+   "fr": "Au village",
+   "de": "Daheim",
+   "it": "In casa",
+   "pl": "W domu",
+   "nl": "Thuis"
+  },
+  "Só tu vês isto e nada ficou guardado": {
+   "en": "Only you see this and nothing was saved",
+   "es": "Solo tú ves esto y no se ha guardado nada",
+   "fr": "Toi seul vois ceci et rien n’a été enregistré",
+   "de": "Nur du siehst das, und nichts wurde gespeichert",
+   "it": "Lo vedi solo tu e non è stato salvato nulla",
+   "pl": "Widzisz to tylko ty i nic nie zapisano",
+   "nl": "Alleen jij ziet dit en er is niets bewaard"
+  },
+  "Texto copiado do jogo": {
+   "en": "Text copied from the game",
+   "es": "Texto copiado del juego",
+   "fr": "Texte copié depuis le jeu",
+   "de": "Aus dem Spiel kopierter Text",
+   "it": "Testo copiato dal gioco",
+   "pl": "Tekst skopiowany z gry",
+   "nl": "Tekst uit het spel gekopieerd"
+  },
+  "Ataques a chegar": {
+   "en": "Incoming attacks",
+   "es": "Ataques en camino",
+   "fr": "Attaques en approche",
+   "de": "Eintreffende Angriffe",
+   "it": "Attacchi in arrivo",
+   "pl": "Nadchodzące ataki",
+   "nl": "Inkomende aanvallen"
+  },
+  "Ataques lidos: {0}. Novos neste canal: {1}.": {
+   "en": "Attacks read: {0}. New in this channel: {1}.",
+   "es": "Ataques leídos: {0}. Nuevos en este canal: {1}.",
+   "fr": "Attaques lues : {0}. Nouvelles dans ce salon : {1}.",
+   "de": "Gelesene Angriffe: {0}. Neu in diesem Kanal: {1}.",
+   "it": "Attacchi letti: {0}. Nuovi in questo canale: {1}.",
+   "pl": "Odczytane ataki: {0}. Nowe na tym kanale: {1}.",
+   "nl": "Gelezen aanvallen: {0}. Nieuw in dit kanaal: {1}."
+  },
+  "Deixei de fora {0} apoios.": {
+   "en": "I left out {0} supports.",
+   "es": "He dejado fuera {0} apoyos.",
+   "fr": "J’ai laissé de côté {0} soutiens.",
+   "de": "{0} Unterstützungen habe ich weggelassen.",
+   "it": "Ho lasciato fuori {0} supporti.",
+   "pl": "Pominięte wsparcia: {0}.",
+   "nl": "Overgeslagen ondersteuningen: {0}."
+  },
+  "Não encontrei ataques nesse texto. Abre Visão geral > A chegar no {0}, copia a página inteira com Ctrl+A e Ctrl+C e cola sem mudar nada. Se for grande demais, guarda-a num .txt e usa a opção {1}.": {
+   "en": "I found no attacks in that text. Open the incoming attacks overview in {0}, copy the whole page with Ctrl+A and Ctrl+C and paste it unchanged. If it’s too big, save it as a .txt and use the {1} option.",
+   "es": "No he encontrado ataques en ese texto. Abre la visión general de ataques en camino en {0}, copia la página entera con Ctrl+A y Ctrl+C y pégala sin cambiar nada. Si es demasiado grande, guárdala en un .txt y usa la opción {1}.",
+   "fr": "Je n’ai trouvé aucune attaque dans ce texte. Ouvre l’aperçu des attaques en approche sur {0}, copie toute la page avec Ctrl+A et Ctrl+C et colle-la telle quelle. Si elle est trop longue, enregistre-la en .txt et utilise l’option {1}.",
+   "de": "Ich habe in diesem Text keine Angriffe gefunden. Öffne auf {0} die Übersicht der eintreffenden Angriffe, kopiere die ganze Seite mit Strg+A und Strg+C und füge sie unverändert ein. Ist sie zu groß, speichere sie als .txt und nutze die Option {1}.",
+   "it": "Non ho trovato attacchi in quel testo. Apri la panoramica degli attacchi in arrivo su {0}, copia tutta la pagina con Ctrl+A e Ctrl+C e incollala senza cambiare nulla. Se è troppo grande, salvala in un .txt e usa l’opzione {1}.",
+   "pl": "Nie ma ataków w tym tekście. Otwórz przegląd nadchodzących ataków na {0}, skopiuj całą stronę przez Ctrl+A i Ctrl+C i wklej bez zmian. Jeśli jest za duża, zapisz ją jako .txt i użyj opcji {1}.",
+   "nl": "Ik vond geen aanvallen in die tekst. Open het overzicht van inkomende aanvallen op {0}, kopieer de hele pagina met Ctrl+A en Ctrl+C en plak die ongewijzigd. Is die te groot, bewaar hem dan als .txt en gebruik de optie {1}."
+  },
+  "Não percebi esse texto. Abre Visão geral > Tropas no {0}, copia a página inteira com Ctrl+A e Ctrl+C e cola sem mudar nada. Se for grande demais, guarda-a num .txt e usa a opção {1}.": {
+   "en": "I didn’t understand that text. Open the troops overview in {0}, copy the whole page with Ctrl+A and Ctrl+C and paste it unchanged. If it’s too big, save it as a .txt and use the {1} option.",
+   "es": "No he entendido ese texto. Abre la visión general de tropas en {0}, copia la página entera con Ctrl+A y Ctrl+C y pégala sin cambiar nada. Si es demasiado grande, guárdala en un .txt y usa la opción {1}.",
+   "fr": "Je n’ai pas compris ce texte. Ouvre l’aperçu des troupes sur {0}, copie toute la page avec Ctrl+A et Ctrl+C et colle-la telle quelle. Si elle est trop longue, enregistre-la en .txt et utilise l’option {1}.",
+   "de": "Diesen Text habe ich nicht verstanden. Öffne auf {0} die Truppenübersicht, kopiere die ganze Seite mit Strg+A und Strg+C und füge sie unverändert ein. Ist sie zu groß, speichere sie als .txt und nutze die Option {1}.",
+   "it": "Non ho capito quel testo. Apri la panoramica delle truppe su {0}, copia tutta la pagina con Ctrl+A e Ctrl+C e incollala senza cambiare nulla. Se è troppo grande, salvala in un .txt e usa l’opzione {1}.",
+   "pl": "Nie rozumiem tego tekstu. Otwórz przegląd wojsk na {0}, skopiuj całą stronę przez Ctrl+A i Ctrl+C i wklej bez zmian. Jeśli jest za duża, zapisz ją jako .txt i użyj opcji {1}.",
+   "nl": "Ik begreep die tekst niet. Open het troepenoverzicht op {0}, kopieer de hele pagina met Ctrl+A en Ctrl+C en plak die ongewijzigd. Is die te groot, bewaar hem dan als .txt en gebruik de optie {1}."
   }
  }
 }
