@@ -304,6 +304,12 @@ tbody tr { border-top: 1px solid var(--risco); }
 .armas p { margin-top: .4rem; }
 
 /* ---- Guia e perguntas ---- */
+.instalar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 4vw, 3.5rem); margin-top: 2.5rem; padding: clamp(1.25rem, 3vw, 2.75rem); }
+.instalar ol { margin: 0; padding-left: 1.4rem; display: grid; gap: .9rem; }
+.instalar li::marker { color: var(--bronze); font-weight: 650; }
+.instalar p { margin-top: .4rem; }
+.instalar .acoes { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.8rem; }
+.risco { margin-bottom: 1.6rem; padding: 1.1rem 1.3rem; border-radius: 18px; border: 1px solid var(--crina); background: rgb(201 42 54 / .16); }
 .tarefas, .perguntas, .grupos { padding: 1rem clamp(1.25rem, 3vw, 2.5rem); }
 .tarefas { margin-top: 3rem; }
 details summary { cursor: pointer; }
@@ -394,7 +400,7 @@ footer p { margin-block: 0; max-width: none; text-align: center; }
 @media (max-width: 1320px) { .topo > nav { display: none; } .indice { display: block; margin-left: auto; } }
 @media (max-width: 900px) {
   html { scroll-padding-top: 3rem; }
-  main > .abertura, .dividida, .demo-config, .demo-vivo, .demo-colar, .oficina { grid-template-columns: minmax(0, 1fr); }
+  main > .abertura, .dividida, .demo-config, .demo-vivo, .demo-colar, .oficina, .instalar { grid-template-columns: minmax(0, 1fr); }
   main > .abertura { align-content: end; }
   .demo-comandos { grid-template-columns: minmax(0, 1fr); padding: .8rem; }
   .demo-colar { margin-top: 13rem; }

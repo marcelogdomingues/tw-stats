@@ -16,7 +16,7 @@ MERCADOS = [('tribalwars.com.pt', 9), ('tribalwars.com.br', 11), ('tribalwars.ne
 COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'correio']),
             ('c_mundo', ['resumo', 'grafico', 'mapa', 'continentes', 'aldeia']),
             ('c_analise', ['metrica', 'dispersao', 'guerra', 'atividade']),
-            ('c_guerra', ['chegadas', 'tropas', 'ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
+            ('c_guerra', ['chegadas', 'tropas', 'script', 'ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
             ('c_admin', ['configurar', 'vigiar', 'canal', 'diagnostico', 'versao', 'ajuda'])]
 # o que acontece sem comando: nome ('=' é um texto do bot) e explicação
 SECCOES = [('aovivo', 'm_vivo'), ('chegadas', 'm_chegadas'), ('configurar', 'm_demo'), ('comandos', 'm_comandos'), ('metricas', 'm_metricas'),
@@ -140,6 +140,7 @@ def pagina(l):
             f'{html.escape(re.sub("<[^>]+>", "", t("f_" + g)))}"></a></div></div></div></figure>'
             for i, (g, a, c, o) in enumerate(GRAFICOS)),
         'passos': ''.join(f'<li><h3>{t(f"e{n}")}</h3><p>{t(f"e{n}t")}</p></li>' for n in range(5)),
+        'script_passos': ''.join(f'<li>{x}</li>' for x in t('s_passos').split('|')),
         'tarefas': ''.join(
             f'<details{" open" if n == 1 else ""}><summary>{t(f"t{n}")}</summary><ol>'
             + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 8, 2, 3, 4, 5, 6, 7)),

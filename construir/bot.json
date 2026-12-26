@@ -27,7 +27,8 @@
   "diagnostico": "Vê se está tudo pronto num canal",
   "versao": "Versão do bot e o que há de novo",
   "chegadas": "Os ataques a caminho, num quadro da tribo: copias a página e colas aqui",
-  "tropas": "Conta as tuas tropas e, se quiseres, soma-as às da tribo"
+  "tropas": "Conta as tuas tropas e, se quiseres, soma-as às da tribo",
+  "script": "Um script opcional para o Tampermonkey, que envia os ataques e as tropas por ti"
  },
  "textos": {
   "/ajuda": {
@@ -1469,6 +1470,33 @@
    "it": "Non ho capito quel testo. Apri la panoramica delle truppe su {0}, copia tutta la pagina con Ctrl+A e Ctrl+C e incollala senza cambiare nulla. Se è troppo grande, salvala in un .txt e usa l’opzione {1}.",
    "pl": "Nie rozumiem tego tekstu. Otwórz przegląd wojsk na {0}, skopiuj całą stronę przez Ctrl+A i Ctrl+C i wklej bez zmian. Jeśli jest za duża, zapisz ją jako .txt i użyj opcji {1}.",
    "nl": "Ik begreep die tekst niet. Open het troepenoverzicht op {0}, kopieer de hele pagina met Ctrl+A en Ctrl+C en plak die ongewijzigd. Is die te groot, bewaar hem dan als .txt en gebruik de optie {1}."
+  },
+  "/script": {
+   "en": "/script",
+   "es": "/script",
+   "fr": "/script",
+   "de": "/script",
+   "it": "/script",
+   "pl": "/script",
+   "nl": "/script"
+  },
+  "/ligar": {
+   "en": "/connect",
+   "es": "/conectar",
+   "fr": "/connecter",
+   "de": "/verbinden",
+   "it": "/collega",
+   "pl": "/polacz",
+   "nl": "/verbinden"
+  },
+  "Um script opcional para o Tampermonkey, que envia os ataques e as tropas por ti": {
+   "en": "An optional Tampermonkey script that sends your incomings and troops for you",
+   "es": "Un script opcional para Tampermonkey que envía los ataques y las tropas por ti",
+   "fr": "Un script Tampermonkey facultatif qui envoie les attaques et les troupes pour toi",
+   "de": "Ein optionales Tampermonkey-Skript, das Angriffe und Truppen für dich sendet",
+   "it": "Uno script facoltativo per Tampermonkey che invia attacchi e truppe al posto tuo",
+   "pl": "Opcjonalny skrypt do Tampermonkey, który wysyła ataki i wojska za ciebie",
+   "nl": "Een optioneel Tampermonkey-script dat aanvallen en troepen voor je verstuurt"
   }
  }
 }
