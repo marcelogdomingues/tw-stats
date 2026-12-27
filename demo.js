@@ -455,3 +455,80 @@
   renovar(); vazio();
   seccao.querySelector('.demo-colar').hidden = false;
 }
+
+/* ---- Operações, reservas, apoio e mensagens marcadas: os cartões do bot, com pessoas inventadas ---- */
+{
+  const B = T.bot, lingua = document.documentElement.lang, moldura = document.getElementById('juntos');
+  const caixa = moldura.querySelector('.mensagens'), escrito = moldura.querySelector('.escrito');
+  const numero = new Intl.NumberFormat(lingua, { useGrouping: 'always' });
+  const quando = new Intl.DateTimeFormat(lingua, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const f = (texto, ...v) => B[texto].replace(/\{(\d)\}/g, (_, n) => v[n]);
+  const EU = `@${T.tr_tu}`;
+  const el = (nome, atributos = {}, ...filhos) => {
+    const e = Object.assign(document.createElement(nome), atributos);
+    e.append(...filhos);
+    return e;
+  };
+  /** Texto com as pessoas destacadas, como o Discord faz às menções. */
+  const p = (texto) => el('p', {}, ...texto.split(/(@[\p{L}]+)/u).map((x) => (x[0] === '@' ? el('span', { className: 'mencao', textContent: x }) : x)));
+  const mensagem = (...conteudo) => el('div', { className: 'msg' }, el('img', { src: `${RAIZ}img/avatar.png`, width: 40, height: 40, alt: '', className: 'cara' }),
+    el('div', {}, el('p', { className: 'quem' }, el('b', { textContent: 'TwStats' }), ' ', el('span', { className: 'app', textContent: 'APP' })), ...conteudo));
+  const cartao = (cor, titulo, ...conteudo) => {
+    const e = el('div', { className: 'embed' }, el('h4', { textContent: titulo }), ...conteudo);
+    e.style.setProperty('--c', cor);
+    return e;
+  };
+  const botao = (texto, classe, id, fazer) => el('button', { type: 'button', textContent: B[texto], className: classe, onclick: () => { fazer(); moldura.querySelector(`[data-id=${id}]`)?.focus({ preventScroll: true }); } });
+  const botoes = (...lista) => el('div', { className: 'comandos-msg' }, ...lista.map(([texto, classe, id, fazer]) => {
+    const b = botao(texto, classe, id, fazer);
+    b.dataset.id = id;
+    return b;
+  }));
+  const as = (hora, dias = 0) => { const d = new Date(); d.setDate(d.getDate() + dias); d.setHours(hora, 0, 0, 0); return d <= new Date() ? new Date(d.setDate(d.getDate() + 1)) : d; };
+  const PEDIDAS = 20_000, LARGURA = 12;
+  let resposta = '', meu = 0, fechado = false;
+
+  const ecras = {
+    operacao() {
+      const listas = { vou: ['@Aldonça', '@Soeiro', '@Mécia'], talvez: ['@Viriato'], nao: ['@Martim'] };
+      if (resposta) listas[resposta].push(EU);
+      const colunas = el('div', { className: 'colunas' }, ...[['✅', 'Vou', 'vou'], ['❔', 'Talvez', 'talvez'], ['❌', 'Não posso', 'nao']].map(([s, t, k]) =>
+        el('div', {}, el('b', { textContent: `${s} ${B[t]} (${listas[k].length})` }), p(listas[k].join(' ') || '—'))));
+      const responder = (k) => () => { resposta = k; mostrar(); };
+      const lista = [mensagem(cartao('#e76624', `⚔️ ${B['Operação']}`, p(T.tr_op), el('p', {}, el('b', { textContent: quando.format(as(21)) })), colunas,
+        el('p', { className: 'rodape', textContent: B['Quem vai é chamado 1 hora antes, 10 minutos antes e à hora'] })),
+      botoes(['Vou', 'bom', 'vou', responder('vou')], ['Talvez', '', 'talvez', responder('talvez')], ['Não posso', '', 'nao', responder('nao')]))];
+      if (resposta && resposta !== 'nao') {
+        const falta = new Intl.RelativeTimeFormat(lingua).format(1, 'hour');
+        lista.push(mensagem(p(`⏰ ${falta} · ${T.tr_op}`), p([...listas.vou, ...listas.talvez].join(' '))));
+      }
+      return lista;
+    },
+    reserva() {
+      const ate = quando.format(as(new Date().getHours(), 3)), onde = '512|467';
+      return [mensagem(p(`🏳️ ${f('{0} reservou {1} até {2}', EU, onde, ate)}`)),
+        el('p', { className: 'escrito outro', innerHTML: T.escritos.reserva }), mensagem(p(f('{0} já está reservada por {1} até {2}.', onde, EU, ate)))];
+    },
+    apoio() {
+      const enviados = [['@Soeiro', 6000], ['@Mécia', 3500], ...(meu ? [[EU, meu]] : [])].sort((a, b) => b[1] - a[1]);
+      const soma = enviados.reduce((s, x) => s + x[1], 0), cheios = Math.min(LARGURA, Math.floor(soma * LARGURA / PEDIDAS)), chega = soma >= PEDIDAS;
+      const barra = el('p', {}, el('code', { textContent: '█'.repeat(cheios) + '░'.repeat(LARGURA - cheios) }), ' ', el('b', { textContent: numero.format(soma) }), ` / ${numero.format(PEDIDAS)}${chega ? ' ✅' : ''}`);
+      return [mensagem(cartao(chega ? '#0aac23' : fechado ? '#9c9c9c' : '#eb6263', `🛡️ ${f('Apoio para {0}', '498|503')} · ${lingua.slice(0, 2)}1`, p(f('Pedido por {0}', '@Aldonça')), barra,
+        el('p', { textContent: fechado ? B['Fechado'] : f('Até {0}', quando.format(as(new Date().getHours(), 3))) }), el('b', { textContent: B['Já enviaram'] }),
+        ...enviados.map(([q, n]) => p(`${q} ${numero.format(n)}`)), el('p', { className: 'rodape', textContent: B['Unidades de defesa, ditas por quem as enviou'] })),
+      ...(fechado ? [] : [botoes(['Enviei apoio', 'bom', 'enviei', () => { meu += 2500; mostrar(); }], ['Fechar', 'mau', 'fechar', () => { fechado = true; mostrar(); }])]))];
+    },
+    mensagem() {
+      const valores = { lugar: 2, pontos: 48_213_907, conquistas: 14, perdas: 5 };
+      return [mensagem(p(T.tr_msg.replace(/\[(\w+)\]/g, (_, k) => numero.format(valores[k]))))];
+    },
+  };
+  let atual = 'operacao';
+  function mostrar() {
+    escrito.innerHTML = T.escritos[atual];
+    caixa.replaceChildren(...ecras[atual]());
+  }
+  moldura.querySelectorAll('[name=junto]').forEach((r) => r.addEventListener('change', () => { atual = r.value; resposta = ''; meu = 0; fechado = false; mostrar(); }));
+  mostrar();
+  moldura.hidden = false;
+}

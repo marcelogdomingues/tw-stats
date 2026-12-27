@@ -28,7 +28,11 @@
   "versao": "Versão do bot e o que há de novo",
   "chegadas": "Os ataques a caminho, num quadro da tribo: copias a página e colas aqui",
   "tropas": "Conta as tuas tropas e, se quiseres, soma-as às da tribo",
-  "script": "Um script opcional para o Tampermonkey, que envia os ataques e as tropas por ti"
+  "script": "Um script opcional para o Tampermonkey, que envia os ataques e as tropas por ti",
+  "operacao": "Marca uma operação: cada um diz se vai e é chamado antes da hora",
+  "reserva": "Reserva uma aldeia, para ninguém da tribo mandar nobres à mesma",
+  "apoio": "Pede apoio para uma aldeia e vê quanto já foi enviado",
+  "mensagem": "Mensagens automáticas: uma vez ou repetidas, com dados do jogo"
  },
  "textos": {
   "/ajuda": {
@@ -1497,6 +1501,402 @@
    "it": "Uno script facoltativo per Tampermonkey che invia attacchi e truppe al posto tuo",
    "pl": "Opcjonalny skrypt do Tampermonkey, który wysyła ataki i wojska za ciebie",
    "nl": "Een optioneel Tampermonkey-script dat aanvallen en troepen voor je verstuurt"
+  },
+  "Marca uma operação: cada um diz se vai e é chamado antes da hora": {
+   "en": "Schedule an operation: everyone says if they’re in and gets pinged beforehand",
+   "es": "Programa una operación: cada uno dice si va y se le avisa antes de la hora",
+   "fr": "Prévois une opération : chacun dit s’il vient et est prévenu avant l’heure",
+   "de": "Plane eine Operation: Jeder sagt, ob er dabei ist, und wird vorher gepingt",
+   "it": "Programma un’operazione: ognuno dice se c’è e viene avvisato prima",
+   "pl": "Zaplanuj operację: każdy mówi, czy idzie, i dostaje wezwanie przed czasem",
+   "nl": "Plan een operatie: iedereen zegt of hij meedoet en krijgt vooraf een melding"
+  },
+  "Reserva uma aldeia, para ninguém da tribo mandar nobres à mesma": {
+   "en": "Reserve a village, so nobody else in the tribe nobles it",
+   "es": "Reserva un pueblo, para que nadie más de la tribu le mande nobles",
+   "fr": "Réserve un village, pour que personne d’autre de la tribu n’y envoie ses nobles",
+   "de": "Reserviere ein Dorf, damit niemand sonst aus dem Stamm es adelt",
+   "it": "Prenota un villaggio, così nessun altro della tribù ci manda i nobili",
+   "pl": "Zarezerwuj wioskę, żeby nikt inny z plemienia nie wysłał tam szlachty",
+   "nl": "Reserveer een dorp, zodat niemand anders van de stam er edelen heen stuurt"
+  },
+  "Pede apoio para uma aldeia e vê quanto já foi enviado": {
+   "en": "Ask for support for a village and see how much has been sent",
+   "es": "Pide apoyo para un pueblo y ve cuánto se ha enviado",
+   "fr": "Demande du soutien pour un village et vois ce qui est déjà envoyé",
+   "de": "Bitte um Unterstützung für ein Dorf und sieh, wie viel schon unterwegs ist",
+   "it": "Chiedi supporto per un villaggio e vedi quanto è già stato inviato",
+   "pl": "Poproś o wsparcie dla wioski i zobacz, ile już wysłano",
+   "nl": "Vraag ondersteuning voor een dorp en zie hoeveel er al gestuurd is"
+  },
+  "Mensagens automáticas: uma vez ou repetidas, com dados do jogo": {
+   "en": "Automatic messages: once or repeated, with game data",
+   "es": "Mensajes automáticos: una vez o repetidos, con datos del juego",
+   "fr": "Messages automatiques : une fois ou répétés, avec des données du jeu",
+   "de": "Automatische Nachrichten: einmalig oder wiederholt, mit Spieldaten",
+   "it": "Messaggi automatici: una volta o ripetuti, con dati di gioco",
+   "pl": "Automatyczne wiadomości: jednorazowe lub cykliczne, z danymi z gry",
+   "nl": "Automatische berichten: eenmalig of herhaald, met spelgegevens"
+  },
+  "/operacao": {
+   "en": "/operation",
+   "es": "/operacion",
+   "fr": "/operation",
+   "de": "/operation",
+   "it": "/operazione",
+   "pl": "/operacja",
+   "nl": "/operatie"
+  },
+  "/reserva": {
+   "en": "/reserve",
+   "es": "/reserva",
+   "fr": "/reservation",
+   "de": "/reservierung",
+   "it": "/prenota",
+   "pl": "/rezerwacja",
+   "nl": "/reservering"
+  },
+  "/apoio": {
+   "en": "/support",
+   "es": "/apoyo",
+   "fr": "/soutien",
+   "de": "/unterstuetzung",
+   "it": "/supporto",
+   "pl": "/wsparcie",
+   "nl": "/ondersteuning"
+  },
+  "/mensagem": {
+   "en": "/message",
+   "es": "/mensaje",
+   "fr": "/message",
+   "de": "/nachricht",
+   "it": "/messaggio",
+   "pl": "/wiadomosc",
+   "nl": "/bericht"
+  },
+  "/fazer": {
+   "en": "/make",
+   "es": "/hacer",
+   "fr": "/faire",
+   "de": "/anlegen",
+   "it": "/fai",
+   "pl": "/zrob",
+   "nl": "/maken"
+  },
+  "/lista": {
+   "en": "/list",
+   "es": "/lista",
+   "fr": "/liste",
+   "de": "/liste",
+   "it": "/lista",
+   "pl": "/lista",
+   "nl": "/lijst"
+  },
+  "/quando": {
+   "en": "/when",
+   "es": "/cuándo",
+   "fr": "/quand",
+   "de": "/wann",
+   "it": "/quando",
+   "pl": "/kiedy",
+   "nl": "/wanneer"
+  },
+  "/texto": {
+   "en": "/text",
+   "es": "/texto",
+   "fr": "/texte",
+   "de": "/text",
+   "it": "/testo",
+   "pl": "/tekst",
+   "nl": "/tekst"
+  },
+  "/cargo": {
+   "en": "/role",
+   "es": "/rol",
+   "fr": "/role",
+   "de": "/rolle",
+   "it": "/ruolo",
+   "pl": "/rola",
+   "nl": "/rol"
+  },
+  "/repetir": {
+   "en": "/repeat",
+   "es": "/repetir",
+   "fr": "/repeter",
+   "de": "/wiederholen",
+   "it": "/ripeti",
+   "pl": "/powtarzaj",
+   "nl": "/herhalen"
+  },
+  "/antes": {
+   "en": "/before",
+   "es": "/antes",
+   "fr": "/avant",
+   "de": "/vorher",
+   "it": "/prima",
+   "pl": "/przed",
+   "nl": "/vooraf"
+  },
+  "/coordenadas": {
+   "en": "/coordinates",
+   "es": "/coordenadas",
+   "fr": "/coordonnées",
+   "de": "/koordinaten",
+   "it": "/coordinate",
+   "pl": "/współrzędne",
+   "nl": "/coördinaten"
+  },
+  "/quantidade": {
+   "en": "/amount",
+   "es": "/cantidad",
+   "fr": "/quantite",
+   "de": "/menge",
+   "it": "/quantita",
+   "pl": "/ilosc",
+   "nl": "/aantal"
+  },
+  "/dias": {
+   "en": "/days",
+   "es": "/días",
+   "fr": "/jours",
+   "de": "/tage",
+   "it": "/giorni",
+   "pl": "/dni",
+   "nl": "/dagen"
+  },
+  "/nota": {
+   "en": "/note",
+   "es": "/nota",
+   "fr": "/note",
+   "de": "/notiz",
+   "it": "/nota",
+   "pl": "/notatka",
+   "nl": "/notitie"
+  },
+  "/lugar": {
+   "en": "/rank",
+   "es": "/puesto",
+   "fr": "/rang",
+   "de": "/rang",
+   "it": "/posizione",
+   "pl": "/miejsce",
+   "nl": "/rang"
+  },
+  "/pontos": {
+   "en": "/points",
+   "es": "/puntos",
+   "fr": "/points",
+   "de": "/punkte",
+   "it": "/punti",
+   "pl": "/punkty",
+   "nl": "/punten"
+  },
+  "/conquistas": {
+   "en": "/conquests",
+   "es": "/conquistas",
+   "fr": "/conquetes",
+   "de": "/eroberungen",
+   "it": "/conquiste",
+   "pl": "/podboje",
+   "nl": "/veroveringen"
+  },
+  "/perdas": {
+   "en": "/losses",
+   "es": "/perdidas",
+   "fr": "/pertes",
+   "de": "/verluste",
+   "it": "/perdite",
+   "pl": "/stracone",
+   "nl": "/verloren"
+  },
+  "/dados": {
+   "en": "/data",
+   "es": "/datos",
+   "fr": "/donnees",
+   "de": "/daten",
+   "it": "/dati",
+   "pl": "/dane",
+   "nl": "/gegevens"
+  },
+  "/pausar": {
+   "en": "/pause",
+   "es": "/pausar",
+   "fr": "/pause",
+   "de": "/pausieren",
+   "it": "/pausa",
+   "pl": "/wstrzymaj",
+   "nl": "/pauzeren"
+  },
+  "Operação": {
+   "en": "Operation",
+   "es": "Operación",
+   "fr": "Opération",
+   "de": "Operation",
+   "it": "Operazione",
+   "pl": "Operacja",
+   "nl": "Operatie"
+  },
+  "Vou": {
+   "en": "I’m in",
+   "es": "Voy",
+   "fr": "J’y vais",
+   "de": "Bin dabei",
+   "it": "Ci sono",
+   "pl": "Idę",
+   "nl": "Ik doe mee"
+  },
+  "Talvez": {
+   "en": "Maybe",
+   "es": "Quizás",
+   "fr": "Peut-être",
+   "de": "Vielleicht",
+   "it": "Forse",
+   "pl": "Może",
+   "nl": "Misschien"
+  },
+  "Não posso": {
+   "en": "Can’t make it",
+   "es": "No puedo",
+   "fr": "Je ne peux pas",
+   "de": "Kann nicht",
+   "it": "Non posso",
+   "pl": "Nie mogę",
+   "nl": "Kan niet"
+  },
+  "Cancelar": {
+   "en": "Cancel",
+   "es": "Cancelar",
+   "fr": "Annuler",
+   "de": "Absagen",
+   "it": "Annulla",
+   "pl": "Anuluj",
+   "nl": "Annuleren"
+  },
+  "Enviei apoio": {
+   "en": "I sent support",
+   "es": "He enviado apoyo",
+   "fr": "J’ai envoyé du soutien",
+   "de": "Unterstützung geschickt",
+   "it": "Ho inviato supporto",
+   "pl": "Wysłano wsparcie",
+   "nl": "Ondersteuning gestuurd"
+  },
+  "Fechar": {
+   "en": "Close",
+   "es": "Cerrar",
+   "fr": "Fermer",
+   "de": "Schließen",
+   "it": "Chiudi",
+   "pl": "Zamknij",
+   "nl": "Sluiten"
+  },
+  "Fechado": {
+   "en": "Closed",
+   "es": "Cerrado",
+   "fr": "Fermé",
+   "de": "Geschlossen",
+   "it": "Chiuso",
+   "pl": "Zamknięte",
+   "nl": "Gesloten"
+  },
+  "Apoio para {0}": {
+   "en": "Support for {0}",
+   "es": "Apoyo para {0}",
+   "fr": "Soutien pour {0}",
+   "de": "Unterstützung für {0}",
+   "it": "Supporto per {0}",
+   "pl": "Wsparcie dla {0}",
+   "nl": "Ondersteuning voor {0}"
+  },
+  "Pedido por {0}": {
+   "en": "Requested by {0}",
+   "es": "Pedido por {0}",
+   "fr": "Demandé par {0}",
+   "de": "Angefragt von {0}",
+   "it": "Richiesto da {0}",
+   "pl": "Prosi: {0}",
+   "nl": "Gevraagd door {0}"
+  },
+  "Até {0}": {
+   "en": "Until {0}",
+   "es": "Hasta {0}",
+   "fr": "Jusqu’à {0}",
+   "de": "Bis {0}",
+   "it": "Fino a {0}",
+   "pl": "Do {0}",
+   "nl": "Tot {0}"
+  },
+  "Já enviaram": {
+   "en": "Already sent",
+   "es": "Ya han enviado",
+   "fr": "Ont déjà envoyé",
+   "de": "Schon geschickt",
+   "it": "Hanno già inviato",
+   "pl": "Już wysłali",
+   "nl": "Al gestuurd"
+  },
+  "Todos os dias": {
+   "en": "Every day",
+   "es": "Todos los días",
+   "fr": "Tous les jours",
+   "de": "Jeden Tag",
+   "it": "Ogni giorno",
+   "pl": "Codziennie",
+   "nl": "Elke dag"
+  },
+  "Este pedido já está fechado.": {
+   "en": "This request is already closed.",
+   "es": "Esta petición ya está cerrada.",
+   "fr": "Cette demande est déjà fermée.",
+   "de": "Diese Anfrage ist schon geschlossen.",
+   "it": "Questa richiesta è già chiusa.",
+   "pl": "Ta prośba jest już zamknięta.",
+   "nl": "Dit verzoek is al gesloten."
+  },
+  "{0} reservou {1} até {2}": {
+   "en": "{0} reserved {1} until {2}",
+   "es": "{0} ha reservado {1} hasta {2}",
+   "fr": "{0} a réservé {1} jusqu’au {2}",
+   "de": "{0} hat {1} bis {2} reserviert",
+   "it": "{0} ha prenotato {1} fino a {2}",
+   "pl": "{0} rezerwuje {1} do {2}",
+   "nl": "{0} heeft {1} gereserveerd tot {2}"
+  },
+  "{0} já está reservada por {1} até {2}.": {
+   "en": "{0} is already reserved by {1} until {2}.",
+   "es": "{0} ya está reservado por {1} hasta {2}.",
+   "fr": "{0} est déjà réservé par {1} jusqu’au {2}.",
+   "de": "{0} ist schon von {1} bis {2} reserviert.",
+   "it": "{0} è già prenotato da {1} fino a {2}.",
+   "pl": "{0} jest już zarezerwowana przez {1} do {2}.",
+   "nl": "{0} is al gereserveerd door {1} tot {2}."
+  },
+  "Quem vai é chamado 1 hora antes, 10 minutos antes e à hora": {
+   "en": "Those going are pinged 1 hour before, 10 minutes before and on time",
+   "es": "A quien va se le avisa 1 hora antes, 10 minutos antes y a la hora",
+   "fr": "Les participants sont prévenus 1 heure avant, 10 minutes avant et à l’heure",
+   "de": "Wer dabei ist, wird 1 Stunde und 10 Minuten vorher und zum Start gepingt",
+   "it": "Chi c’è viene avvisato 1 ora prima, 10 minuti prima e all’ora",
+   "pl": "Uczestnicy dostają wezwanie 1 godzinę i 10 minut przed oraz o czasie",
+   "nl": "Wie meedoet krijgt 1 uur vooraf, 10 minuten vooraf en op tijd een melding"
+  },
+  "Unidades de defesa, ditas por quem as enviou": {
+   "en": "Defensive units, as reported by the senders",
+   "es": "Unidades de defensa, según quien las envió",
+   "fr": "Unités défensives, déclarées par les expéditeurs",
+   "de": "Defensiveinheiten, nach Angabe der Absender",
+   "it": "Unità difensive, dichiarate da chi le ha inviate",
+   "pl": "Jednostki obronne, według wysyłających",
+   "nl": "Verdedigende eenheden, volgens de afzenders"
+  },
+  "Mensagens marcadas": {
+   "en": "Scheduled messages",
+   "es": "Mensajes programados",
+   "fr": "Messages programmés",
+   "de": "Geplante Nachrichten",
+   "it": "Messaggi programmati",
+   "pl": "Zaplanowane wiadomości",
+   "nl": "Geplande berichten"
   }
  }
 }

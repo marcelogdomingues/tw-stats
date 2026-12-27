@@ -17,15 +17,16 @@ COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'corre
             ('c_mundo', ['resumo', 'grafico', 'mapa', 'continentes', 'aldeia']),
             ('c_analise', ['metrica', 'dispersao', 'guerra', 'atividade']),
             ('c_guerra', ['chegadas', 'tropas', 'script', 'ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
+            ('c_tribo', ['operacao', 'reserva', 'apoio', 'mensagem']),
             ('c_admin', ['configurar', 'vigiar', 'canal', 'diagnostico', 'versao', 'ajuda'])]
 # o que acontece sem comando: nome ('=' é um texto do bot) e explicação
-SECCOES = [('aovivo', 'm_vivo'), ('chegadas', 'm_chegadas'), ('configurar', 'm_demo'), ('comandos', 'm_comandos'), ('metricas', 'm_metricas'),
+SECCOES = [('aovivo', 'm_vivo'), ('chegadas', 'm_chegadas'), ('tribo', 'm_tribo'), ('configurar', 'm_demo'), ('comandos', 'm_comandos'), ('metricas', 'm_metricas'),
            ('ataques', 'm_guerra'), ('guia', 'm_guia'), ('comparar', 'm_comparar')]
-AUTOMATICO = [('a_conquistas', 'a1'), ('=🛡️ Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
+AUTOMATICO = [('a_conquistas', 'a1'), ('=🛡️ Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Mensagens marcadas', 'a6'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
 # TwStats, TWiz, TW Tools, Twactics, segundo a documentação pública em 2026-12-26: s sim, - não encontrado, w só no site, c com um clique
-COMPARACAO = [('cg1', ['1 ssss', '2 ss-w', '3 s-s-', '4 ss-w', '5 sssw', '6 sss-', '7 ss--', '8 818-', '9 sss-']),
+COMPARACAO = [('cg1', ['1 ssss', '2 ss-w', '3 s-s-', '4 ss-w', '5 sssw', '6 sss-', '7 ss--', '8 818-', '9 sss-', '19 s-ss', '23 s--s']),
               ('cg2', ['21 s---', '22 s---', '10 s---', '11 s---', '12 s---', '13 s---', '14 s-ww', '15 s---']),
-              ('cg3', ['16 css-', '17 -s--', '18 --ss', '19 --ss', '20 --ss', '23 ---s'])]
+              ('cg3', ['16 css-', '17 -s--', '18 --ss', '20 --ss'])]
 # minutos por campo num mundo de velocidade 1
 UNIDADES = [(9, ['Batedor']), (10, ['Cavalaria leve', 'Arqueiro a cavalo', 'Paladino']), (11, ['Cavalaria pesada']),
             (18, ['Lanceiro', 'Viking', 'Arqueiro']), (22, ['Espadachim']), (30, ['Aríete', 'Catapulta']), (35, ['Nobre'])]
@@ -129,6 +130,8 @@ def pagina(l):
             f'<div><dt>{do_bot(n[1:]) if n[0] == "=" else t(n)}</dt><dd>{t(x)}</dd></div>' for n, x in AUTOMATICO) + '</dl></div>',
         'comparacao': comparacao(t), 'b_ataques': do_bot('Ataques a chegar'), 'b_tropas': do_bot('As tuas tropas'),
         'b_texto': do_bot('Texto copiado do jogo'),
+        'juntos': ''.join(f'<label><input type="radio" name="junto" value="{c}"{" checked" if c == "operacao" else ""}>{comando(c)}</label>'
+                          for c in ('operacao', 'reserva', 'apoio', 'mensagem')),
         'separadores': ''.join(
             f'<button role="tab" id="s{i}" aria-controls="g{i}" aria-selected="{str(i == 0).lower()}"'
             f'{"" if i == 0 else " tabindex=-1"}>{inteiro(c)}</button>' for i, (_, _, c, _) in enumerate(GRAFICOS)),
@@ -143,16 +146,23 @@ def pagina(l):
         'script_passos': ''.join(f'<li>{x}</li>' for x in t('s_passos').split('|')),
         'tarefas': ''.join(
             f'<details{" open" if n == 1 else ""}><summary>{t(f"t{n}")}</summary><ol>'
-            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 8, 2, 3, 4, 5, 6, 7)),
+            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 8, 9, 2, 3, 4, 5, 6, 7)),
         'valores': ''.join(f'<button type="button">{formula(v)}</button>' for v in VALORES if v != 'membros'),
         'exemplos': ''.join(f'<button type="button">{formula(v)}</button>' for v in EXEMPLOS),
         'formula_1': formula(EXEMPLOS[0]), 'cmd_ranking': f'{inteiro("/metrica ranking")} {opcao("formula")}:',
         'unidades': ''.join(f'<tr data-minutos="{m}"><th scope="row">{", ".join(do_bot(u) for u in us)}</th><td></td><td></td></tr>'
                             for m, us in UNIDADES),
         'json': json.dumps(
-            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado', 'pausar', 'continuar', 'vivo_vazio', 'ch_vazio', 'ch_cab', 'ch_ataque', 'ch_linhas')}
+            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado', 'pausar', 'continuar', 'vivo_vazio', 'ch_vazio', 'ch_cab', 'ch_ataque', 'ch_linhas', 'tr_op', 'tr_tu', 'tr_msg')}
             | {'valores': {k: v.split() for k, v in VALORES.items()},
                'ficheiro': opcao('ficheiro'),
+               'nomes': {k: opcao(k) for k in ('lugar', 'pontos', 'conquistas', 'perdas')},
+               'escritos': {k: escrito(c, o) for k, c, o in (
+                   ('operacao', '/operacao', [('quando', '21:00'), ('texto', textos['tr_op'][l])]),
+                   ('reserva', '/reserva fazer', [('coordenadas', '512|467')]),
+                   ('apoio', '/apoio', [('coordenadas', '498|503'), ('quantidade', '20000')]),
+                   ('mensagem', '/mensagem criar', [('quando', '9:00'), ('texto', re.sub(r'\[(\w+)\]', lambda m: '{' + opcao(m[1]) + '}', textos['tr_msg'][l])),
+                                                   ('repetir', do_bot('Todos os dias'))]))},
                'mundos': [[d, re.search(r'"' + re.escape(d) + r'": "(\w+)"', PREFIXOS)[1], n] for d, n in MERCADOS],
                'bot': {k: do_bot(k) for k in bot['textos'] if k[0] != '/' and k not in bot['descricoes'].values()}},
             ensure_ascii=False).replace('<', '\\u003c'),
